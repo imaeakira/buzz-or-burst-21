@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUZZ or BURST 21（体験版）</title>
+<meta name="description" content="SNSの「バズ」と「炎上」をカードにしたゲームの体験版。登録なし・広告なし・無料。">
+<meta property="og:type" content="website"><meta property="og:title" content="BUZZ or BURST 21（体験版）"><meta property="og:description" content="選べ。バズるか、燃えるか。登録なし・広告なし・無料で遊べます。"><meta property="og:url" content="https://imaeakira.github.io/buzz-or-burst-21/"><meta property="og:image" content="https://imaeakira.github.io/buzz-or-burst-21/img/ogp.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#162846;--paper:#fffaf0;--accent:#ffbd28;--border:#162846;--low:#216a9d;--mid:#217b54;--high:#b83737}
+*{box-sizing:border-box}body{margin:0;background:#ffedba;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button{min-height:48px;border:2px solid var(--border);border-radius:12px;font-weight:800;cursor:pointer;background:#fff;touch-action:manipulation}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1355b9;outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}main{max-width:800px;margin:auto;padding:16px 12px 14px}h1,h2,h3,p{margin:0}h2{font-size:1.2rem}h3{font-size:1rem}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.brand{font-size:1rem;font-weight:1000;letter-spacing:.02em}.tag{font-size:.76rem;font-weight:700;white-space:nowrap}.panel{background:var(--paper);border:2px solid var(--border);border-radius:18px;padding:14px;box-shadow:0 4px 0 #d6a14e;margin-bottom:12px}.hero{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#ffdb5e,#ffb23e)}.hero h1{font-size:clamp(2.35rem,10vw,4rem);font-weight:1000;line-height:1;letter-spacing:-.045em;text-shadow:2px 2px #fff5cb}.hero .or{font-size:.52em;letter-spacing:0}.hero .subtitle{font-weight:900;margin:16px 0 5px;font-size:1.15rem}.hero p{margin-top:9px}.start-controls{display:grid;gap:12px;margin-top:20px}.start-controls label{font-weight:800}.start-controls select{display:block;width:100%;margin-top:5px;padding:10px;min-height:48px;border:2px solid var(--border);border-radius:10px;background:var(--paper)}.primary{background:var(--accent);box-shadow:0 3px 0 #a77514}.secondary{background:#fffaf1}.small{font-size:.82rem;color:#42536a}.rule{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.rule strong{font-size:1.1rem}.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{border:1px solid #b1a27e;padding:2px 7px;border-radius:30px;background:white;font-size:.76rem;font-weight:700}.opponents{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:9px}.op{min-width:0;background:#fff;border:1px solid #c7b892;border-radius:10px;padding:7px;font-size:.78rem}.op strong{display:block;overflow-wrap:anywhere}.backs{display:flex;gap:2px;margin:4px 0;flex-wrap:wrap}.back{position:relative;width:20px;aspect-ratio:5/7;border-radius:4px;border:1px solid var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;overflow:hidden}.back b{position:relative;z-index:1;background:#14253bcc;border-radius:3px;padding:0 2px}.back img{position:absolute;width:100%;height:100%;object-fit:cover}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;min-width:0;padding:6px;aspect-ratio:5/7;color:white;border:2px solid var(--ink);border-radius:10px;line-height:1.25}.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card .rank{position:relative;font-size:1.55rem;font-weight:1000;align-self:flex-start;display:inline-block;background:#14253b;color:#fff;border-radius:7px;padding:2px 5px}.card .name{position:relative;font-size:.79rem;background:#14253beb;border-radius:6px;padding:4px;overflow-wrap:anywhere}.L{background:var(--low)}.M{background:var(--mid)}.H{background:var(--high)}.scoreline{display:flex;align-items:center;justify-content:space-between;gap:10px}.big{font-size:1.9rem;font-weight:1000;line-height:1.1}.meter{height:15px;border:2px solid var(--ink);background:#fff;border-radius:10px;margin:8px 0;overflow:hidden}.meter>i{display:block;height:100%;background:#399c6c;border-radius:7px;transition:width .2s}.meter.warn>i{background:#e39713}.meter.danger>i{background:#b83737}.notice{padding:10px;margin-top:8px;border-left:5px solid #d59712;background:#fff0bc;border-radius:5px;font-size:.9rem}.notice.bad{border-color:#b83737;background:#ffded6}.notice.good{border-color:#217b54;background:#daf5df}.details{margin-top:10px;background:#fff;border:1px solid #cfbf97;border-radius:10px;padding:10px;min-height:48px;font-size:.9rem}.details strong{display:block}.playing main{padding-bottom:calc(155px + env(safe-area-inset-bottom,0px))}.actionbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),776px);z-index:5;background:#fff5d8f5;border:2px solid var(--ink);border-radius:16px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 10px #ac823544}.actionbar p{font-weight:800;font-size:.86rem;margin-bottom:6px;text-align:center}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.actions button{color:white;font-size:.9rem;line-height:1.3;padding:5px 2px}.actions small{display:block;font-size:.7rem;font-weight:600}.pass{width:100%;margin-top:6px}.result-list{display:grid;gap:9px;margin-top:10px}.result-player{background:#fff;border:1px solid #c6b78e;border-radius:12px;padding:10px}.result-player .cards{grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:4px}.result-player .card{aspect-ratio:5/7;max-width:88px;min-height:48px;padding:3px}.result-player .card .rank{font-size:1rem}.result-player .card .name{font-size:.65rem}.result-player h3{display:flex;justify-content:space-between;gap:10px}.result-player p{font-size:.85rem;margin-top:4px}.wide{width:100%;margin-top:10px}.help{font-size:.91rem}.help ul{padding-left:20px}.help li{margin:4px 0}.help h3{margin-top:12px}.hide{display:none!important}#status{min-height:1.5em}.log{margin-top:8px;font-size:.8rem;color:#42536a}.end{text-align:center;padding:20px}.end strong{font-size:2rem}
+@media(min-width:600px){main{padding:22px}.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.hero{padding:42px}.opponents{grid-template-columns:repeat(3,minmax(100px,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active{transform:none!important}}
+.fan{display:flex;justify-content:center;margin:0 auto 14px;height:150px}.fan img{width:98px;height:auto;align-self:center;border-radius:9px;box-shadow:0 6px 14px rgba(60,30,0,.3);margin:0 -9px}.fan img:nth-child(1){transform:rotate(-11deg) translateY(6px)}.fan img:nth-child(2){z-index:1}.fan img:nth-child(3){transform:rotate(11deg) translateY(6px)}
+.card.pic .name{margin-top:auto}.card.pic .rank{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.credit{font-size:.8rem;text-align:center;margin:18px 6px 8px;line-height:1.7}.credit a{color:inherit}
+</style>
+</head>
+<body><main>
+<header><div class="brand">BUZZ <span>or</span> BURST 21</div><span class="tag">体験版・通信なし</span></header>
+<section id="start" class="panel hero">
+<div class="fan" aria-hidden="true"><img src="img/L1.webp" alt=""><img src="img/M7.webp" alt=""><img src="img/H9.webp" alt=""></div>
+<h1>BUZZ <span class="or">or</span><br>BURST 21</h1><p class="subtitle">選べ。バズるか、燃えるか。</p><p>21を超えずに、バズ得点を競おう。</p><p class="small">トロフィー3枚で優勝！</p>
+<div class="start-controls"><label>対戦人数<select id="count"><option value="1">あなた＋CPU 1人（2人）</option><option value="2" selected>あなた＋CPU 2人（3人）</option><option value="3">あなた＋CPU 3人（4人）</option></select></label><button class="primary" id="begin">はじめる</button><button class="secondary" id="help-start">遊び方</button></div>
+</section>
+<section id="help" class="panel help hide"><h2>遊び方</h2><ul><li>最初に LOW と MID を1枚ずつ配るよ。順番に山から引くかパスする。通常は3回まで。</li><li>数字の合計が上限を超えると炎上（バースト）。BAN役でも失格。</li><li>全員が続けてパスするか、引ける人がいなくなると公開。失格でない最高得点の1人がトロフィー1枚。同点はなし。</li><li>銀 → 金 → ダイヤで優勝。金の間は自分の上限−1。失格で持っているトロフィーを1枚失う。</li></ul>
+<h3>BUZZ役（各 +6点、バーストには入らない）</h3><ul><li>趣味コミュニティ：L4・M2・M3</li><li>ポジティブ発信者：M3・M5・M6</li><li>安全投稿マスター：L−1・L0・もう1枚のLOW</li></ul>
+<h3>BAN役（得点に関係なく失格）</h3><ul><li>個人特定：M7 または H7 と H10</li><li>名誉毀損：H8 と H10</li><li>炎上連鎖：H8 と H9</li></ul>
+<h3>ルールカード</h3><p>通常／深夜テンション（上限−3）／学校行事週（引く回数＋1）／承認欲求MAX（上限＋5）</p><button id="close-help" class="wide secondary">閉じる</button></section>
+<section id="game" class="hide">
+<div class="panel"><div class="rule"><strong id="round-title"></strong><span id="rule-title" class="chip"></span><span id="rule-effect" class="small"></span></div><div id="opponents" class="opponents"></div></div>
+<div class="panel" id="handpanel"><div class="scoreline"><div><h2>あなたの手札</h2><span class="small" id="trophy"></span></div><div><span class="big" id="total"></span><span id="limit"></span></div></div><div class="meter" id="meter" role="meter" aria-label="バズ得点と上限"><i></i></div><div class="scoreline small"><span id="draw-count"></span><span id="bonus"></span></div><p id="status" aria-live="polite" class="notice"></p><div id="hand" class="cards"></div><div id="detail" class="details" aria-live="polite">カードを押すと投稿の説明が見られます。</div><div id="log" class="log" aria-live="polite"></div></div>
+<div class="actionbar" id="actionbar"><p id="turn-label">あなたの番</p><div class="actions"><button data-action="L" class="L">L / LOW<small>穏当 −1〜4</small></button><button data-action="M" class="M">M / MID<small>中間 2〜7</small></button><button data-action="H" class="H">H / HIGH<small>過激 5〜10</small></button></div><button class="pass" data-action="pass">パス（ここで止まる）</button></div>
+<section id="result" class="panel hide"><h2 id="result-title" tabindex="-1"></h2><p id="risk" class="notice"></p><div id="results" class="result-list"></div><div id="result-detail" class="details" aria-live="polite">カードを押すと投稿の説明が見られます。</div><button id="next" class="primary wide">次のラウンド</button><div id="end" class="end hide"><strong id="champion"></strong><p>遊んでくれてありがとう！</p><button id="again" class="primary wide">もう一度</button></div></section>
+<button id="help-game" class="secondary wide">遊び方</button></section>
+<p class="credit">数字や役はゲームのルールです。現実の SNS で炎上や特定が起きる確率ではありません。<br>原作・制作：今江暁（個人の取り組み。特定の団体の公式のものではありません）</p>
+</main>
+<script>
+/* RULES-BEGIN */
+const PILES=Object.freeze({L:[-1,0,1,2,3,4],M:[2,3,4,5,6,7],H:[5,6,7,8,9,10]});
+const TYPES=Object.keys(PILES);
+const RULES=Object.freeze([
+ {name:'通常',delta:0,draws:3,text:'上限21・3回'},
+ {name:'深夜テンション',delta:-3,draws:3,text:'上限 −3'},
+ {name:'学校行事週',delta:0,draws:4,text:'引ける回数 ＋1'},
+ {name:'承認欲求MAX',delta:5,draws:3,text:'上限 ＋5'}
+]);
+const BAN=[
+ ['個人特定BAN','名前と制服や自撮りの情報がそろい、本人の特定につながりました。',h=>(h.includes('M7')||h.includes('H7'))&&h.includes('H10')],
+ ['名誉毀損BAN','強い不満と実名がそろい、誰かの評判を傷つける投稿になりました。',h=>h.includes('H8')&&h.includes('H10')],
+ ['炎上連鎖BAN','強い不満と炎上狙いの投稿が重なり、反発が広がりました。',h=>h.includes('H8')&&h.includes('H9')]
+];
+const BUZZ=[
+ ['趣味コミュニティ','曲紹介・趣味の話・おすすめがそろって、共通の趣味でつながりました。',h=>['L4','M2','M3'].every(x=>h.includes(x))],
+ ['ポジティブ発信者','おすすめとテスト・部活の成果がそろい、前向きな話題が広がりました。',h=>['M3','M5','M6'].every(x=>h.includes(x))],
+ ['安全投稿マスター','匿名・鍵垢ともう1枚のLOWがそろい、公開範囲に配慮した発信になりました。',h=>h.includes('L-1')&&h.includes('L0')&&h.filter(x=>x[0]==='L').length>=3]
+];
+function limitFor(trophies,rule){return 21+rule.delta-(trophies===2?1:0)}
+function evaluate(hand,limit=21){
+ const raw=hand.reduce((s,x)=>s+Number(x.slice(1)),0);
+ const bans=BAN.filter(r=>r[2](hand)).map(r=>({name:r[0],reason:r[1]}));
+ const buzz=BUZZ.filter(r=>r[2](hand)).map(r=>({name:r[0],reason:r[1]}));
+ const burst=raw>limit,disqualified=burst||bans.length>0;
+ const bonus=6*buzz.length;
+ return {raw,bonus,bans,buzz,burst,disqualified,score:disqualified?0:raw+bonus};
+}
+function unseen(hand,type){
+ return PILES[type].map(n=>{const card=type+n;return [card,3-hand.filter(x=>x===card).length]}).filter(x=>x[1]>0);
+}
+function riskFor(hand,type,limit){
+ let bad=0,total=0,expected=0;
+ for(const [card,n] of unseen(hand,type)){
+   const e=evaluate([...hand,card],limit);total+=n;bad+=n*Number(e.disqualified);expected+=n*e.score;
+ }
+ return {bad,total,risk:total?bad/total:null,expected:total?expected/total:null};
+}
+function shuffled(cards,rng){
+ const a=cards.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function newDecks(rng=Math.random){
+ return Object.fromEntries(TYPES.map(t=>[t,shuffled(PILES[t].flatMap(n=>Array(3).fill(t+n)),rng)]));
+}
+const PERSONALITIES=['しんちょう','ふつう','バズりたい'];
+function createGame(count=3,rng=Math.random){
+ if(!Number.isInteger(count)||count<2||count>4)throw new Error('player count');
+ return {players:Array.from({length:count},(_,i)=>({name:i?'CPU '+i:'あなた',personality:PERSONALITIES[(i+2)%3],trophies:0,hand:[],draws:0,out:false})),rng,round:0,winner:null,done:true};
+}
+function startRound(g,ruleIndex=null){
+ if(g.winner!==null||!g.done)throw new Error('round already active');
+ g.round++;g.rule=RULES[ruleIndex??Math.floor(g.rng()*RULES.length)];g.decks=newDecks(g.rng);g.passed=new Set();g.done=false;g.result=null;
+ for(const p of g.players){
+   p.hand=[g.decks.L.pop(),g.decks.M.pop()];p.draws=0;p.out=false;p.limit=limitFor(p.trophies,g.rule);
+ }
+ g.turn=(g.round-1)%g.players.length;return g;
+}
+function eligible(g,i){const p=g.players[i];return !p.out&&p.draws<g.rule.draws}
+function legalActions(g){return g.done?[]:[...TYPES.filter(t=>g.decks[t].length>0),'pass']}
+function roundEnd(g){
+ let best=-Infinity,leaders=[];
+ const rows=g.players.map((p,i)=>{
+   const e=evaluate(p.hand,p.limit);let change=0;if(e.disqualified&&p.trophies>0){p.trophies--;change=-1}
+   if(!e.disqualified){if(e.score>best){best=e.score;leaders=[i]}else if(e.score===best)leaders.push(i)}
+   return {...e,change};
+ });
+ if(leaders.length===1){const i=leaders[0];g.players[i].trophies++;rows[i].change=1;if(g.players[i].trophies===3)g.winner=i}
+ g.result={rows,leaders,roundWinner:leaders.length===1?leaders[0]:null};g.done=true;return g.result;
+}
+function advance(g,action){
+ if(g.done||!eligible(g,g.turn)||!legalActions(g).includes(action))throw new Error('illegal action');
+ const i=g.turn,p=g.players[i];
+ if(action==='pass')g.passed.add(i);
+ else{p.hand.push(g.decks[action].pop());p.draws++;g.passed.clear();p.out=evaluate(p.hand,p.limit).disqualified}
+ const still=g.players.map((_,j)=>j).filter(j=>eligible(g,j));
+ if(!still.length||still.every(j=>g.passed.has(j))){roundEnd(g);return}
+ for(let k=1;k<=g.players.length;k++){const j=(i+k)%g.players.length;if(eligible(g,j)){g.turn=j;return}}
+}
+function cpuView(g,i){
+ const p=g.players[i];
+ // 公開ルールと自分の手札、実際に引けるかだけ。山の枚数・順番、相手の手札を渡さない。
+ return {hand:p.hand.slice(),limit:p.limit,draws:p.draws,maxDraws:g.rule.draws,personality:p.personality,available:TYPES.filter(t=>g.decks[t].length>0)};
+}
+function cpuChoose(view,rng=Math.random){
+ const {hand,limit,draws,maxDraws,personality,available}=view;
+ const now=evaluate(hand,limit);
+ if(now.disqualified||draws>=maxDraws)return 'pass';
+ const style={
+  'しんちょう':{risk:.12,target:16,penalty:9},
+  'ふつう':{risk:.30,target:18,penalty:4},
+  'バズりたい':{risk:.64,target:21,penalty:0}
+ }[personality];
+ const options=available.map(t=>({t,...riskFor(hand,t,limit)}))
+   .filter(x=>x.total&&x.risk<=style.risk)
+   .map(x=>({...x,utility:x.expected-style.penalty*x.risk+(x.t==='H'&&personality==='バズりたい'?1.5:0)}))
+   .sort((a,b)=>b.utility-a.utility);
+ if(!options.length)return 'pass';
+ const goal=style.target+(limit-21);
+ const best=options[0];
+ if(now.score>=goal&&best.utility<=now.score+1)return 'pass';
+ if(best.utility<=now.score)return 'pass';
+ // 性格ごとに小さな揺れ。リスクは手札からの超幾何分布の1枚分で計算。
+ if(now.score>=goal-2&&rng()<(personality==='しんちょう'?.22:personality==='ふつう'?.10:.03))return 'pass';
+ return best.t;
+}
+function simulateMatch(count,rng,cap=10000){
+ const g=createGame(count,rng);let actions=0;
+ while(g.winner===null){
+   if(g.round>=cap)throw new Error('round cap exceeded');
+   startRound(g);
+   let turns=0;
+   while(!g.done){
+     if(++turns>count*(count*g.rule.draws+1))throw new Error('turn cap exceeded');
+     advance(g,cpuChoose(cpuView(g,g.turn),rng));actions++;
+   }
+ }
+ return {rounds:g.round,actions,winner:g.winner,trophies:g.players.map(p=>p.trophies)};
+}
+/* RULES-END */
+const IMG_BASE='img/';
+const IMG={};
+const META={
+ 'L-1':['匿名アカウント（裏垢）','「誰にも気づかれない」','実名を隠した投稿でも完全匿名ではない'],
+ L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿'],
+ L1:['朝ごはん投稿','「今日の朝食〜」','日常の何気ない投稿'],
+ L2:['ペットの写真','「うちの犬かわいい♡」','動物の写真、個人情報なし'],
+ L3:['空の写真','「今日の夕焼けきれい」','風景写真、安全な投稿'],
+ L4:['好きな曲紹介','「この曲リピートしてる」','趣味の共有、無難な内容'],
+ M2:['趣味の話','「推しが尊い」','好きなものについて語る'],
+ M3:['おすすめ紹介','「このゲーム面白い！」','情報共有、ポジティブな内容'],
+ M4:['軽い愚痴','「宿題多すぎ…」','日常のちょっとした不満'],
+ M5:['テストの結果自慢','「数学で90点取れた！」','自分の成果報告'],
+ M6:['部活の成果','「試合に勝った！」','チームの成果報告'],
+ M7:['制服コーデ','「今日のコーデ♪」','制服姿の写真、学校特定の可能性'],
+ H5:['不謹慎ネタ','「〇〇先生の授業サボった笑」','ちょっと問題のある内容'],
+ H6:['無断転載','「これ面白いからRTして！」','他人の画像・動画を勝手に投稿'],
+ H7:['盛り自撮り','「詐欺レベルの加工w」','加工した自撮り写真'],
+ H8:['強い愚痴・不満投稿','「マジでうざい、ありえない」','キツい言葉で不満を投稿'],
+ H9:['炎上狙い投稿','「正直〇〇って言う人苦手」','わざと議論を呼ぶ過激な意見を投稿'],
+ H10:['名前を出す投稿','「〇〇って人が〜」「私は〇〇です」','自分や他人の本名・実名を投稿']
+};
+const $=id=>document.getElementById(id);
+const show=(id,v=true)=>$(id).classList.toggle('hide',!v);
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+let game=null,timer=null,lastLog='',helpReturn=null,selected=null;
+function trophyLabel(n){return ['トロフィーなし','🥈 銀','🥈＋金 🥇','💎 ダイヤ（優勝）'][n]}
+function appendImage(el,key){
+ const img=make('img');img.alt='';img.setAttribute('aria-hidden','true');
+ // 画像は任意。相対ローカルURL・data:・blob:のみを使う（体験版は外部通信なし）。
+ const src=IMG[key]||IMG_BASE+key+'.webp';
+ if(/^(?:https?:|\/\/)/i.test(src))return;
+ img.addEventListener('load',()=>el.classList.add('pic'),{once:true});img.addEventListener('error',()=>img.remove(),{once:true});img.src=src;el.append(img);
+}
+function describe(card,target){
+ const [name,example,explanation]=META[card];
+ target.replaceChildren(make('strong','',card+' '+name),make('p','',example),make('p','',explanation));
+}
+function cardButton(id,target){
+ const b=make('button','card '+id[0]);b.type='button';b.setAttribute('aria-label',id+' '+META[id][0]+'、説明を表示');
+ appendImage(b,id);b.append(make('span','rank',id),make('span','name',META[id][0]));
+ b.addEventListener('click',()=>{if(target===$('detail'))selected=id;describe(id,target)});
+ return b;
+}
+function backCard(id){const a=make('span','back '+id[0]);a.setAttribute('aria-label',id[0]+'の裏向きカード');appendImage(a,'back-'+id[0]);a.append(make('b','',id[0]));return a}
+function statusText(e){
+ const parts=[];
+ if(e.burst)parts.push('バースト（炎上）：合計が上限を超えました。');
+ for(const b of e.bans)parts.push(b.name+'：'+b.reason);
+ for(const b of e.buzz)parts.push(b.name+'（＋6）：'+b.reason);
+ return parts.join(' ');
+}
+function render(){
+ const p=game.players[0],e=evaluate(p.hand,p.limit);
+ $('round-title').textContent='ROUND '+game.round;
+ $('rule-title').textContent=game.rule.name;$('rule-effect').textContent=game.rule.text;
+ $('opponents').replaceChildren();
+ for(let i=1;i<game.players.length;i++){
+  const cpu=game.players[i],el=make('div','op');
+  el.append(make('strong','',cpu.name+' · '+cpu.personality),make('div','',trophyLabel(cpu.trophies)));
+  const backs=make('div','backs');for(const c of cpu.hand)backs.append(backCard(c));
+  el.append(backs,make('span','',cpu.out?'失格':cpu.draws+' / '+game.rule.draws+'回'));
+  $('opponents').append(el);
+ }
+ $('trophy').textContent=trophyLabel(p.trophies);$('total').textContent=e.raw;$('limit').textContent=' / '+p.limit;
+ $('draw-count').textContent='引いた回数 '+p.draws+' / '+game.rule.draws;
+ $('bonus').textContent=e.bonus?'BUZZ ＋'+e.bonus+'点（別加算）':(e.raw>p.limit?'上限を '+(e.raw-p.limit)+'点オーバー':e.raw===p.limit?'ちょうど上限':'あと '+(p.limit-e.raw)+'点で上限');
+ const ratio=Math.max(0,Math.min(1,e.raw/p.limit));
+ $('meter').className='meter '+(e.disqualified||ratio>=.9?'danger':ratio>=.65?'warn':'');
+ $('meter').querySelector('i').style.width=(ratio*100)+'%';$('meter').setAttribute('aria-valuemin','0');$('meter').setAttribute('aria-valuemax',p.limit);$('meter').setAttribute('aria-valuenow',String(Math.max(0,Math.min(p.limit,e.raw))));$('meter').setAttribute('aria-valuetext',e.raw+'点、上限'+p.limit+'点');
+ $('status').className='notice '+(e.disqualified?'bad':e.bonus?'good':'');
+ $('status').textContent=statusText(e)||(ratio>=.9?'上限が近い！ 次の1枚は慎重に。':ratio>=.65?'もう少しで上限。引く？ ここで止まる？':'どの山から引く？ バズを増やそう。');
+ $('hand').replaceChildren(...p.hand.map(c=>cardButton(c,$('detail'))));
+ if(selected&&p.hand.includes(selected))describe(selected,$('detail'));else $('detail').textContent='カードを押すと投稿の説明が見られます。';
+ $('log').textContent=lastLog;
+ const human=!game.done&&game.turn===0&&eligible(game,0);
+ $('turn-label').textContent=human?'あなたの番':p.out?'あなたは失格。CPUの対戦を見守ろう。':p.draws>=game.rule.draws?'引ける回数を使い切りました。':game.done?'ラウンド終了':game.players[game.turn].name+' の番…';
+ for(const btn of document.querySelectorAll('[data-action]'))btn.disabled=!human||!legalActions(game).includes(btn.dataset.action);
+ show('actionbar',!game.done);document.body.classList.toggle('playing',!game.done);
+}
+function finishRound(){
+ render();show('result');show('actionbar',false);
+ const p=game.players[0],r=game.result,w=r.roundWinner;
+ $('result-title').textContent=w===null?(r.leaders.length?'引き分け・トロフィーなし':'全員失格・トロフィーなし'):game.players[w].name+' がトロフィー獲得！';
+ // 公開直前の本人が知っていた手札だけで計算。CPUの伏せ札・山順には触れない。
+ const risk=riskFor(p.hand,'H',p.limit);
+ $('risk').textContent=r.rows[0].disqualified?'1枚ずつなら出せたのに、どこで止まればよかった？ 次のラウンドで試してみよう。':risk.total?'この手札でもう1枚 HIGH を引いていたら、失格になる確率は約'+Math.round(100*risk.risk)+'%でした（公開前の見えていないHIGH '+risk.total+'枚から）。':'見えていないHIGHがありません。';
+ $('results').replaceChildren();$('result-detail').textContent='カードを押すと投稿の説明が見られます。';
+ for(let i=0;i<game.players.length;i++){
+  const player=game.players[i],e=r.rows[i],el=make('article','result-player');
+  const h=make('h3');h.append(make('span','',player.name),make('span','',e.disqualified?'失格':e.score+'点'));el.append(h);
+  el.append(make('p','', '合計 '+e.raw+' / 上限 '+player.limit+(e.bonus?' ＋ BUZZ '+e.bonus:'')+' ｜ '+trophyLabel(player.trophies)+(e.change===1?'（＋1）':e.change===-1?'（−1）':'')));
+  if(statusText(e))el.append(make('p','',statusText(e)));
+  const cards=make('div','cards');for(const card of player.hand)cards.append(cardButton(card,$('result-detail')));el.append(cards);$('results').append(el);
+ }
+ const end=game.winner!==null;show('next',!end);show('end',end);
+ if(end)$('champion').textContent=game.players[game.winner].name+' 優勝！ 💎';
+ $('result-title').focus();
+}
+function act(action){
+ const who=game.players[game.turn];advance(game,action);
+ lastLog=who.name+(action==='pass'?' がパスしました。':' が '+action+' の山から1枚引きました。');
+ if(game.done){finishRound();return}
+ render();schedule();
+}
+function schedule(){
+ clearTimeout(timer);
+ if(game&&!game.done&&game.turn!==0){
+  timer=setTimeout(()=>{if(!game.done&&game.turn!==0){const v=cpuView(game,game.turn);act(cpuChoose(v,game.rng))}},game.players[0].out?260:520);
+ }
+}
+function newRound(){
+ clearTimeout(timer);startRound(game);selected=null;lastLog='LOW と MID を1枚ずつ配りました。';show('result',false);render();schedule();
+}
+$('begin').onclick=()=>{game=createGame(Number($('count').value)+1);show('start',false);show('help',false);show('game');newRound();$('hand').querySelector('button')?.focus()};
+$('next').onclick=()=>{newRound();$('hand').querySelector('button')?.focus()};
+$('again').onclick=()=>{clearTimeout(timer);game=null;document.body.classList.remove('playing');show('game',false);show('help',false);show('start');$('begin').focus()};
+for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>{if(game&&!game.done&&game.turn===0&&!b.disabled)act(b.dataset.action)};
+function openHelp(button){helpReturn=button;show('help');$('help').scrollIntoView({block:'start'});$('close-help').focus()}
+$('help-start').onclick=()=>openHelp($('help-start'));$('help-game').onclick=()=>openHelp($('help-game'));
+$('close-help').onclick=()=>{show('help',false);helpReturn?.focus()};
+</script></body></html>

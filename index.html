@@ -748,7 +748,7 @@ function reset(){
    state.preview=false;state.auto=false;risk=read('risk',true);
    history.replaceState(null,'',location.href.split('#')[0]);
  }
- if(master){master.disconnect();master=ac.createGain();master.gain.value=.48;master.connect(ac.destination)}Object.assign(state,{phase:'home',iter:null,g:null,wait:0,fast:false,ms:0,tick:null,minimum:0,skipAt:-Infinity,guardUntil:0,lines:new Map(),message:'',held:false,breaking:false});clearFx();parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}
+ if(master){master.disconnect();master=ac.createGain();master.gain.value=.48;master.connect(ac.destination)}Object.assign(state,{phase:'home',iter:null,g:null,wait:0,fast:false,ms:0,tick:null,minimum:0,skipAt:-Infinity,guardUntil:0,gateAt:0,lines:new Map(),message:'',held:false,breaking:false});clearFx();parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}
 
 const events={
  delete:['投稿削除','自分の手札から1枚選んで消そう。'],
@@ -1142,7 +1142,7 @@ function step(input){
  if(typeof v==='string'){
    state.phase=v;state.wait=0;
    // A tap meant for the animation must not become a move, a stop or the next round.
-   const now=performance.now();
+   const now=state.gateAt=performance.now();
    state.guardUntil=v==='notice'?now+600:now-state.skipAt<350?now+300:state.auto?0:now+350;
    state.skipAt=-Infinity;
  }else{
@@ -1208,15 +1208,16 @@ function act(a){
  const g=state.g;
  if(a==='rule'){dialog(g.rule.name,pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'detail')+'<p>'+g.rule.text+'　あなたの上限 '+g.players[0].limit+'</p>');return}
  if(a==='fast'){state.fast=!state.fast;save('fast',state.fast);nav(g);tell(state.fast?'早送りオン':'早送りオフ');if(state.phase==='busy'&&state.fast)skip();return}
- const tap=performance.now();
- if(state.phase==='notice'){if(tap<state.guardUntil)state.guardUntil=Math.max(state.guardUntil,tap+250);else step();return}
+ // Repeated taps extend the pause, but never past this limit: the game must not look frozen.
+ const tap=performance.now(),longest=state.gateAt+(state.phase==='input'?2000:state.phase==='notice'?1800:900);
+ if(state.phase==='notice'){if(tap<state.guardUntil)state.guardUntil=Math.min(longest,Math.max(state.guardUntil,tap+250));else step();return}
  if(state.phase==='home'){
    if(a==='start'){if(mode===0)risk=true;start();return}
    if(/^[nm][012]$/.test(a)){if(a[0]==='n')save('count',count=+a[1]+2);else save('mode',mode=+a[1]);settings();note(500+90*Number(a[1]))}
    return;
  }
  if(['input','result','champion'].includes(state.phase)&&tap<state.guardUntil&&
-    (['L','M','H','pass','E','next','again'].includes(a)||a.startsWith('del'))){state.guardUntil=tap+300;return}
+    (['L','M','H','pass','E','next','again'].includes(a)||a.startsWith('del'))){state.guardUntil=Math.min(longest,Math.max(state.guardUntil,tap+300));return}
  if(state.phase==='champion'){if(a==='again')start();if(a==='share')share();return}
  if(state.phase==='result'){if(a==='next')step();return}
  if(a==='risk'){

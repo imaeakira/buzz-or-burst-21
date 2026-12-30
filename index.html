@@ -448,6 +448,11 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 }
 
 
+/* Readable counters, and more room for the decks on short phones */
+.aside{color:#ffe98a;font-size:15px}
+.scene .primary{flex:none}
+@media(max-width:700px) and (min-height:640px){.scores,.pile small{font-size:14px}}
+@media(max-height:600px) and (orientation:portrait){.rival .speech{display:none}#board{grid-template-rows:14% 17% 30% 39%}.dock{gap:4px}}
 </style></head><body>
 <div id="app">
 <div id="world"><div class="rays"></div><div class="dots"></div><div class="sky"></div></div>
@@ -489,11 +494,11 @@ function unseen(hand,type){
  return PILES[type].map(n=>{const card=type+n;return [card,3-hand.filter(x=>base(x)===card).length]}).filter(x=>x[1]>0);
 }
 function riskFor(hand,type,limit,rt=false,known=[]){
- let bad=0,total=0,expected=0;
+ let bad=0,total=0,expected=0,ban=0;
  for(const [card,n] of unseen(known.length?hand.concat(known):hand,type)){
-   const e=evaluate([...hand,card+(rt?'*':'')],limit);total+=n;bad+=n*Number(e.disqualified);expected+=n*e.score;
+   const e=evaluate([...hand,card+(rt?'*':'')],limit);total+=n;bad+=n*Number(e.disqualified);ban+=n*Number(e.disqualified&&!e.burst);expected+=n*e.score;
  }
- return {bad,total,risk:total?bad/total:null,expected:total?expected/total:null};
+ return {bad,ban,total,risk:total?bad/total:null,expected:total?expected/total:null};
 }
 function shuffled(cards,rng){
  const a=cards.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
@@ -612,13 +617,14 @@ function cpuChoose(view,rng=Math.random){
  }
  if(!pending&&(view.alone||now.disqualified||draws>=maxDraws))return 'pass';
  const style={
-  'しんちょう':{risk:.12,target:16,penalty:9},
-  'ふつう':{risk:.30,target:18,penalty:4},
-  'バズりたい':{risk:.64,target:21,penalty:0}
+  // hope: how far a player looks only at the score after a safe draw.
+  'しんちょう':{risk:.12,target:16,penalty:9,hope:0},
+  'ふつう':{risk:.40,target:19,penalty:0,hope:.8},
+  'バズりたい':{risk:.36,target:21,penalty:0,hope:1}
  }[personality];
  const options=available.map(t=>({t,...riskFor(hand,t,limit,view.rt,view.known)}))
    .filter(x=>x.total&&(pending||x.risk<=style.risk))
-   .map(x=>({...x,utility:x.expected-style.penalty*x.risk+(x.t==='H'&&personality==='バズりたい'?1.5:0)}))
+   .map(x=>({...x,utility:x.expected/Math.max(.05,1-x.risk)**style.hope-style.penalty*x.risk+(x.t==='H'&&personality==='バズりたい'?1.5:0)}))
    .sort((a,b)=>b.utility-a.utility);
  if(pending)return options[0].t;
  if(view.canEvent&&draws+1<maxDraws&&now.raw<limit-5&&rng()<(view.behind?.29:.13))return 'E';
@@ -645,10 +651,10 @@ function simulateMatch(count,rng,cap=10000,mode=1){
 /* RULES-END */
 const META={
  'L-1':['匿名アカウント（裏垢）','「誰にも気づかれない」','実名を隠した投稿でも完全匿名ではない'],
- L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿'],
+ L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿','見せた相手が画面を撮って広めると、外に出ることもあるよ。'],
  L1:['朝ごはん投稿','「今日の朝食〜」','日常の何気ない投稿'],
- L2:['ペットの写真','「うちの犬かわいい♡」','動物の写真、個人情報なし'],
- L3:['空の写真','「今日の夕焼けきれい」','風景写真、安全な投稿'],
+ L2:['ペットの写真','「うちの犬かわいい♡」','動物の写真、個人情報なし','背景に、家や住所が写っていないか、見てみよう。'],
+ L3:['空の写真','「今日の夕焼けきれい」','風景写真、安全な投稿','景色や時刻から、場所が分かることもあるよ。'],
  L4:['好きな曲紹介','「この曲リピートしてる」','趣味の共有、無難な内容'],
  M2:['趣味の話','「推しが尊い」','好きなものについて語る'],
  M3:['おすすめ紹介','「このゲーム面白い！」','情報共有、ポジティブな内容'],
@@ -712,7 +718,8 @@ function logo(){
 }
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('bob21.'+k))??f}catch{return f}};
 function save(k,v){if(state.preview)return;try{localStorage.setItem('bob21.'+k,JSON.stringify(v))}catch{}}
-let count=3,mode=1,sound=read('sound',true),risk=read('risk',true),book=new Set(read('book',[]));
+const within=(k,f,lo,hi)=>{const v=read(k,f);return Number.isInteger(v)&&v>=lo&&v<=hi?v:f};
+let count=within('count',3,2,4),mode=within('mode',1,0,2),knownEvents=new Set([].concat(read('events',[]))),sound=read('sound',true),risk=read('risk',true),book=new Set(read('book',[]));
 const modes=['はじめて','いつもの','ぜんぶ入り'],notes=['ルールは毎回同じ。危険度つき！','毎ラウンド、ルールカードで変化！','ルールカードとイベントで大逆転！'];
 function chooseRow(k,title,values){
  return `<section><h2 class="label">${icon(k==='n'?'people':'pad')}${title}</h2><div class="choices ${k==='m'?'modes':''}">${values.map((txt,i)=>btn(k+i,txt+'<i class="check">'+icon('check')+'</i>','choice')).join('')}</div></section>`;
@@ -777,6 +784,8 @@ function face(i,m=0){
 const cups=n=>'<span class="cups" aria-label="トロフィー'+n+'枚">'+[1,2,3].map(k=>k<=n?'<i>'+icon('cup')+'</i>':icon('cup')).join('')+'</span>';
 const tell=t=>$('live').textContent=t;
 const percent=r=>Math.round(100*r)+'%';
+// Say BAN when the total is safe and only a combination can disqualify.
+const odds=r=>(r.bad&&r.ban===r.bad?'BAN ':'失格 ')+percent(r.risk);
 function nav(g){
  $('app').className='playing'+(state.fast?' fast':'');
  $('brand').textContent='ROUND '+g.round;
@@ -788,8 +797,8 @@ function watching(g){
  return !g.done&&!eligible(g,0)&&!(g.pending&&(g.turn===0||g.pending.queue?.includes(0)));
 }
 function pileInfo(g,t){
- const p=g.players[0],r=riskFor(p.hand,t,p.limit,p.rt,p.known).risk;
- return {color:risk&&r>.4?'#ffb6c6':'white',text:!g.decks[t].length?'山が空':risk?'失格 '+percent(r):'投稿する'};
+ const p=g.players[0],r=riskFor(p.hand,t,p.limit,p.rt,p.known);
+ return {color:risk&&r.risk>.4?'#ffb6c6':'white',text:!g.decks[t].length?'山が空':risk?odds(r):'投稿する'};
 }
 function board(deal=false,move=null){
  const g=state.g,p=g.players[0],e=evaluate(p.hand,p.limit),a=e.raw/p.limit;
@@ -836,12 +845,12 @@ function album(found=book){
 }
 function help(){
  dialog('遊び方',`<p class="caution">数字や役はゲームのルールで、現実の SNS で炎上や特定が起きる確率ではありません。</p><h3>山を選んで、投稿しよう！</h3><p>最初はLOWとMIDが1枚ずつ。合計が「バズ」だよ。上限（ふつうは21）を超えると炎上して失格！ 上限を守って最高点をねらおう。</p>
- <h3>投稿する？　ここで止まる？</h3><p>山はLOW（−1〜4）、MID（2〜7）、HIGH（5〜10）。各数字が3枚ずつで、毎回ぜんぶ戻して切るよ。1人3回まで引けるよ。全員が続けて止まるか、引ける人がいなくなったら公開。誰かが引けば、止まった人もまた選べるよ。失格のめやすは自分の手札と、捨てた札・渡した札・公開された2倍札から計算。相手の伏せ札は使わないよ。手札をタップすると拡大できるよ。</p>
+ <h3>投稿する？　ここで止まる？</h3><p>山はLOW（−1〜4）、MID（2〜7）、HIGH（5〜10）。各数字が3枚ずつで、毎回ぜんぶ戻して切るよ。1人3回まで引けるよ。全員が続けて止まるか、引ける人がいなくなったら公開。誰かが引けば、止まった人もまた選べるよ。失格のめやすは自分の手札と、捨てた札・渡した札・公開された2倍札から計算。相手の伏せ札は使わないよ。「BAN」と出たら、合計ではなく、カードの組み合わせで失格になる割合だよ。手札をタップすると拡大できるよ。</p>
  <h3>トロフィー3枚で優勝！</h3><p>同点なら誰ももらえないよ。単独トップで1枚。銀で10万人、金で100万人、ダイヤで1000万人のフォロワーを集めよう。金の間は上限−1。失格で1枚失うよ。</p>
  <h3>BUZZ役は＋6点。BAN役は失格！</h3><p>役の加点は上限に数えないよ。BANは合計に関係なく失格だよ。</p>
  ${btn('book',icon('book')+'役の図鑑','sub')}
  <h3>ルールカード</h3><p>「いつもの」から毎回1枚めくるよ。通常は変化なし。深夜テンションは上限−3、学校行事週は引ける回数＋1、承認欲求MAXは上限＋5。</p>
- <h3>イベントカード</h3><p>「ぜんぶ入り」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。</p>
+ <h3>イベントカード</h3><p>「ぜんぶ入り」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。最後の1回で「リツイート爆増」が出ると、2倍にする札を引けないまま終わることもあるよ。</p>
  ${EVENTS.map(k=>`<div class="entry">${pic('event-'+k)}<div><b>${events[k][0]}</b><small>${events[k][1]}</small></div></div>`).join('')}
  <p>キー操作　1・2・3 で山、E でイベント、スペースで止まる。演出はタップで短くできるよ。</p>
  <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）<br>絵には画像生成AI（Google Gemini など）を使いました。</small></p>${btn('close','閉じる','sub cancel')}`);
@@ -870,7 +879,7 @@ function sfx(k){
  if(k==='stamp'){note(165,.28,'square',.22,0,40);note(66,.41,'triangle',.5)}
  if(k==='fire')for(let j=0;j<8;j++)note(110+j*31,.46,'sawtooth',.085,j*.055,32);
  if(k==='win')[523,659,784,1047,784,1047].forEach((f,i)=>note(f,.43,'triangle',.25,i*.11));
- if(['stamp','stop','fire','win'].includes(k)&&!reduced.matches&&!state.auto&&!state.preview&&navigator.userActivation?.hasBeenActive)navigator.vibrate?.(k==='stop'?18:40);
+ if(['stamp','stop','fire','win'].includes(k)&&sound&&!reduced.matches&&!state.auto&&!state.preview&&navigator.userActivation?.hasBeenActive)navigator.vibrate?.(k==='stop'?18:40);
 }
 const canvas=$('particles'),ctx=canvas.getContext('2d');
 let parts=[];
@@ -921,22 +930,27 @@ function* specialCard(k,i=0){
  const g=state.g,rule=!k;
  const [title,desc]=rule?[g.rule.name,g.rule.text]:events[k];
  flipScene(rule?'rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)]:'event-'+k,rule?'ROUND '+g.round:g.players[i].name+'のイベント',rule?'今回のルールは…':'何が起こるかな？',rule?'rule':'event');
- yield 360;turnCard(title,desc);yield hold(rule?950:1450,900);clearFx();
+ yield 360;turnCard(title,desc);
+ if(k&&!knownEvents.has(k)){
+   if(!state.preview){knownEvents.add(k);save('events',[...knownEvents])}
+   $('fx').querySelector('small').outerHTML=btn('ok','わかった','primary');yield* reading(1450);
+ }else yield hold(rule?950:1450,900);
+ clearFx();
 }
 function danger(loss,limit){
  const ban=loss.bans[0];$('main').classList.add('shake');
  if(ban){
    const pair=ban.name===BAN[0][0]?[loss.hand.some(c=>base(c)==='M7')?'M7':'H7','H10']:['H8',ban.name===BAN[1][0]?'H10':'H9'];
-   scene(`<div class="bad"></div><div class="bigword stamp">BAN</div><div class="combo">${pair.map(c=>pic(c)).join('')}</div><h2>${ban.name}</h2><p>なぜアウト？　${ban.reason}</p>`);sfx('stamp');
+   scene(`<div class="bad"></div><div class="bigword stamp">BAN</div><div class="combo">${pair.map(c=>pic(c)).join('')}</div><h2>${ban.name}</h2><p>なぜアウト？　${ban.reason}</p>${btn('ok','わかった','primary')}`,'');sfx('stamp');
  }else{
    state.burning=true;state.spark=0;
-   scene(`<div class="bad"></div><div class="ember">${sticker('fire')+sticker('fire')}</div><div class="bigword">炎上</div><h2>${loss.raw} バズ！ 上限 ${limit} 超え</h2><p>バーストで失格…</p>${['それはちょっと…','引いた','えっ！？','びっくり…','まって…','本当に？'].map((s,i)=>`<div class="comment" style="--x:${[5,65,29,7,65,40][i]}%;--y:${[13,20,27,73,78,86][i]}%;--a:${i%2?6:-6}deg;animation-delay:${i*.08}s">${s}</div>`).join('')}`,'');sfx('fire');scatter('fire',36);
+   scene(`<div class="bad"></div><div class="ember">${sticker('fire')+sticker('fire')}</div><div class="bigword">炎上</div><h2>${loss.raw} バズ！ 上限 ${limit} 超え</h2><p>投稿しすぎて、失格…</p>${['それはちょっと…','引いた','えっ！？','びっくり…','まって…','本当に？'].map((s,i)=>`<div class="comment" style="--x:${[5,65,29,7,65,40][i]}%;--y:${[13,20,27,73,78,86][i]}%;--a:${i%2?6:-6}deg;animation-delay:${i*.08}s">${s}</div>`).join('')}`,'');sfx('fire');scatter('fire',36);
  }
 }
 function celebrate(role){
  const g=state.g,h=g.players[0].hand.map(base);
  const cards=role===BUZZ[0][0]?['L4','M2','M3']:role===BUZZ[1][0]?['M3','M5','M6']:['L-1','L0',h.filter((c,i)=>c[0]==='L'&&i!==h.indexOf('L-1')&&i!==h.indexOf('L0'))[0]];
- scene(`<div class="win"><div class="bigword">＋6</div><div class="combo">${cards.map(c=>pic(c)).join('')}</div></div><h2>${role}</h2><p>BUZZ役！ 上限はそのまま</p>`);scatter('confetti');sfx('win');
+ scene(`<div class="win"><div class="bigword">+6</div><div class="combo">${cards.map(c=>pic(c)).join('')}</div></div><h2>${role}</h2><p>${role===BUZZ[2][0]?'見せる相手を考えた投稿！<br>でも、だれかが広めることもあるよ。':'BUZZ役！ 上限はそのまま'}</p>`);scatter('confetti');sfx('win');
 }
 function roll(node,from,to){
  if(!node)return;
@@ -951,6 +965,8 @@ function results(g,upTo,final=false){
  const title=wp?wp.name+'の勝ち！':leaders.length?'同点！':'全員失格！';
  const praise=!final?'':w===0&&state.held?'止まれる人！ ':w>0?say(wp,'win')+' ':'';
  const encore='トロフィーはおあずけ';
+ // One card size for every row, set by the longest hand.
+ const most=Math.max(2,...rows.map((e,i)=>(e.hand||g.players[i].hand).length));
  $('main').innerHTML=`<div class="result" style="--rows:${rows.length}"><h2>${final?title:'手札オープン！'}</h2>
  ${rows.map((e,i)=>{
  const p=g.players[i],shown=i<=upTo,h=e.hand||p.hand;
@@ -958,38 +974,45 @@ function results(g,upTo,final=false){
  const status=e.bans.length?'<span class="banname">'+e.bans[0].name.replace('BAN','<br>BAN')+'</span>':'炎上';
  return `<div class="row ${highlight?wp?'best':leaders.length?'tied':'burnt':''}">
  <div class="identity">${face(p.avatar,final&&i===w?4:shown&&p.out?3:0)}<div class="name">${p.name}<br>${cups(p.trophies-(final?0:e.change))}</div></div>
- <div class="cards" style="--n:${h.length}">${h.map(c=>`<span class="tile ${i===upTo&&!final?'reveal':''}">${pic(shown?c:'back-'+c[0])}${shown&&c.endsWith('*')?'<b class="twice">×2</b>':''}</span>`).join('')}</div>
- <div id="points${i}" class="points">${!shown?'？':p.out?status:e.score}${shown&&e.bonus&&!p.out?'<small>役 ＋'+e.bonus+'</small>':''}${final&&e.change<0?'<small>−1 枚</small>':''}</div></div>`;
+ <div class="cards" style="--n:${most}">${h.map(c=>`<span class="tile ${i===upTo&&!final?'reveal':''}">${pic(shown?c:'back-'+c[0])}${shown&&c.endsWith('*')?'<b class="twice">×2</b>':''}</span>`).join('')}</div>
+ <div id="points${i}" class="points">${!shown?'？':p.out?status:e.score}${shown&&e.bonus&&!p.out?'<small>'+e.raw+'＋役'+e.bonus+'</small>':''}${final&&e.change<0?'<small>−1 枚</small>':''}</div></div>`;
  }).join('')}
  <div class="award">${!final?'順番に公開中…':!wp?'<div class="encore">'+icon('cup')+encore+'<small>'+(leaders.length?'次こそ単独トップへ！':'次は上限を守って再挑戦！')+'</small></div>':pic('trophy-'+tiers[n],'deal')+'<span>'+praise+'フォロワー'+followers[n]+'！<br>'+['','銀を獲得','金を獲得！ 次は上限−1','ダイヤを獲得'][n]+'</span>'}</div>
  ${final?btn('next',g.winner===null?'次のラウンド':'優勝を見る','primary'):''}</div>`;
  if(final)tell(title+' '+praise+(wp?'フォロワー'+followers[n]:encore));
 }
 function champion(){
- const g=state.g,w=g.players[g.winner],s=state.stats;
+ const g=state.g,w=g.players[g.winner],s=state.stats,mine=g.winner===0;
  state.title=s.fires>=3?'炎のチャレンジャー':s.stops>=3?'引き際の達人':s.fires===0?'冷静な投稿職人':'バズの探検家';
- $('main').innerHTML=`<div class="scene champ"><h2>${w.name}が優勝！</h2><div class="combo win">${tiers.slice(1).map(t=>pic('trophy-'+t,'deal')).join('')}</div><b>フォロワー1000万人！</b><p>あなたの称号「${state.title}」</p>
- <p>${g.round}ラウンド　停止 ${s.stops}回　炎上 ${s.fires}回</p>
- ${btn('again',icon('play')+'もう1回','primary')}<div class="links">${btn('share','結果を共有')+btn('home','タイトルへ')}</div><small id="shared"></small></div>`;
- tell(w.name+'が優勝！ あなたの称号は'+state.title);sfx('win');scatter('confetti',70);
+ $('main').innerHTML=`<div class="scene champ"><h2>${w.name}が優勝！</h2><div class="combo win">${tiers.slice(1).map(t=>pic('trophy-'+t,'deal')).join('')}</div><b>${mine?'フォロワー1000万人！':'あなたは、あと'+(3-g.players[0].trophies)+'枚だった！'}</b><p>あなたの称号「${state.title}」</p>
+ <p>${g.round}ラウンド　停止 ${s.stops}回　失格 ${s.fires}回</p>
+ ${btn('again',icon('play')+'もう1回','primary')}<div class="links">${btn('share','結果を共有')+btn('home','タイトルへ')}</div><small id="shared">本物の SNS では、投稿の前に、ひと呼吸。</small></div>`;
+ tell(w.name+'が優勝！ あなたの称号は'+state.title);
+ if(mine){sfx('win');scatter('confetti',70)}else{note(523,.2);note(392,.32,'triangle',.18,.18)}
 }
 async function share(){
  const g=state.g,s=state.stats,url='https://imaeakira.github.io/buzz-or-burst-21/';
- const text='BUZZ or BURST 21　'+g.players[g.winner].name+'が優勝！ '+g.round+'ラウンド、停止'+s.stops+'回、炎上'+s.fires+'回。称号「'+state.title+'」';
+ const text='BUZZ or BURST 21　'+(g.winner?g.players[g.winner].name:'わたし')+'が優勝！ '+g.round+'ラウンド、停止'+s.stops+'回、失格'+s.fires+'回。称号「'+state.title+'」';
  if(navigator.share)try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}
  const msg=$('shared');if(!msg)return;
  try{await navigator.clipboard.writeText(text+' '+url);msg.textContent='コピーしました！'}
  catch{const el=document.createElement('textarea');el.value=text+' '+url;msg.replaceChildren(el);el.select();if(document.execCommand('copy'))msg.textContent='コピーしました！'}
 }
 
+// The reason for a ban, and an event met for the first time, stay until the player has read them.
+function* reading(ms){
+ if(state.auto||state.preview){yield hold(ms);return}
+ $('fx').querySelector('[data-do=ok]').focus({preventScroll:true});
+ yield 'notice';
+}
 // Protected waits use real, visible time even when the speed button is on.
 const hold=(ms,min=800)=>({ms,min});
 function* suspense(r){
  if(r<=.1){yield 330;return}
- const beats=1+Math.round(r*3);
+ const beats=1+Math.max(0,Math.round(r*4-.3));
  let played=1;sfx('beat');
  state.tick=f=>{if(f<1&&f*beats>=played){sfx('beat');played++}};
- yield beats*(420-150*r);
+ yield beats*(420-90*r);
 }
 function* transfer(g,move){
  const q=g.players[move.i];
@@ -1025,7 +1048,7 @@ function* match(g){
  while(g.winner===null){
    state.tutorial=g.round===0&&!state.seen;
    startRound(g,state.tutorial?0:null);greet(g);
-   state.message='';state.held=false;state.tips=new Set();
+   state.message='';state.held=false;state.stopped=false;state.tips=new Set();
    const shownPass=new Set();
    nav(g);$('main').innerHTML='';
    if(g.mode)yield* specialCard(null);
@@ -1036,7 +1059,7 @@ function* match(g){
      if(!i){
        state.phase='input';board();tell('あなたの番。'+before.raw+'バズ。上限'+me.limit+'。'+(g.pending?g.pending.kind==='reply'?'もう1枚引こう':'消す手札を選ぼう':'山を選んで投稿'));
        a=yield 'input';
-       if(state.tutorial){if(!g.pending&&!me.rt)state.tips.add(me.draws);state.seen=true;save('seen',true)}
+       if(state.tutorial&&!g.pending&&!me.rt)state.tips.add(me.draws);
        if(!g.pending)state.held=a==='pass'&&before.raw>=me.limit-4;
      }else{
        a=cpuChoose(cpuView(g,i),g.rng);
@@ -1046,7 +1069,7 @@ function* match(g){
          state.message=q.name+'の番';board();yield watch?65:190;
        }
      }
-     const r=TYPES.includes(a)&&!i?riskFor(q.hand,a,q.limit,q.rt,q.known).risk:0;
+     const chance=TYPES.includes(a)&&!i?riskFor(q.hand,a,q.limit,q.rt,q.known):null,r=chance?.risk||0;
      const move=advance(g,a);
      if(repeat)continue;
      if(i)say(q,q.out?'out':a==='pass'?'pass':'draw');
@@ -1055,10 +1078,11 @@ function* match(g){
        yield* specialCard(move.event,i);
        if(move.event==='influencer')yield* transfer(g,move);
      }else if(a==='pass'&&!i){
-       state.stats.stops++;sfx('stop');scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
+       if(!state.stopped){state.stopped=true;state.stats.stops++}
+       sfx('stop');scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
      }else if(move.card&&(!i||move.card.endsWith('*'))){
        const c=move.card,d=META[base(c)];
-       flipScene(c,i?q.name+'が公開！':r>.4?'ドキドキ…':'投稿中…',i?'数字が2倍！':risk?'失格 '+percent(r):'どうなる…？',a,r);
+       flipScene(c,i?q.name+'が公開！':r>.4?'ドキドキ…':'投稿中…',i?'数字が2倍！':risk&&chance?odds(chance):'どうなる…？',a,r);
        yield* suspense(r);
        turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(940,900);clearFx();
      }
@@ -1069,7 +1093,8 @@ function* match(g){
      board(false,move);
      if(i){
        tell(state.message);sfx(q.out?'fire':a==='pass'?'stop':'draw');
-       if(after.raw===before.raw)yield watch?145:430;
+       if(q.out)scatter('fire',26);
+       if(after.raw===before.raw)yield q.out?900:watch?145:430;
      }
      if(after.raw!==before.raw&&!wasOut)yield* meter(before,after,me);
      state.breaking=false;
@@ -1078,16 +1103,17 @@ function* match(g){
        for(const x of [...fresh,...after.bans])book.add(x.name);
        if(fresh.length||after.bans.length)save('book',[...book]);
        if(me.out){
-         if(me.loss.burst)state.stats.fires++;
-         danger(me.loss,me.limit);yield hold(me.loss.bans.length?2400:1650);clearFx();
+         state.stats.fires++;
+         danger(me.loss,me.limit);if(me.loss.bans.length)yield* reading(2400);else yield hold(1650);clearFx();
        }else{
-         for(const x of fresh){celebrate(x.name);yield 1530;clearFx()}
+         for(const x of fresh){celebrate(x.name);yield x.name===BUZZ[2][0]?2600:1530;clearFx()}
          if(after.raw===me.limit&&before.raw!==me.limit){
            scene('<div class="win"><div class="bigword">'+me.limit+'</div></div><h2>ぴったり！</h2>');sfx('win');scatter('confetti',56);yield 1330;clearFx();
          }
        }
      }
    }
+   if(state.tutorial){state.seen=true;save('seen',true)}
    state.tutorial=false;
    for(let i=0;i<g.players.length;i++){
      results(g,i);sfx('flip');let e=g.result.rows[i];
@@ -1115,7 +1141,9 @@ function step(input){
  const {value:v}=state.iter.next(input);
  if(typeof v==='string'){
    state.phase=v;state.wait=0;
-   state.guardUntil=performance.now()-state.skipAt<350?performance.now()+300:0;
+   // A tap meant for the animation must not become a move, a stop or the next round.
+   const now=performance.now();
+   state.guardUntil=v==='notice'?now+600:now-state.skipAt<350?now+300:state.auto?0:now+350;
    state.skipAt=-Infinity;
  }else{
    state.wait=state.duration=v.ms??v;state.minimum=v.min||0;
@@ -1129,8 +1157,14 @@ function skip(){
  if(state.minimum>0){state.wait=state.minimum;return}
  step();
 }
+let preloaded=false;
+function preload(){
+ if(preloaded)return;preloaded=true;
+ const ids=[...Object.keys(META),...TYPES.map(k=>'back-'+k),...EVENTS.map(k=>'event-'+k),...['normal','night','school','max'].map(k=>'rule-'+k),...['silver','gold','diamond'].map(k=>'trophy-'+k)];
+ for(const id of ids)new Image().src='img/'+id+'.webp';
+}
 function start(){
- reset();state.seen=state.seen||read('seen',false);state.g=createGame(count,Math.random,mode);state.stats={stops:0,fires:0};state.iter=match(state.g);step();
+ reset();preload();state.fast=read('fast',false)===true;state.seen=state.seen||read('seen',false);state.g=createGame(count,Math.random,mode);state.stats={stops:0,fires:0};state.iter=match(state.g);step();
 }
 let last=0;
 function pause(){
@@ -1152,6 +1186,11 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 document.addEventListener('visibilitychange',pause);
+let width=innerWidth;
+addEventListener('resize',()=>{
+ if(width===innerWidth)return;
+ width=innerWidth;if(state.phase==='input'&&!state.preview&&!modal.open)board();
+});
 reduced.addEventListener?.('change',()=>{if(reduced.matches){parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}});
 modal.addEventListener('close',pause);
 function act(a){
@@ -1168,14 +1207,16 @@ function act(a){
  if(a==='quit'){dialog('試合をやめる？',btn('close','続ける','sub cancel')+btn('home','やめてタイトルへ','sub cancel'));return}
  const g=state.g;
  if(a==='rule'){dialog(g.rule.name,pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'detail')+'<p>'+g.rule.text+'　あなたの上限 '+g.players[0].limit+'</p>');return}
- if(a==='fast'){state.fast=!state.fast;nav(g);tell(state.fast?'早送りオン':'早送りオフ');if(state.phase==='busy'&&state.fast)skip();return}
+ if(a==='fast'){state.fast=!state.fast;save('fast',state.fast);nav(g);tell(state.fast?'早送りオン':'早送りオフ');if(state.phase==='busy'&&state.fast)skip();return}
+ const tap=performance.now();
+ if(state.phase==='notice'){if(tap<state.guardUntil)state.guardUntil=Math.max(state.guardUntil,tap+250);else step();return}
  if(state.phase==='home'){
    if(a==='start'){if(mode===0)risk=true;start();return}
-   if(/^[nm][012]$/.test(a)){if(a[0]==='n')count=+a[1]+2;else mode=+a[1];settings();note(500+90*Number(a[1]))}
+   if(/^[nm][012]$/.test(a)){if(a[0]==='n')save('count',count=+a[1]+2);else save('mode',mode=+a[1]);settings();note(500+90*Number(a[1]))}
    return;
  }
- if(['input','result','champion'].includes(state.phase)&&performance.now()<state.guardUntil&&
-    (['L','M','H','pass','E','next','again'].includes(a)||a.startsWith('del')))return;
+ if(['input','result','champion'].includes(state.phase)&&tap<state.guardUntil&&
+    (['L','M','H','pass','E','next','again'].includes(a)||a.startsWith('del'))){state.guardUntil=tap+300;return}
  if(state.phase==='champion'){if(a==='again')start();if(a==='share')share();return}
  if(state.phase==='result'){if(a==='next')step();return}
  if(a==='risk'){
@@ -1190,7 +1231,7 @@ function act(a){
  }
  if(a.startsWith('view')){
    const c=g.players[0].hand[+a.slice(4)],m=META[base(c)];
-   dialog(m[0],pic(c,'detail')+'<h3>'+base(c)+'　'+value(c)+' バズ</h3><p>'+m[1]+'<br>'+m[2]+'</p>');return;
+   dialog(m[0],pic(c,'detail')+'<h3>'+base(c)+'　'+value(c)+' バズ</h3><p>'+m[1]+'<br>'+m[2]+'</p>'+(m[3]?'<p class="aside">ひとこと：'+m[3]+'</p>':''));return;
  }
  if(state.phase==='busy'){skip();return}
  if(state.phase==='input'&&legalActions(g).includes(a))step(a);
@@ -1198,12 +1239,13 @@ function act(a){
 document.addEventListener('click',e=>{
  const el=e.target.closest('button');
  if(el)act(el.dataset.do);
- else if(!modal.open&&state.phase==='busy'&&!e.target.closest('header'))act('skip');
+ else if(!modal.open&&['busy','notice'].includes(state.phase)&&!e.target.closest('header'))act('skip');
 });
 document.addEventListener('keydown',e=>{
  if(e.repeat||modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key===' '&&document.activeElement?.closest('button'))return;
  const a={'1':'L','2':'M','3':'H',e:'E',E:'E',' ':'pass'}[e.key];
- if(a&&['busy','input'].includes(state.phase)){e.preventDefault();act(a)}
+ if(a&&['busy','input','notice'].includes(state.phase)){e.preventDefault();act(a)}
 });
 
 

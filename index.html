@@ -5,36 +5,458 @@
 <title>BUZZ or BURST 21（体験版）</title>
 <meta name="description" content="SNSの「バズ」と「炎上」をカードにしたゲームの体験版。登録なし・広告なし・無料。">
 <meta property="og:type" content="website"><meta property="og:title" content="BUZZ or BURST 21（体験版）"><meta property="og:description" content="選べ。バズるか、燃えるか。登録なし・広告なし・無料で遊べます。"><meta property="og:url" content="https://imaeakira.github.io/buzz-or-burst-21/"><meta property="og:image" content="https://imaeakira.github.io/buzz-or-burst-21/img/ogp.png"><meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#090e28">
 <style>
-:root{color-scheme:light;--ink:#162846;--paper:#fffaf0;--accent:#ffbd28;--border:#162846;--low:#216a9d;--mid:#217b54;--high:#b83737}
-*{box-sizing:border-box}body{margin:0;background:#ffedba;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button{min-height:48px;border:2px solid var(--border);border-radius:12px;font-weight:800;cursor:pointer;background:#fff;touch-action:manipulation}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1355b9;outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}main{max-width:800px;margin:auto;padding:16px 12px 14px}h1,h2,h3,p{margin:0}h2{font-size:1.2rem}h3{font-size:1rem}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.brand{font-size:1rem;font-weight:1000;letter-spacing:.02em}.tag{font-size:.76rem;font-weight:700;white-space:nowrap}.panel{background:var(--paper);border:2px solid var(--border);border-radius:18px;padding:14px;box-shadow:0 4px 0 #d6a14e;margin-bottom:12px}.hero{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#ffdb5e,#ffb23e)}.hero h1{font-size:clamp(2.35rem,10vw,4rem);font-weight:1000;line-height:1;letter-spacing:-.045em;text-shadow:2px 2px #fff5cb}.hero .or{font-size:.52em;letter-spacing:0}.hero .subtitle{font-weight:900;margin:16px 0 5px;font-size:1.15rem}.hero p{margin-top:9px}.start-controls{display:grid;gap:12px;margin-top:20px}.start-controls label{font-weight:800}.start-controls select{display:block;width:100%;margin-top:5px;padding:10px;min-height:48px;border:2px solid var(--border);border-radius:10px;background:var(--paper)}.primary{background:var(--accent);box-shadow:0 3px 0 #a77514}.secondary{background:#fffaf1}.small{font-size:.82rem;color:#42536a}.rule{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.rule strong{font-size:1.1rem}.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{border:1px solid #b1a27e;padding:2px 7px;border-radius:30px;background:white;font-size:.76rem;font-weight:700}.opponents{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:9px}.op{min-width:0;background:#fff;border:1px solid #c7b892;border-radius:10px;padding:7px;font-size:.78rem}.op strong{display:block;overflow-wrap:anywhere}.backs{display:flex;gap:2px;margin:4px 0;flex-wrap:wrap}.back{position:relative;width:20px;aspect-ratio:5/7;border-radius:4px;border:1px solid var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;overflow:hidden}.back b{position:relative;z-index:1;background:#14253bcc;border-radius:3px;padding:0 2px}.back img{position:absolute;width:100%;height:100%;object-fit:cover}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;min-width:0;padding:6px;aspect-ratio:5/7;color:white;border:2px solid var(--ink);border-radius:10px;line-height:1.25}.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card .rank{position:relative;font-size:1.55rem;font-weight:1000;align-self:flex-start;display:inline-block;background:#14253b;color:#fff;border-radius:7px;padding:2px 5px}.card .name{position:relative;font-size:.79rem;background:#14253beb;border-radius:6px;padding:4px;overflow-wrap:anywhere}.L{background:var(--low)}.M{background:var(--mid)}.H{background:var(--high)}.scoreline{display:flex;align-items:center;justify-content:space-between;gap:10px}.big{font-size:1.9rem;font-weight:1000;line-height:1.1}.meter{height:15px;border:2px solid var(--ink);background:#fff;border-radius:10px;margin:8px 0;overflow:hidden}.meter>i{display:block;height:100%;background:#399c6c;border-radius:7px;transition:width .2s}.meter.warn>i{background:#e39713}.meter.danger>i{background:#b83737}.notice{padding:10px;margin-top:8px;border-left:5px solid #d59712;background:#fff0bc;border-radius:5px;font-size:.9rem}.notice.bad{border-color:#b83737;background:#ffded6}.notice.good{border-color:#217b54;background:#daf5df}.details{margin-top:10px;background:#fff;border:1px solid #cfbf97;border-radius:10px;padding:10px;min-height:48px;font-size:.9rem}.details strong{display:block}.playing main{padding-bottom:calc(155px + env(safe-area-inset-bottom,0px))}.actionbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),776px);z-index:5;background:#fff5d8f5;border:2px solid var(--ink);border-radius:16px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 10px #ac823544}.actionbar p{font-weight:800;font-size:.86rem;margin-bottom:6px;text-align:center}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.actions button{color:white;font-size:.9rem;line-height:1.3;padding:5px 2px}.actions small{display:block;font-size:.7rem;font-weight:600}.pass{width:100%;margin-top:6px}.result-list{display:grid;gap:9px;margin-top:10px}.result-player{background:#fff;border:1px solid #c6b78e;border-radius:12px;padding:10px}.result-player .cards{grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:4px}.result-player .card{aspect-ratio:5/7;max-width:88px;min-height:48px;padding:3px}.result-player .card .rank{font-size:1rem}.result-player .card .name{font-size:.65rem}.result-player h3{display:flex;justify-content:space-between;gap:10px}.result-player p{font-size:.85rem;margin-top:4px}.wide{width:100%;margin-top:10px}.help{font-size:.91rem}.help ul{padding-left:20px}.help li{margin:4px 0}.help h3{margin-top:12px}.hide{display:none!important}#status{min-height:1.5em}.log{margin-top:8px;font-size:.8rem;color:#42536a}.end{text-align:center;padding:20px}.end strong{font-size:2rem}
-@media(min-width:600px){main{padding:22px}.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.hero{padding:42px}.opponents{grid-template-columns:repeat(3,minmax(100px,1fr))}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active{transform:none!important}}
-.fan{display:flex;justify-content:center;margin:0 auto 14px;height:150px}.fan img{width:98px;height:auto;align-self:center;border-radius:9px;box-shadow:0 6px 14px rgba(60,30,0,.3);margin:0 -9px}.fan img:nth-child(1){transform:rotate(-11deg) translateY(6px)}.fan img:nth-child(2){z-index:1}.fan img:nth-child(3){transform:rotate(11deg) translateY(6px)}
-.card.pic .name{margin-top:auto}.card.pic .rank{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.credit{font-size:.8rem;text-align:center;margin:18px 6px 8px;line-height:1.7}.credit a{color:inherit}
-</style>
-</head>
-<body><main>
-<header><div class="brand">BUZZ <span>or</span> BURST 21</div><span class="tag">体験版・通信なし</span></header>
-<section id="start" class="panel hero">
-<div class="fan" aria-hidden="true"><img src="img/L1.webp" alt=""><img src="img/M7.webp" alt=""><img src="img/H9.webp" alt=""></div>
-<h1>BUZZ <span class="or">or</span><br>BURST 21</h1><p class="subtitle">選べ。バズるか、燃えるか。</p><p>21を超えずに、バズ得点を競おう。</p><p class="small">トロフィー3枚で優勝！</p>
-<div class="start-controls"><label>対戦人数<select id="count"><option value="1">あなた＋CPU 1人（2人）</option><option value="2" selected>あなた＋CPU 2人（3人）</option><option value="3">あなた＋CPU 3人（4人）</option></select></label><button class="primary" id="begin">はじめる</button><button class="secondary" id="help-start">遊び方</button></div>
-</section>
-<section id="help" class="panel help hide"><h2>遊び方</h2><ul><li>最初に LOW と MID を1枚ずつ配るよ。順番に山から引くかパスする。通常は3回まで。</li><li>数字の合計が上限を超えると炎上（バースト）。BAN役でも失格。</li><li>全員が続けてパスするか、引ける人がいなくなると公開。失格でない最高得点の1人がトロフィー1枚。同点はなし。</li><li>銀 → 金 → ダイヤで優勝。金の間は自分の上限−1。失格で持っているトロフィーを1枚失う。</li></ul>
-<h3>BUZZ役（各 +6点、バーストには入らない）</h3><ul><li>趣味コミュニティ：L4・M2・M3</li><li>ポジティブ発信者：M3・M5・M6</li><li>安全投稿マスター：L−1・L0・もう1枚のLOW</li></ul>
-<h3>BAN役（得点に関係なく失格）</h3><ul><li>個人特定：M7 または H7 と H10</li><li>名誉毀損：H8 と H10</li><li>炎上連鎖：H8 と H9</li></ul>
-<h3>ルールカード</h3><p>通常／深夜テンション（上限−3）／学校行事週（引く回数＋1）／承認欲求MAX（上限＋5）</p><button id="close-help" class="wide secondary">閉じる</button></section>
-<section id="game" class="hide">
-<div class="panel"><div class="rule"><strong id="round-title"></strong><span id="rule-title" class="chip"></span><span id="rule-effect" class="small"></span></div><div id="opponents" class="opponents"></div></div>
-<div class="panel" id="handpanel"><div class="scoreline"><div><h2>あなたの手札</h2><span class="small" id="trophy"></span></div><div><span class="big" id="total"></span><span id="limit"></span></div></div><div class="meter" id="meter" role="meter" aria-label="バズ得点と上限"><i></i></div><div class="scoreline small"><span id="draw-count"></span><span id="bonus"></span></div><p id="status" aria-live="polite" class="notice"></p><div id="hand" class="cards"></div><div id="detail" class="details" aria-live="polite">カードを押すと投稿の説明が見られます。</div><div id="log" class="log" aria-live="polite"></div></div>
-<div class="actionbar" id="actionbar"><p id="turn-label">あなたの番</p><div class="actions"><button data-action="L" class="L">L / LOW<small>穏当 −1〜4</small></button><button data-action="M" class="M">M / MID<small>中間 2〜7</small></button><button data-action="H" class="H">H / HIGH<small>過激 5〜10</small></button></div><button class="pass" data-action="pass">パス（ここで止まる）</button></div>
-<section id="result" class="panel hide"><h2 id="result-title" tabindex="-1"></h2><p id="risk" class="notice"></p><div id="results" class="result-list"></div><div id="result-detail" class="details" aria-live="polite">カードを押すと投稿の説明が見られます。</div><button id="next" class="primary wide">次のラウンド</button><div id="end" class="end hide"><strong id="champion"></strong><p>遊んでくれてありがとう！</p><button id="again" class="primary wide">もう一度</button></div></section>
-<button id="help-game" class="secondary wide">遊び方</button></section>
-<p class="credit">数字や役はゲームのルールです。現実の SNS で炎上や特定が起きる確率ではありません。<br>原作・制作：今江暁（個人の取り組み。特定の団体の公式のものではありません）</p>
-</main>
-<script>
+@font-face{font-family:d;src:url(fonts/dela.woff2);font-display:swap}
+@font-face{font-family:r;src:url(fonts/rock.woff2);font-display:swap}
+@font-face{font-family:z;src:url(fonts/zen.woff2);font-display:swap}
+:root{--ink:#060920;--cyan:#48e9ff;--gold:#ffdf37;--pink:#ff4278;--heat:#1b62df;--hot:#4be9ff;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#080d25;color:white;font:16px/1.45 z,sans-serif;text-align:center;overflow:hidden;user-select:none}
+h1,h2,h3,p{margin:0}strong,b,h1,h2,h3{font-weight:400;font-family:d,sans-serif}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;position:relative;background:none;color:inherit;border:0;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;min-width:44px;padding:0;transition:transform .14s,filter .14s}
+button:disabled{cursor:default}button:enabled:active{transform:translateY(3px) scale(.97)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.16);transform:translateY(-2px)}}
+svg{display:block;flex:none}img{display:block;pointer-events:none;border-radius:6%;object-fit:cover}
+small{font-size:12px}i{font-style:normal}.ic{width:1.4em;height:1.4em;vertical-align:middle;display:inline-block}
+#app{position:relative;height:100vh;height:100dvh;isolation:isolate;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+#world,.rays,.dots,.sky{position:absolute;inset:0;pointer-events:none}
+#world{z-index:-1;background:radial-gradient(ellipse at 29% 48%,#245cd3 0,#112d78 26%,transparent 60%),linear-gradient(122deg,#060f30,#111943 60%,#180d3a)}
+.rays{background:repeating-conic-gradient(from 14deg at 29% 48%,#4cbcff28 0deg 5deg,transparent 5.5deg 15deg,#548cff22 15.3deg 17deg,transparent 17.4deg 28deg);mask-image:radial-gradient(ellipse at 29% 48%,black,transparent 71%)}
+.dots{background:radial-gradient(#050a28 28%,transparent 31%) 0 0/7px 7px;opacity:.55;mask-image:linear-gradient(135deg,black,transparent 46%,#0006 77%,black)}
+.sky{top:auto;height:23%;background:linear-gradient(transparent,#04091f 95%),repeating-linear-gradient(90deg,transparent 0 6px,#080f30 6px 10px),repeating-linear-gradient(#101b47 0 7px,#29458a 7px 11px);clip-path:polygon(0 10%,4% 10%,4% 32%,6% 32%,6% 5%,9% 5%,9% 38%,13% 38%,13% 58%,16% 58%,16% 35%,21% 35%,21% 65%,26% 65%,26% 28%,31% 28%,31% 58%,38% 58%,38% 80%,45% 80%,45% 57%,51% 57%,51% 70%,64% 70%,64% 52%,69% 52%,69% 76%,77% 76%,77% 39%,81% 39%,81% 61%,86% 61%,86% 24%,90% 24%,90% 44%,94% 44%,94% 4%,97% 4%,97% 26%,100% 26%,100% 100%,0 100%)}
+header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);height:clamp(52px,8dvh,88px);flex:none;position:relative;z-index:12}
+.brand{display:flex;align-items:center;gap:9px;font:italic clamp(12px,1.25vw,17px) d;letter-spacing:.07em}
+.brand .ic{color:var(--gold);width:2em;height:2em;transform:rotate(-10deg)}
+#nav{margin-left:auto;display:flex;align-items:center;gap:10px}
+.round{border-radius:50%;background:#0b1232ce;border:1.5px solid #8399d2;width:46px;height:46px}
+#main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.home{width:min(93vw,1280px);height:100%;margin:auto;display:grid;grid-template-columns:55% 40%;align-items:center;justify-content:space-between;padding-bottom:5dvh}
+.hero{height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.art{width:min(100%,83dvh);aspect-ratio:1;position:relative;container-type:inline-size}
+.logo{width:95%;position:absolute;left:2%;top:2%;transform:rotate(-6deg);overflow:visible;z-index:2;filter:drop-shadow(0 6px 0 #05091e)}
+.logo text{font-family:d;paint-order:stroke fill;stroke-linejoin:round}
+.fan{position:absolute;inset:46% 0 0;display:flex;justify-content:center;align-items:start;filter:drop-shadow(0 10px 9px #030822aa)}
+.fan img{width:33%;border:3px solid #fff;box-shadow:0 0 0 4px var(--ink);transform:rotate(-18deg) translate(14%,9%);border-radius:7%}
+.fan img:nth-child(2){z-index:1;transform:rotate(-2deg) translateY(1%)}
+.fan img:last-child{transform:rotate(17deg) translate(-14%,9%)}
+.deco{position:absolute;z-index:3;filter:drop-shadow(0 4px 0 #070928);width:16%;transform:rotate(-15deg);top:42%;left:2%}
+.deco.right{left:83%;top:69%;transform:rotate(14deg);width:14%}
+.deco.star{left:80%;top:41%;width:10%}.deco.zap{left:6%;top:76%;width:10%;transform:rotate(12deg)}
+.tag{position:absolute;bottom:0;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;z-index:4;font:4.5cqw d;padding:.12em 1em .24em;background:var(--ink);clip-path:polygon(0 4%,100% 0,96% 55%,99% 100%,1% 100%,4% 49%)}
+.tag em{font-style:normal;color:var(--cyan)}.tag em+em{color:#ff587c}
+.settings{width:100%;display:flex;flex-direction:column;gap:clamp(22px,4dvh,46px);margin:auto}
+.label{display:flex;gap:10px;align-items:center;font:clamp(16px,1.55vw,22px) d;margin-bottom:14px;text-shadow:0 3px #040824}
+.label:after{content:'';flex:1;height:2px;background:linear-gradient(90deg,#6275ad,transparent)}
+.label svg{color:var(--cyan);width:1.32em}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice,.sub,.primary{border:2px solid #586b9e;border-radius:14px;background:linear-gradient(#243766,#16244b);box-shadow:inset 0 2px #ffffff18,0 5px #060a21;font:clamp(15px,1.45vw,20px) r}
+.choice{height:clamp(57px,8dvh,82px);gap:3px}
+.choice b{font-size:1.5em}.choice[aria-pressed=true]{background:linear-gradient(#65f6ff,#24cbee);border-color:#c1fcff;color:var(--ink);box-shadow:0 5px #0876b5,0 5px 20px #17c1ff44}
+.check{position:absolute;top:-7px;right:-6px;display:none;width:24px;height:24px;background:var(--ink);color:var(--cyan);border:2px solid;align-items:center;justify-content:center;border-radius:50%;font-size:13px}
+[aria-pressed=true] .check{display:flex}
+.modes .choice{height:clamp(90px,13dvh,132px);flex-direction:column;gap:5px;font-size:clamp(14px,1.3vw,19px)}
+.modes .pic{width:clamp(36px,5.8dvh,62px)}
+.note{font-size:clamp(14px,1.25vw,18px);margin-top:16px;color:#dbe7ff}
+.primary{width:100%;height:clamp(64px,10dvh,98px);font:clamp(23px,2.25vw,34px) d;letter-spacing:.06em;border:3px solid #fff6a0;background:linear-gradient(175deg,#fff157,#ffca1a 75%);box-shadow:0 6px #e77a09,0 10px #050820,0 8px 34px #ffbd2726;color:#0a102b;isolation:isolate;overflow:hidden}
+.primary:before{content:'';position:absolute;inset:0;background:radial-gradient(#f97817 26%,transparent 30%) 0 0/7px 7px;mask-image:linear-gradient(100deg,black,transparent 26% 68%,black);z-index:-1;opacity:.65}
+.primary .ic{width:1.04em}
+.links{display:flex;justify-content:space-evenly;align-items:center;font:clamp(14px,1.35vw,19px) r}
+.links:before{content:'';width:1px;height:21px;background:#7183bd;order:1}.links button:last-child{order:2}
+.links .ic{color:var(--cyan)}
+@media(max-aspect-ratio:11/10){
+ #world{background:radial-gradient(ellipse at 50% 27%,#215ad3,#132c73 28%,#0b1235 59%,#110c2f)}
+ .rays{background-position:center;inset:-44% -67% 34% -20%;mask-image:linear-gradient(black 60%,transparent)}
+ .home{display:flex;flex-direction:column;width:min(89vw,560px);padding-bottom:1dvh;justify-content:space-evenly}
+ .hero{flex:1;min-height:0;width:100%;container-type:size}
+ .art{width:min(114cqw,99cqh);flex:none}
+ .settings{gap:clamp(10px,2.1dvh,25px)}
+ .label{font-size:clamp(14px,2dvh,20px);margin-bottom:1dvh}
+ .choice{height:6.2dvh;font-size:clamp(14px,2dvh,20px);border-radius:10px}
+ .modes .choice{height:9.8dvh;gap:2px;font-size:clamp(13px,3.6vw,18px)}
+ .modes .pic{width:4.5dvh}.check{width:20px;height:20px}
+ .note{margin-top:1.3dvh;font-size:clamp(13px,1.8dvh,18px)}
+ .primary{height:7.8dvh;border-radius:12px}
+ .choices{gap:9px}header{height:52px}.round{width:44px;height:44px}
+ .fan img{border-width:2px;box-shadow:0 0 0 2px var(--ink)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ header{height:44px}.home{grid-template-columns:48% 48%;padding-bottom:2dvh}
+ .art{width:min(100%,85dvh)}.settings{gap:9px}.label{font-size:14px;margin-bottom:4px}
+ .choice{height:44px;font-size:14px}.modes .choice{height:55px;flex-direction:row;font-size:13px}
+ .modes .pic{width:23px}.note{margin-top:6px;font-size:13px}.primary{height:49px;font-size:21px}
+ .choices{gap:7px}.check{width:19px;height:19px}
+}
+
+
+
+.playing #world{background:radial-gradient(ellipse at 50% 47%,var(--heat),transparent 66%),#070c28}
+.playing .rays{inset:0;background:repeating-conic-gradient(from 15deg,#8db6ff18 0 6deg,transparent 6deg 21deg);mask-image:radial-gradient(#000,transparent 80%)}
+.playing .sky{opacity:.5}.playing header{height:clamp(48px,7dvh,76px);background:#050b24b8;border-bottom:1px solid #718fe73d}
+.playing .brand{color:var(--gold);letter-spacing:0;gap:6px;font-size:clamp(15px,2dvh,23px)}
+.playing .round{background:none;border:none}
+#nav .txt{font:14px r}
+#board{position:relative;width:min(96%,1100px);height:100%;display:grid;grid-template-rows:19% 15% 30% 36%;place-items:center;min-height:0}
+.rivals{display:flex;align-items:center;justify-content:space-evenly;width:100%;height:100%}
+.rival{display:grid;grid-template-columns:auto auto;gap:4px 10px;align-items:center;justify-items:center;font-size:14px;position:relative}
+.portrait{position:relative;width:clamp(48px,8dvh,95px);grid-row:span 2}
+.face{width:100%;filter:drop-shadow(0 3px 0 #05091e)}
+.speech{background:white;color:var(--ink);font:clamp(12px,1.8dvh,18px) r;border-radius:12px;padding:5px 13px;position:relative;border:2px solid var(--ink)}
+.speech:before{content:'';position:absolute;left:-8px;top:45%;border:5px solid transparent;border-right-color:#fff}
+.who{display:flex;align-items:center;justify-content:center;gap:6px;grid-column:1/-1;font:15px r}
+.cups{display:inline-flex;align-items:center;gap:2px;color:#8295bd}
+.cups .ic{width:1em;height:1em}.cups i:nth-child(1){color:silver}.cups i:nth-child(2){color:#ffdf37}.cups i:nth-child(3){color:cyan}
+.cups i svg{fill:currentColor}
+.backs{display:flex;justify-content:center;padding-left:9px}.backs img{height:clamp(28px,5dvh,60px);margin-left:-9px;box-shadow:0 0 0 1px var(--ink)}
+.active .face{filter:drop-shadow(0 0 6px #ffe44c)}
+.active .speech{background:#ffdf37}.out .face{filter:grayscale(.8)}.out .speech{background:#ff7394}
+.gauge{width:min(94%,670px);align-self:center}
+.scores{display:flex;align-items:center;justify-content:space-between;font:clamp(14px,2dvh,20px) r;gap:6px}
+.scores>div:first-child,.scores>div:last-child{flex:1}.scores>div:first-child{text-align:left}.scores>div:last-child{text-align:right}
+.total{display:flex;align-items:baseline;gap:8px;font:clamp(16px,2.6dvh,29px) d;text-shadow:0 3px 0 var(--ink)}
+.total b{color:var(--hot);font:clamp(36px,6.5dvh,86px)/1.15 d;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.track{height:clamp(12px,2.2dvh,23px);border:3px solid var(--ink);background:#10162f;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #ffffff7a;transform:skew(-12deg);position:relative;margin:5px 0}
+.track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#040c3266 calc(5% - 2px) 5%)}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#39efff,var(--hot));transform-origin:left}
+.handarea{width:100%;height:100%;display:grid;grid-template-rows:1fr auto;min-height:0;place-items:center;container-type:size}
+.hand{height:100%;display:flex;align-items:center;justify-content:center;width:96%;min-height:0}
+.card{position:relative;width:min(63cqh,26cqw,calc(90cqw / var(--n)));aspect-ratio:480/684;border-radius:7%;box-shadow:0 0 0 2px #d8eeff,0 6px 0 #040822,0 12px 18px #03081d80;transform:rotate(var(--tilt));margin:0 min(1.2cqw,9px);background:var(--ink)}
+.card img{width:100%;height:100%}.card .caption{position:absolute;bottom:1%;left:1%;width:98%;height:18%;border-radius:0 0 6px 6px;background:#07152a;display:flex;align-items:center;justify-content:center;font:clamp(12px,1.75dvh,19px) z}
+.card .rank{font:clamp(16px,3.2dvh,36px) d;position:absolute;background:#09152f;right:0;top:0;min-width:32%;padding:0 3px 2px;border-radius:0 6px 0 12px;color:var(--gold)}
+@container(max-height:175px){.card{width:min(52cqh,26cqw,calc(88cqw / var(--n)))}}
+.handnote{font-size:clamp(12px,1.9dvh,20px);height:1.65em;white-space:nowrap;color:#edf4ff}
+.handnote b{font:inherit;color:var(--gold)}
+.dock{display:grid;grid-template-rows:auto 1fr auto;gap:clamp(4px,1dvh,14px);height:100%;width:min(96%,725px);padding:0 0 max(10px,2dvh);min-height:0}
+.prompt{display:flex;justify-content:space-between;align-items:center;font:clamp(14px,2.1dvh,22px) r;gap:4px}
+.prompt b{color:var(--gold)}.prompt button{font:14px z;color:var(--cyan)}
+.piles{display:flex;align-items:center;justify-content:center;gap:4%;min-height:0;container-type:size}
+.pile{height:100%;width:29%;flex-direction:column;gap:4px;font:clamp(13px,2dvh,20px) r}
+.pile .deck{height:calc(100% - 1.6em);aspect-ratio:480/684;position:relative;border-radius:7%;box-shadow:0 0 0 2px var(--tone),0 4px 0 #141939,0 6px 0 var(--tone),0 9px 0 #070920,0 0 20px #070927}
+.deck img{height:100%;width:100%}.deck b{position:absolute;top:0;left:0;width:100%;font:clamp(12px,2dvh,23px) d;background:var(--tone);color:var(--ink);border-radius:5px 5px 0 0}
+.deck i{position:absolute;bottom:0;left:0;width:100%;background:var(--ink);border-radius:0 0 5px 5px;font:clamp(12px,1.85dvh,18px) r}
+.pile small{margin-top:5px;font:clamp(12px,1.8dvh,18px) z}
+.pile:disabled,.actions button:disabled{filter:saturate(.42);opacity:.72}
+.actions{display:flex;gap:12px;justify-content:center}
+.actions button{flex:1;height:clamp(44px,6dvh,68px);font:clamp(15px,2.2dvh,24px) d}
+.sub{background:linear-gradient(#354677,#1b2851);border-color:#8a9ed2;border-radius:12px;padding:0 12px}
+.event{background:linear-gradient(#ac41ee,#661aab);border-color:#df98ff;max-width:42%}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center}
+#fx:not(:empty){background:#04081cd9;pointer-events:auto;padding:52px 14px 10px}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+.scene{display:flex;flex-direction:column;align-items:center;gap:clamp(9px,2dvh,22px);width:min(100%,850px);font:clamp(16px,2.3dvh,26px) r}
+.scene h2,.result h2,dialog h2{color:var(--gold);font:clamp(24px,min(6.2vw,5dvh),61px)/1.25 d;text-shadow:0 4px 0 #080923;transform:rotate(-3deg)}
+.scene p{max-width:32em}.scene small{color:#c6d5ff;font:14px z}
+.jumbo{height:min(47dvh,78vw,550px);aspect-ratio:480/684;perspective:1200px;position:relative}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .26s cubic-bezier(.2,.75,.32,1)}
+.flip.open{transform:rotateY(180deg)}
+.flip>*{position:absolute;inset:0;height:100%;width:100%;backface-visibility:hidden;border-radius:7%;box-shadow:0 0 0 3px white,0 16px 38px #03051d}
+.flip>*:last-child{transform:rotateY(180deg)}
+.special{display:grid;place-items:center;font:clamp(30px,5dvh,62px) d;background:repeating-conic-gradient(#ffffff22 0 10deg,transparent 10deg 23deg),linear-gradient(45deg,#4b0d92,#d33cea);border:6px solid var(--ink);text-shadow:0 4px var(--ink)}
+.special.rule{background-color:#0370bd;background-blend-mode:screen,luminosity}
+.bigword{font:clamp(65px,min(19vw,16dvh),170px)/1.1 d;color:#ff3559;-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 0 2px #fff);transform:rotate(-7deg)}
+.stamp{border:.08em solid;padding:0 .16em .08em;border-radius:.12em;color:#ff3654;line-height:1;-webkit-text-stroke:0}
+.combo{display:flex;align-items:center;justify-content:center;gap:12px}
+.combo img{height:min(32dvh,40vw);box-shadow:0 0 2px 3px white,0 0 30px #ff406d}
+.win img{height:min(32dvh,37vw);box-shadow:0 0 2px 3px #ffffab,0 0 30px #ffd440}
+.win .bigword{color:var(--gold)}.bad{background:radial-gradient(ellipse,#e8321a80,#320418cc);position:absolute;inset:0;z-index:-1}
+.comment{position:absolute;top:var(--y);left:var(--x);transform:rotate(var(--a));background:#fff;color:var(--ink);padding:5px 14px;border-radius:16px 16px 16px 0;font:clamp(14px,2.2dvh,25px) r;border:3px solid var(--ink)}
+.tip{background:#fff;color:var(--ink);padding:6px 10px;border-radius:14px 14px 14px 0;font:clamp(12px,1.8dvh,18px) r}
+
+
+.result{width:min(94%,850px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:1dvh 0 2dvh}
+.row{display:flex;align-items:center;gap:10px;width:100%;height:min(16dvh,calc(56dvh / var(--rows)));padding:5px 2%;border-radius:14px;background:#060c2cba;border:1px solid #ffffff30}
+.row.best{border:2px solid var(--gold);box-shadow:0 0 18px #f5b73866}
+.row .face{width:min(7vw,7dvh)}.row .name{width:5em;font:clamp(12px,1.8dvh,20px) r}.row .cards{display:flex;height:94%;align-items:center;justify-content:center;flex:1;min-width:0;gap:2%}
+.row img{max-height:100%;max-width:calc(94% / var(--n));object-fit:contain}
+.points{font:clamp(17px,3.6dvh,42px) d;color:var(--gold);min-width:2.4em}
+.points small{display:block;color:white;font:12px z}.award{display:flex;align-items:center;gap:12px;font:clamp(14px,2dvh,23px) r}.award img{height:10dvh}
+.result .primary,.scene .primary{height:clamp(48px,7dvh,75px);width:min(96%,510px);font-size:clamp(18px,2.7dvh,28px)}
+dialog{background:linear-gradient(145deg,#192e65,#0a102e);color:white;border:2px solid #607dc4;border-radius:20px;padding:0 20px 20px;width:min(92vw,600px);max-height:86dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#03071ad9}dialog h2{font-size:24px;transform:none}
+.dialogtop{position:sticky;top:0;z-index:1;background:#152859;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;margin:0 -20px 14px}
+dialog p{text-align:left;margin:8px 0 16px}dialog h3{text-align:left;color:var(--cyan);font-size:17px}
+dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px 0;background:#050c2e88;border-radius:12px;padding:8px}
+.entry .ic{color:var(--gold)}.entry img{width:42px}.entry b{font:16px r}.entry small{display:block;font-size:14px;color:#d0e1ff}
+.detail{height:min(46dvh,90vw);margin:0 auto 14px}.cancel{margin-top:10px;width:100%}
+@media(max-width:700px){
+ .playing header{padding:0 8px;gap:0}.playing .brand{font-size:14px}.playing #nav{gap:0}
+ #nav .txt{font-size:12px}.playing .round{width:44px}
+ .rival{display:flex;flex-direction:column;gap:2px}.portrait{width:clamp(37px,6dvh,64px)}
+ .rival .upper{display:flex}.rival .speech{font-size:12px;padding:3px 8px;order:-1}
+ .rival .speech:before{display:none}.who{font-size:12px;gap:4px}
+ .backs{position:absolute;top:45%;left:64%}.backs img{height:clamp(20px,3.6dvh,31px);margin-left:-11px}
+ .rivals{justify-content:space-around;width:97%}
+ .scores{font-size:12px}.total{font-size:15px;gap:4px}.total b{font-size:clamp(30px,5dvh,54px)}
+ .prompt{font-size:14px}.prompt button{font-size:12px}
+ .actions{gap:8px}.actions button{font-size:15px;padding:0 5px}
+ .row{gap:4px}.row .name{width:4em}.row .face{width:28px}
+ .points{font-size:19px}.scene{font-size:16px}.handnote{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .playing header{height:45px}.playing #nav{gap:4px}
+ #board{width:96%;grid-template-columns:49% 49%;grid-template-rows:33% 21% 46%;justify-content:space-between}
+ .rivals{grid-area:1/1/2/2}.gauge{grid-area:2/1/3/2}.handarea{grid-area:3/1/4/2}.dock{grid-area:1/2/4/3;padding:0 0 12px}
+ .rival{gap:2px;display:flex;flex-direction:column}.rival .speech{font-size:12px;padding:2px 7px;order:-1}.speech:before{display:none}
+ .portrait{width:40px}.who{font-size:12px}.backs{position:absolute;top:39%;left:68%}.backs img{height:23px;margin-left:-10px}
+ .total b{font-size:29px}.total{font-size:15px}.scores{font-size:12px}.pile .deck{max-height:40dvh}
+ .jumbo{height:39dvh}.scene{gap:5px;font-size:14px}.scene h2{font-size:21px}.scene .bigword{font-size:46px}
+ .result{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:5px;justify-items:center}
+ .result h2,.result .award,.result .primary{grid-column:1/-1}.row{height:20dvh}.row .face{width:30px}
+}
+@keyframes enter{from{transform:translate3d(var(--from,0),46dvh,0) scale(.22) rotate(-18deg);opacity:0}}
+@keyframes slam{from{transform:scale(2.6) rotate(12deg);opacity:0}70%{transform:scale(.92) rotate(-8deg)}}
+@keyframes pop{from{transform:scale(.65);opacity:0}}
+@keyframes slide{from{transform:translateX(-100vw)}}
+@keyframes shake{20%,60%{transform:translate(-6px,3px)}40%,80%{transform:translate(5px,-3px)}}
+@keyframes reveal{from{transform:perspective(700px) rotateY(90deg)}}
+@keyframes fall{to{transform:translate(var(--dx),26vh) rotate(var(--spin));opacity:0}}
+.deal,.jumbo{animation:enter .39s cubic-bezier(.2,.85,.38,1.1) backwards}
+.bigword{animation:slam .32s both}.pop,.tip{animation:pop .24s backwards}
+.comment{animation:slide .28s backwards}.shake{animation:shake .34s}
+.reveal{animation:reveal .29s backwards}
+.broken{position:absolute;left:50%;top:30%;width:110px;display:flex;z-index:2}
+.broken img{position:absolute;width:100%;clip-path:polygon(0 0,50% 0,37% 43%,55% 54%,42% 100%,0 100%);animation:fall .74s .2s both;--dx:-65px;--spin:-32deg}
+.broken img+img{clip-path:polygon(50% 0,100% 0,100% 100%,42% 100%,55% 54%,37% 43%);--dx:60px;--spin:32deg}
+.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* Compact portrait hands and avatars */
+.champ .links{width:min(94%,440px)}.champ .links button{padding:0 12px}
+.scene p{max-width:27em;text-wrap:balance;text-shadow:0 2px 5px #000}
+.scene .combo{margin-top:10px}
+.scene .win .combo{margin-top:18px}
+.scene .stamp{margin-bottom:8px}
+.scene .combo.win{gap:16px;margin:8px auto}
+.scene .combo.win img:nth-child(1){transform:rotate(-8deg) translateY(4%)}
+.scene .combo.win img:nth-child(3){transform:rotate(8deg) translateY(4%)}
+.champ{position:relative}.champ:before{content:'';position:absolute;z-index:-1;inset:-10% -20%;background:repeating-conic-gradient(#ffcc4655 0 4deg,transparent 4deg 19deg);mask-image:radial-gradient(#000,transparent 67%)}
+.champ h2{font-size:clamp(32px,5.4dvh,72px)}
+.champ p{font:clamp(16px,2.2dvh,24px) r}
+.champ>b{color:#ffec6a}
+#board .card{width:min(58cqh,33cqw,calc(87cqw / var(--n)))}
+.gauge .scores .cups{font-size:1.22em}
+.pile .deck{flex-shrink:0}
+.pile small{line-height:1.15}
+.pile:enabled .deck{box-shadow:0 0 0 2px var(--tone),0 4px 0 #141939,0 6px 0 var(--tone),0 9px 0 #070920,0 0 22px color-mix(in srgb,var(--tone) 30%,transparent)}
+.handnote{text-shadow:0 2px 3px #070921}
+.playing header .round{height:44px}
+@media(max-aspect-ratio:11/10){
+ .art{width:min(110cqw,98cqh)}
+}
+@media(max-width:700px),(max-height:540px) and (orientation:landscape){
+ .rival{display:grid;grid-template-columns:auto auto;gap:3px;justify-content:center;max-width:32%}
+ .rival .speech{grid-column:1/-1;grid-row:1}.rival .portrait{grid-row:2;width:clamp(36px,6.7dvh,62px)}
+ .backs{position:static;grid-row:2;align-items:center;max-width:48px;justify-content:end;padding-left:0}
+ .backs img{height:clamp(23px,4.4dvh,38px);margin-left:-13px}
+ .backs img:first-child{margin-left:0}
+ .backs.crowd img:not(:last-child){display:none}
+ .backs.crowd:before{content:attr(data-count);margin-right:14px;font:12px r}
+ .who{grid-row:3}
+ .hand{gap:1.7cqw}.hand .card{margin:0}
+ .hand .card .caption{font:12px/1 z}
+ .playing .round{width:44px}
+ .scores .total{gap:6px}
+ #board .hand.big{flex-wrap:wrap;align-content:center;gap:6px;width:92%}
+ #board .hand.big .card{width:clamp(44px,calc(27cqh - 2px),15cqw);transform:none}
+ .hand.big .caption{display:none}
+ .hand.big .rank{font-size:16px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .playing header{height:50px}.playing .brand{font-size:13px}
+ .rivals{width:100%}
+ .rival .portrait{width:clamp(42px,6.8dvh,66px)}
+ .pile .deck{height:min(88%,calc(100% - 1.6em),37cqw)}
+ .handarea{grid-template-rows:auto auto;align-content:center;gap:1.6dvh}
+ #board .hand.big{height:calc(100cqh - 28px)}
+ #board .hand.big .card{width:clamp(44px,calc(29cqh - 10px),15cqw)}
+ .card .rank{font-size:clamp(17px,2.7dvh,26px)}
+ .handnote{max-width:100%;white-space:normal;text-wrap:balance;line-height:1.2;height:auto}
+ .dock{grid-template-rows:44px 1fr auto}
+ .deck b{font-size:clamp(12px,1.8dvh,18px)}
+ .prompt b{font-size:clamp(13px,1.9dvh,18px)}
+ .scene .combo.win{gap:10px}.scene .combo.win img{height:min(31dvh,37vw)}
+}
+@media(min-width:701px) and (min-height:541px){
+ #board{grid-template-rows:19% 14% 30% 37%}
+ .rivals{max-width:950px}
+ .rival{gap:5px 12px}
+ .portrait{width:clamp(60px,9.2dvh,100px)}
+ .dock{width:min(94%,740px);gap:1dvh}
+ .pile{flex-direction:row;justify-content:center;gap:14px}
+ .pile .deck{height:min(92%,25cqw);transform:rotate(-4deg)}
+ .pile small{font:clamp(14px,2dvh,21px) r;white-space:nowrap;margin:0}
+ .prompt button{font:16px r}
+ .pile .deck b{font-size:clamp(14px,2dvh,20px)}
+ .card .caption{font-size:clamp(12px,1.65dvh,18px)}
+ .track{margin:5px 0 0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .playing header{height:46px}
+ .scene .combo{margin:0}.scene .stamp{margin:0}
+ .scene .combo.win img{height:26dvh}.scene.champ{gap:4px}.champ h2{font-size:23px}.champ p{font-size:14px}
+ .scene .combo.win{margin:0}.champ #shared:empty{display:none}
+ .bad~.comment{font-size:12px;padding:3px 8px}
+ .bad~.comment:nth-last-child(4),.bad~.comment:last-child{display:none}
+ .handarea{padding-bottom:4px}
+ #board .hand.big .card{margin:-2px 0}.backs img{margin-left:-9px}
+ .scene p{max-width:52em}
+}
+
+
+#board{grid-template-columns:minmax(0,1fr)}
+@media(max-height:540px) and (orientation:landscape){#board{grid-template-columns:49% 49%}}
+@media(min-width:701px) and (min-height:541px){
+ .backs.crowd img:nth-last-child(n+4){display:none}
+ .backs.crowd:before{content:attr(data-count);align-self:center;font:15px r;margin-right:18px}
+ #board .hand.big .card{margin:0 .6cqw;width:min(51cqh,calc(81cqw / var(--n)))}
+ .hand.big .caption{font-size:12px}.hand.big .rank{font-size:20px}
+ .pile .deck{height:min(84%,23cqw)}
+}
+@media(min-width:701px) and (max-width:960px) and (min-height:541px){
+ .backs img{height:36px}.portrait{width:62px}
+ .rival{gap:5px 8px}.speech{font-size:15px}
+ .pile{gap:8px}.pile small{font-size:16px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ .tag{font-size:14px}
+ .dock{grid-template-rows:44px 1fr auto;gap:5px}
+ .pile .deck{height:calc(100% - 30px)}
+ .handnote{font-size:12px}
+ .hand .card .caption{line-height:1}
+}
+.fast .flip{transition-duration:.08s}
+.fast .deal,.fast .jumbo,.fast .bigword,.fast .comment,.fast .reveal,.fast .broken img{animation-duration:.09s;animation-delay:0s!important}
+.fast .shake{animation:none}
+.ember{position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(0deg,#ffaf18,#ff3b08 39%,#fc003700);z-index:-1;mask-image:linear-gradient(transparent,black);opacity:.83}
+.ember svg{position:absolute;width:min(38vw,42dvh);bottom:-13%;left:-6%;transform:rotate(14deg)}
+.ember svg+svg{left:auto;right:-6%;transform:scaleX(-1) rotate(14deg)}
+.ember~.bigword{color:#ffcc24;text-shadow:0 .065em #ff3921;filter:drop-shadow(0 0 18px #f83708)}
+.mine{display:inline-flex;align-items:center;gap:3px;color:var(--gold)}
+.mine .ic{width:1em;height:1em}
+.desc{color:#ffe43d}
+@keyframes bounceIn{0%{transform:scale(.7) translateY(25%)}62%{transform:scale(1.07) translateY(-4%)}100%{transform:none}}
+@keyframes pull{from{opacity:0;transform:translate(0,14vh) scale(.25)}}
+@keyframes gain{from{transform:translate(-12vw,20vh) rotate(-30deg) scale(.1);opacity:0}60%{transform:translate(2vw,-5vh) scale(1.55)}}
+.incoming{animation:bounceIn .28s both}
+.backs .new{animation:pull .35s both}
+.award .deal{animation:gain .65s both}
+.playing .total .taglimit{display:inline-flex;font:clamp(12px,1.9dvh,20px) r;color:#f2f6ff}
+@media(prefers-reduced-motion:reduce){.incoming,.backs .new,.award .deal{animation:none!important}}
+
+
+
+@media(max-width:700px){.row .points small{font-size:12px}.row .points{min-width:3em}}
+@media(max-height:540px) and (orientation:landscape){.row .points{line-height:1.15}}
+
+.notice{color:#dbe7ff;line-height:1.45;text-wrap:balance;margin-top:-1.4dvh}
+.caution{color:#ffe789;font-size:14px}
+.modes .choice,.who,.speech,.scores,.pile small{white-space:nowrap}
+img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;color:white;font:13px/1.25 r;object-fit:contain;aspect-ratio:480/684}
+.card img.missing{padding-top:38%}
+.card .rank{min-width:36%;min-height:24%;border-radius:0 6px 0 6px;line-height:1.2;display:grid;place-items:center}
+.card[data-do^=del]{outline:3px solid #ff5372;box-shadow:0 0 14px #ff446a}
+.card[data-do^=del]:after{content:'×';position:absolute;left:-4px;top:-5px;border-radius:50%;background:#ca1438;color:white;font:18px/22px d;width:23px;height:23px;border:2px solid white}
+.watch .piles,.watch .actions{opacity:.32}
+.watch .prompt b{color:#fff;font-size:clamp(16px,2.5dvh,24px)}
+.watch .prompt b:before{content:'★';color:var(--gold);margin-right:.4em}
+.pile:disabled,.actions button:disabled{pointer-events:none}
+.total{position:relative}
+.formula{position:absolute;bottom:98%;left:50%;transform:translateX(-50%);font:clamp(13px,2dvh,20px)/1.1 r;color:#ffed6e}
+.track:before{content:'';position:absolute;top:0;bottom:0;left:var(--line);width:3px;background:#fff;box-shadow:0 0 3px #090820;z-index:1}
+.track.over i{background:linear-gradient(90deg,#ff843a,#ff1539 78%,#ff5986)}
+.track.over{box-shadow:0 0 0 2px #ff657a,0 0 22px #ff003b}
+@keyframes crack{20%,65%{translate:-5px 2px}42%,83%{translate:5px -2px}}
+.track.crack{animation:crack .3s}
+@keyframes flare{from{scale:1 .92;translate:-1% 2%}to{scale:1.07 1.14;translate:3% -6%}}
+.ember svg{transform-origin:bottom;animation:flare .62s ease-in-out infinite alternate}
+.ember svg+svg{animation-duration:.48s;animation-delay:-.38s}
+.transfer{display:flex;align-items:flex-start;justify-content:center;gap:3vw}
+.transfer>div{width:min(28vw,26dvh);font:clamp(13px,2dvh,20px) r;text-wrap:balance}
+.transfer img{width:100%;margin:8px auto;box-shadow:0 0 0 2px white}
+.transfer small{color:var(--cyan)}
+.row.tied,.row.burnt{border:2px solid var(--glow);box-shadow:inset 0 0 17px color-mix(in srgb,var(--glow) 32%,transparent),0 0 12px color-mix(in srgb,var(--glow) 53%,transparent);--glow:#ffe058}
+.row.burnt{--glow:#ff5577}
+.encore{font:clamp(16px,2.5dvh,26px) d;color:var(--gold)}
+.encore .ic{margin-right:.35em}
+.encore small{display:block;color:#fff;font:clamp(13px,1.9dvh,19px) r}
+.row .identity{display:flex;align-items:center;justify-content:center}
+.row .cards{container-type:size;gap:min(1.3%,5px)}
+.tile{display:block;position:relative;width:min(70cqh,calc((100cqw - (var(--n) - 1)*min(1.3cqw,5px))/var(--n)));aspect-ratio:480/684}
+.row .tile img{width:100%;height:100%;max-width:none}
+.tile .twice{position:absolute;top:-3px;right:-2px;color:var(--ink);background:var(--gold);border-radius:4px;font:clamp(12px,1.8dvh,17px)/1.15 d;padding:1px 2px;box-shadow:0 1px 3px #03071d}
+.banname{display:block;color:#ff8ca8;font:clamp(12px,1.95dvh,19px)/1.2 r}
+@media(max-width:700px),(max-height:540px) and (orientation:landscape){
+ .who,.rival .speech,.pile small,.scores,.row .name,.prompt button{font-size:13px}
+ .rival .speech{padding:2px 6px}
+ .row{padding:3px 1%;gap:3px}
+ .row .identity{flex-direction:column;width:44px}
+ .row .name{line-height:1.15;width:auto}
+ .row .face{width:min(28px,4dvh)}
+ .row .points{width:52px;min-width:52px;font-size:18px}
+ .row .cards{gap:2px;height:100%}
+ .tile{width:min(70cqh,calc((100cqw + 2px)/var(--n) - 2px))}
+ .row .tile img.missing{font-size:12px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .notice{margin-top:-1dvh}
+ .rival{gap:2px}
+ .card .rank{min-height:25%;min-width:38%}
+ .gauge:has(.formula){transform:translateY(5px)}
+ .formula{bottom:96%}
+ .rival .portrait{width:clamp(38px,6.4dvh,60px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .settings{gap:5px}.notice{margin:0;font-size:12px;line-height:1.2}
+ .modes .choice{gap:1px;height:46px}
+ .modes .pic{width:17px}
+ .art{width:min(98%,80dvh)}
+ .handarea{grid-template-rows:minmax(0,1fr) 18px;padding:0;gap:3px}
+ #board .hand.big{gap:3px 6px;width:100%;align-content:center}
+ #board .hand.big .card{margin:0;width:44px;height:min(46%,58px);min-height:44px}
+ .handnote{font-size:12px;line-height:1.1;height:auto;white-space:normal}
+ .scores .total{gap:3px}
+ .gauge:has(.formula){transform:translateY(5px)}
+ .formula{font-size:12px}
+ .row .face{width:22px}
+ .row .name{font-size:12px}
+ .row .points{font-size:16px}
+ .encore{font-size:15px}.encore small{display:inline;margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){.track.crack,.ember svg{animation:none!important}}
+
+
+@media(max-width:700px),(max-height:540px) and (orientation:landscape){
+ .banname{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .pile .deck{max-height:min(40dvh,36cqw)}
+ #board .hand.big .card{height:min(43%,54px)}
+ #board .hand.big{row-gap:6px}
+}
+.track{background:linear-gradient(90deg,#10162f var(--line),#64152b var(--line))}
+@media(max-width:700px) and (orientation:portrait){
+ .row{height:min(19.6dvh,calc(66.5dvh / var(--rows)));padding:2px}
+ .row .cards{gap:2px}
+ .result{padding:.5dvh 0 1dvh}
+ .result .award img{height:8dvh}
+ .row .tile{max-height:100%}
+}
+
+
+</style></head><body>
+<div id="app">
+<div id="world"><div class="rays"></div><div class="dots"></div><div class="sky"></div></div>
+<header><div id="brand" class="brand"></div><div id="nav"></div><button id="audio" class="round" data-do="sound" aria-label="音"></button></header>
+<main id="main"></main><div id="fx"></div><canvas id="particles" aria-hidden="true"></canvas>
+<div id="live" role="status" aria-live="polite" style="position:absolute;clip-path:inset(100%);width:1px;height:1px"></div>
+<dialog id="modal"></dialog></div><script>
+'use strict';
+
 /* RULES-BEGIN */
 const PILES=Object.freeze({L:[-1,0,1,2,3,4],M:[2,3,4,5,6,7],H:[5,6,7,8,9,10]});
 const TYPES=Object.keys(PILES);
@@ -56,7 +478,7 @@ const BUZZ=[
 ];
 function limitFor(trophies,rule){return 21+rule.delta-(trophies===2?1:0)}
 function evaluate(hand,limit=21){
- const raw=hand.reduce((s,x)=>s+Number(x.slice(1)),0);
+ const raw=hand.reduce((s,x)=>s+value(x),0); hand=hand.map(base);
  const bans=BAN.filter(r=>r[2](hand)).map(r=>({name:r[0],reason:r[1]}));
  const buzz=BUZZ.filter(r=>r[2](hand)).map(r=>({name:r[0],reason:r[1]}));
  const burst=raw>limit,disqualified=burst||bans.length>0;
@@ -64,12 +486,12 @@ function evaluate(hand,limit=21){
  return {raw,bonus,bans,buzz,burst,disqualified,score:disqualified?0:raw+bonus};
 }
 function unseen(hand,type){
- return PILES[type].map(n=>{const card=type+n;return [card,3-hand.filter(x=>x===card).length]}).filter(x=>x[1]>0);
+ return PILES[type].map(n=>{const card=type+n;return [card,3-hand.filter(x=>base(x)===card).length]}).filter(x=>x[1]>0);
 }
-function riskFor(hand,type,limit){
+function riskFor(hand,type,limit,rt=false,known=[]){
  let bad=0,total=0,expected=0;
- for(const [card,n] of unseen(hand,type)){
-   const e=evaluate([...hand,card],limit);total+=n;bad+=n*Number(e.disqualified);expected+=n*e.score;
+ for(const [card,n] of unseen(known.length?hand.concat(known):hand,type)){
+   const e=evaluate([...hand,card+(rt?'*':'')],limit);total+=n;bad+=n*Number(e.disqualified);expected+=n*e.score;
  }
  return {bad,total,risk:total?bad/total:null,expected:total?expected/total:null};
 }
@@ -79,83 +501,148 @@ function shuffled(cards,rng){
 function newDecks(rng=Math.random){
  return Object.fromEntries(TYPES.map(t=>[t,shuffled(PILES[t].flatMap(n=>Array(3).fill(t+n)),rng)]));
 }
+const EVENTS=['delete','rt','influencer','reply'];
+const base=c=>c.replace('*',''), value=c=>Number(base(c).slice(1))*(c.endsWith('*')?2:1);
 const PERSONALITIES=['しんちょう','ふつう','バズりたい'];
-function createGame(count=3,rng=Math.random){
+function createGame(count=3,rng=Math.random,mode=1){
  if(!Number.isInteger(count)||count<2||count>4)throw new Error('player count');
- return {players:Array.from({length:count},(_,i)=>({name:i?'CPU '+i:'あなた',personality:PERSONALITIES[(i+2)%3],trophies:0,hand:[],draws:0,out:false})),rng,round:0,winner:null,done:true};
+ const seats=count===2?[0,2]:count===3?[0,1,3]:[0,1,2,3];
+ return {players:seats.map(i=>({avatar:i,name:['あなた','ナギ','ソラ','レオ'][i],personality:PERSONALITIES[(i+2)%3],trophies:0,hand:[]})),mode,rng,round:0,winner:null,done:true};
 }
 function startRound(g,ruleIndex=null){
  if(g.winner!==null||!g.done)throw new Error('round already active');
- g.round++;g.rule=RULES[ruleIndex??Math.floor(g.rng()*RULES.length)];g.decks=newDecks(g.rng);g.passed=new Set();g.done=false;g.result=null;
- for(const p of g.players){
-   p.hand=[g.decks.L.pop(),g.decks.M.pop()];p.draws=0;p.out=false;p.limit=limitFor(p.trophies,g.rule);
- }
+ g.round++;g.rule=RULES[ruleIndex??(g.mode?Math.floor(g.rng()*4):0)];g.decks=newDecks(g.rng);
+ g.events=g.mode===2?shuffled(EVENTS,g.rng):[];
+ g.pending=null;g.passed=new Set();g.done=false;g.result=null;
+ for(const p of g.players)Object.assign(p,{known:[],hand:[g.decks.L.pop(),g.decks.M.pop()],draws:0,out:false,loss:null,limit:limitFor(p.trophies,g.rule),used:false,rt:false,last:''});
  g.turn=(g.round-1)%g.players.length;return g;
 }
 function eligible(g,i){const p=g.players[i];return !p.out&&p.draws<g.rule.draws}
-function legalActions(g){return g.done?[]:[...TYPES.filter(t=>g.decks[t].length>0),'pass']}
+function legalActions(g){
+ if(g.done)return [];
+ const p=g.players[g.turn],piles=TYPES.filter(t=>g.decks[t].length);
+ if(g.pending?.kind==='delete')return p.hand.map((_,i)=>'del'+i);
+ if(g.pending)return piles;
+ return [...piles,...(g.events.length&&!p.used?['E']:[]),'pass'];
+}
+function assess(p){
+ const e=evaluate(p.hand,p.limit);
+ if(!p.out&&e.disqualified){p.out=true;p.loss={...e,hand:p.hand.slice()}}
+ return e;
+}
 function roundEnd(g){
+ if(g.done)return g.result;
  let best=-Infinity,leaders=[];
  const rows=g.players.map((p,i)=>{
-   const e=evaluate(p.hand,p.limit);let change=0;if(e.disqualified&&p.trophies>0){p.trophies--;change=-1}
+   const e=p.loss||assess(p);let change=0;
+   if(e.disqualified&&p.trophies>0){p.trophies--;change=-1}
    if(!e.disqualified){if(e.score>best){best=e.score;leaders=[i]}else if(e.score===best)leaders.push(i)}
    return {...e,change};
  });
  if(leaders.length===1){const i=leaders[0];g.players[i].trophies++;rows[i].change=1;if(g.players[i].trophies===3)g.winner=i}
  g.result={rows,leaders,roundWinner:leaders.length===1?leaders[0]:null};g.done=true;return g.result;
 }
-function advance(g,action){
- if(g.done||!eligible(g,g.turn)||!legalActions(g).includes(action))throw new Error('illegal action');
- const i=g.turn,p=g.players[i];
- if(action==='pass')g.passed.add(i);
- else{p.hand.push(g.decks[action].pop());p.draws++;g.passed.clear();p.out=evaluate(p.hand,p.limit).disqualified}
+function rotate(g,i){
  const still=g.players.map((_,j)=>j).filter(j=>eligible(g,j));
  if(!still.length||still.every(j=>g.passed.has(j))){roundEnd(g);return}
  for(let k=1;k<=g.players.length;k++){const j=(i+k)%g.players.length;if(eligible(g,j)){g.turn=j;return}}
 }
+// An event choice belongs to the original turn, even when another player responds.
+function advance(g,action){
+ if(!legalActions(g).includes(action))throw new Error('illegal action '+action);
+ const i=g.turn,p=g.players[i],pending=g.pending;
+ const move={i,action,taken:[],forced:pending?.kind==='reply'};
+ if(action==='pass'){g.passed.add(i);p.last='pass'}
+ else{
+   g.passed.clear();
+   if(!pending)p.draws++;
+   if(action==='E'){
+     p.used=true;move.event=g.events.pop();p.last=move.event;
+     if(move.event==='delete'&&p.hand.length)g.pending={kind:'delete',owner:i};
+     if(move.event==='rt')p.rt=true;
+     if(move.event==='influencer'){
+       const top=Math.max(...g.players.map(x=>x.trophies));
+       if(top>p.trophies)g.players.forEach((q,j)=>{
+         if(q.out||q.trophies!==top||!q.hand.length)return;
+         const [c]=q.hand.splice(Math.floor(g.rng()*q.hand.length),1);
+         // known holds seen cards outside this player's current hand.
+         q.known.push(c);
+         const shown=c.endsWith('*')?p.known.indexOf(c):-1;
+         if(shown>=0)p.known.splice(shown,1);
+         p.hand.push(c);move.taken.push({j,c});assess(q);
+       });
+       assess(p);
+     }
+     if(move.event==='reply'){
+       const queue=g.players.map((_,k)=>(k+i)%g.players.length).filter(j=>!g.players[j].out);
+       g.pending={kind:'reply',owner:i,queue};g.turn=queue[0];
+     }
+     if(g.pending)return move;
+   }else if(pending?.kind==='delete'){
+     move.removed=p.hand.splice(+action.slice(3),1)[0];p.known.push(move.removed);assess(p);g.pending=null;
+   }else{
+     move.card=g.decks[action].pop()+(p.rt?'*':'');
+     if(p.rt)for(const other of g.players)if(other!==p)other.known.push(move.card);
+     p.rt=false;p.hand.push(move.card);p.last=action;assess(p);
+     if(pending){
+       pending.queue.shift();
+       if(pending.queue.length){g.turn=pending.queue[0];return move}
+       g.pending=null;
+     }
+   }
+ }
+ rotate(g,pending?.owner??i);return move;
+}
 function cpuView(g,i){
  const p=g.players[i];
- // 公開ルールと自分の手札、実際に引けるかだけ。山の枚数・順番、相手の手札を渡さない。
- return {hand:p.hand.slice(),limit:p.limit,draws:p.draws,maxDraws:g.rule.draws,personality:p.personality,available:TYPES.filter(t=>g.decks[t].length>0)};
+ // Own observations and public information only.
+ const v={hand:p.hand.slice(),known:p.known.slice(),alone:g.players.every(q=>q===p||q.out),limit:p.limit,draws:p.draws,maxDraws:g.rule.draws,personality:p.personality,available:TYPES.filter(t=>g.decks[t].length>0)};
+ if(g.mode===2)Object.assign(v,{canEvent:!p.used&&!!g.events.length,rt:p.rt,pending:g.pending?.kind,behind:g.players.some(q=>q.trophies>p.trophies)});
+ return v;
 }
 function cpuChoose(view,rng=Math.random){
- const {hand,limit,draws,maxDraws,personality,available}=view;
+ const {hand,limit,draws,maxDraws,personality,available,pending}=view;
  const now=evaluate(hand,limit);
- if(now.disqualified||draws>=maxDraws)return 'pass';
+ if(pending==='delete'){
+   const weights=hand.map((_,i)=>{
+     const h=hand.filter((_,k)=>k!==i),e=evaluate(h,limit);
+     return e.disqualified?-100:e.score+(draws<maxDraws?Math.min(6,limit-e.raw)*.85-riskFor(h,'H',limit,false,[...(view.known||[]),hand[i]]).risk*3:0);
+   });
+   return 'del'+weights.indexOf(Math.max(...weights));
+ }
+ if(!pending&&(view.alone||now.disqualified||draws>=maxDraws))return 'pass';
  const style={
   'しんちょう':{risk:.12,target:16,penalty:9},
   'ふつう':{risk:.30,target:18,penalty:4},
   'バズりたい':{risk:.64,target:21,penalty:0}
  }[personality];
- const options=available.map(t=>({t,...riskFor(hand,t,limit)}))
-   .filter(x=>x.total&&x.risk<=style.risk)
+ const options=available.map(t=>({t,...riskFor(hand,t,limit,view.rt,view.known)}))
+   .filter(x=>x.total&&(pending||x.risk<=style.risk))
    .map(x=>({...x,utility:x.expected-style.penalty*x.risk+(x.t==='H'&&personality==='バズりたい'?1.5:0)}))
    .sort((a,b)=>b.utility-a.utility);
+ if(pending)return options[0].t;
+ if(view.canEvent&&draws+1<maxDraws&&now.raw<limit-5&&rng()<(view.behind?.29:.13))return 'E';
  if(!options.length)return 'pass';
- const goal=style.target+(limit-21);
- const best=options[0];
+ const goal=style.target+(limit-21),best=options[0];
  if(now.score>=goal&&best.utility<=now.score+1)return 'pass';
  if(best.utility<=now.score)return 'pass';
- // 性格ごとに小さな揺れ。リスクは手札からの超幾何分布の1枚分で計算。
  if(now.score>=goal-2&&rng()<(personality==='しんちょう'?.22:personality==='ふつう'?.10:.03))return 'pass';
  return best.t;
 }
-function simulateMatch(count,rng,cap=10000){
- const g=createGame(count,rng);let actions=0;
+function simulateMatch(count,rng,cap=10000,mode=1){
+ const g=createGame(count,rng,mode);let actions=0;
  while(g.winner===null){
    if(g.round>=cap)throw new Error('round cap exceeded');
    startRound(g);
    let turns=0;
    while(!g.done){
-     if(++turns>count*(count*g.rule.draws+1))throw new Error('turn cap exceeded');
+     if(++turns>count*(count*g.rule.draws+count+3))throw new Error('turn cap exceeded');
      advance(g,cpuChoose(cpuView(g,g.turn),rng));actions++;
    }
  }
  return {rounds:g.round,actions,winner:g.winner,trophies:g.players.map(p=>p.trophies)};
 }
 /* RULES-END */
-const IMG_BASE='img/';
-const IMG={};
 const META={
  'L-1':['匿名アカウント（裏垢）','「誰にも気づかれない」','実名を隠した投稿でも完全匿名ではない'],
  L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿'],
@@ -176,103 +663,596 @@ const META={
  H9:['炎上狙い投稿','「正直〇〇って言う人苦手」','わざと議論を呼ぶ過激な意見を投稿'],
  H10:['名前を出す投稿','「〇〇って人が〜」「私は〇〇です」','自分や他人の本名・実名を投稿']
 };
+
+
 const $=id=>document.getElementById(id);
-const show=(id,v=true)=>$(id).classList.toggle('hide',!v);
-const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
-let game=null,timer=null,lastLog='',helpReturn=null,selected=null;
-function trophyLabel(n){return ['トロフィーなし','🥈 銀','🥈＋金 🥇','💎 ダイヤ（優勝）'][n]}
-function appendImage(el,key){
- const img=make('img');img.alt='';img.setAttribute('aria-hidden','true');
- // 画像は任意。相対ローカルURL・data:・blob:のみを使う（体験版は外部通信なし）。
- const src=IMG[key]||IMG_BASE+key+'.webp';
- if(/^(?:https?:|\/\/)/i.test(src))return;
- img.addEventListener('load',()=>el.classList.add('pic'),{once:true});img.addEventListener('error',()=>img.remove(),{once:true});img.src=src;el.append(img);
+const svg=(path,cls='ic',box='0 0 24 24')=>`<svg class="${cls}" viewBox="${box}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${path}</svg>`;
+const icons={
+ sound:'M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 5q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',
+ people:'M2 20v-2a6 5 0 0 1 12 0v2z M8 3a4 4 0 1 0 .01 0 M16 5a3 3 0 1 1 0 6 M17 14q5 0 5 6h-5',
+ pad:'M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6 M6 11h5m-2.5-2.5v5 M16 12h.2M18 10h.2',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
+ help:'M12 2a10 10 0 1 0 .01 0 M9 9q0-3 3-3c4 0 4 4 2 5q-2 1-2 3 M12 17h.01',
+ play:'M5 3v18l15-9z',check:'M5 12l5 5 9-10',close:'M6 6l12 12M18 6 6 18',speed:'M2 5v14l9-7zM12 5v14l9-7z',stop:'M5 5h14v14H5z',
+ bolt:'M14 1 3 14h8l-2 9 12-14h-9z',cup:'M6 3h12v6q0 6-6 6T6 9zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10',
+ heart:'M12 21 3 12C-3 4 7 0 12 6c5-6 15-2 9 6z',exit:'M10 4H4v16h6m-1-8h13m-5-5 5 5-5 5',eye:'M2 12Q12-3 22 12 12 27 2 12 M12 9a3 3 0 1 0 .01 0'};
+const icon=k=>svg(`<path d="${icons[k]}" fill="${['play','bolt','speed','stop','heart'].includes(k)?'currentColor':'none'}"/>`);
+function pic(c,cls=''){
+ const id=base(c),name=META[id]?.[0],kind=id.split('-')[1];
+ const alt=name?id+(c.endsWith('*')?' ×2':'')+' '+name:
+   id.startsWith('back-')?({L:'LOW',M:'MID',H:'HIGH'})[kind]:
+   events[kind]?.[0]||({'rule-normal':'通常','rule-night':'深夜テンション','rule-school':'学校行事週','rule-max':'承認欲求MAX','trophy-silver':'銀','trophy-gold':'金','trophy-diamond':'ダイヤ'})[id]||id;
+ return `<img class="${cls}" src="img/${id}.webp" alt="${alt}" data-card="${id}">`;
 }
-function describe(card,target){
- const [name,example,explanation]=META[card];
- target.replaceChildren(make('strong','',card+' '+name),make('p','',example),make('p','',explanation));
-}
-function cardButton(id,target){
- const b=make('button','card '+id[0]);b.type='button';b.setAttribute('aria-label',id+' '+META[id][0]+'、説明を表示');
- appendImage(b,id);b.append(make('span','rank',id),make('span','name',META[id][0]));
- b.addEventListener('click',()=>{if(target===$('detail'))selected=id;describe(id,target)});
- return b;
-}
-function backCard(id){const a=make('span','back '+id[0]);a.setAttribute('aria-label',id[0]+'の裏向きカード');appendImage(a,'back-'+id[0]);a.append(make('b','',id[0]));return a}
-function statusText(e){
- const parts=[];
- if(e.burst)parts.push('バースト（炎上）：合計が上限を超えました。');
- for(const b of e.bans)parts.push(b.name+'：'+b.reason);
- for(const b of e.buzz)parts.push(b.name+'（＋6）：'+b.reason);
- return parts.join(' ');
-}
-function render(){
- const p=game.players[0],e=evaluate(p.hand,p.limit);
- $('round-title').textContent='ROUND '+game.round;
- $('rule-title').textContent=game.rule.name;$('rule-effect').textContent=game.rule.text;
- $('opponents').replaceChildren();
- for(let i=1;i<game.players.length;i++){
-  const cpu=game.players[i],el=make('div','op');
-  el.append(make('strong','',cpu.name+' · '+cpu.personality),make('div','',trophyLabel(cpu.trophies)));
-  const backs=make('div','backs');for(const c of cpu.hand)backs.append(backCard(c));
-  el.append(backs,make('span','',cpu.out?'失格':cpu.draws+' / '+game.rule.draws+'回'));
-  $('opponents').append(el);
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(img.matches?.('img[data-card]')){
+   img.classList.add('missing');
+   if(META[img.dataset.card])img.alt=img.dataset.card;
  }
- $('trophy').textContent=trophyLabel(p.trophies);$('total').textContent=e.raw;$('limit').textContent=' / '+p.limit;
- $('draw-count').textContent='引いた回数 '+p.draws+' / '+game.rule.draws;
- $('bonus').textContent=e.bonus?'BUZZ ＋'+e.bonus+'点（別加算）':(e.raw>p.limit?'上限を '+(e.raw-p.limit)+'点オーバー':e.raw===p.limit?'ちょうど上限':'あと '+(p.limit-e.raw)+'点で上限');
- const ratio=Math.max(0,Math.min(1,e.raw/p.limit));
- $('meter').className='meter '+(e.disqualified||ratio>=.9?'danger':ratio>=.65?'warn':'');
- $('meter').querySelector('i').style.width=(ratio*100)+'%';$('meter').setAttribute('aria-valuemin','0');$('meter').setAttribute('aria-valuemax',p.limit);$('meter').setAttribute('aria-valuenow',String(Math.max(0,Math.min(p.limit,e.raw))));$('meter').setAttribute('aria-valuetext',e.raw+'点、上限'+p.limit+'点');
- $('status').className='notice '+(e.disqualified?'bad':e.bonus?'good':'');
- $('status').textContent=statusText(e)||(ratio>=.9?'上限が近い！ 次の1枚は慎重に。':ratio>=.65?'もう少しで上限。引く？ ここで止まる？':'どの山から引く？ バズを増やそう。');
- $('hand').replaceChildren(...p.hand.map(c=>cardButton(c,$('detail'))));
- if(selected&&p.hand.includes(selected))describe(selected,$('detail'));else $('detail').textContent='カードを押すと投稿の説明が見られます。';
- $('log').textContent=lastLog;
- const human=!game.done&&game.turn===0&&eligible(game,0);
- $('turn-label').textContent=human?'あなたの番':p.out?'あなたは失格。CPUの対戦を見守ろう。':p.draws>=game.rule.draws?'引ける回数を使い切りました。':game.done?'ラウンド終了':game.players[game.turn].name+' の番…';
- for(const btn of document.querySelectorAll('[data-action]'))btn.disabled=!human||!legalActions(game).includes(btn.dataset.action);
- show('actionbar',!game.done);document.body.classList.toggle('playing',!game.done);
+},true);
+const btn=(a,txt,cls='',attr='')=>`<button class="${cls}" data-do="${a}" ${attr}>${txt}</button>`;
+const tool=(a,k,label)=>btn(a,icon(k),'round',`aria-label="${label}" title="${label}"`);
+function sticker(k,cls='pic'){
+ const designs={
+ heart:'<path fill="#ff3477" d="M13 7h39q8 0 8 8v27q0 8-9 8H34L20 61l1-11h-8q-9 0-9-9V16q0-9 9-9Z"/><path fill="white" stroke="none" d="M32 43 18 29C8 14 26 10 32 21c6-11 24-7 14 8Z"/>',
+ like:'<path fill="white" d="M15 28Q26 22 30 6q11-5 8 17h14q11 0 2 17l-5 13q-2 7-34 0Z"/><path fill="#30ddff" d="M4 25h14v32H4z"/>',
+ star:'<path fill="#ffe134" d="m32 2 9 19 21 2-16 15 5 22-19-11-19 11 5-22L2 23l21-2Z"/>',
+ bolt:'<path fill="#ffdb20" d="M33 2 8 37h19l-9 25 39-40-22 2L50 2Z"/><path stroke="white" d="m35 8-14 20" stroke-width="3"/>',
+ leaf:'<path fill="#99ff51" d="M32 38Q3 41 4 14q25-1 28 24Q31 9 60 6q0 31-28 32"/><path d="M32 36v20" stroke="#122638" stroke-width="9"/><path d="M32 36v18" stroke="#96f73f"/>',
+ fire:'<path fill="#ff4340" d="M28 2q19 10 17 25l8-9Q71 59 32 61 0 60 10 23l7 8Q29 19 28 2Z"/><path fill="#ffe432" stroke="none" d="M31 56Q18 55 24 39l5 4 6-17Q53 55 31 56Z"/>'};
+ return svg(`<g stroke="#070a24" stroke-width="4">${designs[k]}</g>`,cls,'0 0 64 64');
 }
-function finishRound(){
- render();show('result');show('actionbar',false);
- const p=game.players[0],r=game.result,w=r.roundWinner;
- $('result-title').textContent=w===null?(r.leaders.length?'引き分け・トロフィーなし':'全員失格・トロフィーなし'):game.players[w].name+' がトロフィー獲得！';
- // 公開直前の本人が知っていた手札だけで計算。CPUの伏せ札・山順には触れない。
- const risk=riskFor(p.hand,'H',p.limit);
- $('risk').textContent=r.rows[0].disqualified?'1枚ずつなら出せたのに、どこで止まればよかった？ 次のラウンドで試してみよう。':risk.total?'この手札でもう1枚 HIGH を引いていたら、失格になる確率は約'+Math.round(100*risk.risk)+'%でした（公開前の見えていないHIGH '+risk.total+'枚から）。':'見えていないHIGHがありません。';
- $('results').replaceChildren();$('result-detail').textContent='カードを押すと投稿の説明が見られます。';
- for(let i=0;i<game.players.length;i++){
-  const player=game.players[i],e=r.rows[i],el=make('article','result-player');
-  const h=make('h3');h.append(make('span','',player.name),make('span','',e.disqualified?'失格':e.score+'点'));el.append(h);
-  el.append(make('p','', '合計 '+e.raw+' / 上限 '+player.limit+(e.bonus?' ＋ BUZZ '+e.bonus:'')+' ｜ '+trophyLabel(player.trophies)+(e.change===1?'（＋1）':e.change===-1?'（−1）':'')));
-  if(statusText(e))el.append(make('p','',statusText(e)));
-  const cards=make('div','cards');for(const card of player.hand)cards.append(cardButton(card,$('result-detail')));el.append(cards);$('results').append(el);
+function logo(){
+ const word=(s,x,y,w,size,col)=>['#fff','#05061a',col].map((c,i)=>`<text x="${x}" y="${y}" font-size="${size}" textLength="${w}" lengthAdjust="spacingAndGlyphs" stroke="${i===0?'#fff':'#05061a'}" stroke-width="${[19,13,1][i]}" fill="${c}">${s}</text>`).join('');
+ return `<svg class="logo" viewBox="0 0 600 244" role="img" aria-label="BUZZ or BURST 21">
+ <defs>${[['#fff85c','#ffad00'],['#ff7852','#ff205f'],['white','#44e7ff']].map(([a,b],i)=>`<linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs>
+ <g transform="skewX(-9) translate(39 0)">${word('BUZZ',0,104,317,134,'url(#g0)')}${word('BURST',0,225,398,130,'url(#g1)')}${word('21',402,224,188,267,'url(#g2)')}</g>
+ <g transform="translate(381 76) rotate(6)"><ellipse rx="49" ry="37" fill="#090922" stroke="#fff" stroke-width="6"/><text font-size="44" y="14" fill="white" text-anchor="middle">or</text></g></svg>`;
+}
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('bob21.'+k))??f}catch{return f}};
+function save(k,v){if(state.preview)return;try{localStorage.setItem('bob21.'+k,JSON.stringify(v))}catch{}}
+let count=3,mode=1,sound=read('sound',true),risk=read('risk',true),book=new Set(read('book',[]));
+const modes=['はじめて','いつもの','ぜんぶ入り'],notes=['ルールは毎回同じ。危険度つき！','毎ラウンド、ルールカードで変化！','ルールカードとイベントで大逆転！'];
+function chooseRow(k,title,values){
+ return `<section><h2 class="label">${icon(k==='n'?'people':'pad')}${title}</h2><div class="choices ${k==='m'?'modes':''}">${values.map((txt,i)=>btn(k+i,txt+'<i class="check">'+icon('check')+'</i>','choice')).join('')}</div></section>`;
+}
+function settings(){
+ for(let k of ['n','m'])for(let i=0;i<3;i++)document.querySelector('[data-do="'+k+i+'"]').setAttribute('aria-pressed',(k==='n'?count-2:mode)===i);
+ $('note').textContent=notes[mode];
+}
+function home(){
+ reset();state.phase='home';$('app').className='';$('brand').innerHTML=icon('bolt')+'SNS CARD BATTLE';$('nav').innerHTML='';
+ $('main').innerHTML=`<div class="home"><div class="hero"><div class="art">${logo()}
+ <div class="fan">${pic('L2')+pic('M3')+pic('H9')}</div>
+ ${sticker('heart','deco')+sticker('like','deco right')+sticker('star','deco star')+sticker('bolt','deco zap')}
+ <h1 class="tag"><em>バズる</em>か、<em>燃える</em>か。</h1></div></div>
+ <div class="settings">${chooseRow('n','対戦人数',[2,3,4].map(n=>'<b>'+n+'</b>人'))}
+ <div>${chooseRow('m','あそび方',modes.map((s,i)=>sticker(['leaf','bolt','fire'][i])+s))}<p id="note" class="note" aria-live="polite"></p></div>
+ ${btn('start',icon('play')+'ゲームスタート','primary')}
+ <div class="links">${btn('help',icon('help')+'遊び方')+btn('book',icon('book')+'役の図鑑')}</div><small class="notice">数字はゲームの点数です。<br>本物の SNS では、投稿の前に、ひと呼吸。</small></div></div>`;
+ settings();
+}
+
+
+const state={phase:'home',g:null,iter:null,wait:0,fast:false},reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function reset(){
+ if(state.preview){
+   state.preview=false;state.auto=false;risk=read('risk',true);
+   history.replaceState(null,'',location.href.split('#')[0]);
  }
- const end=game.winner!==null;show('next',!end);show('end',end);
- if(end)$('champion').textContent=game.players[game.winner].name+' 優勝！ 💎';
- $('result-title').focus();
+ if(master){master.disconnect();master=ac.createGain();master.gain.value=.48;master.connect(ac.destination)}Object.assign(state,{phase:'home',iter:null,g:null,wait:0,fast:false,ms:0,tick:null,minimum:0,skipAt:-Infinity,guardUntil:0,lines:new Map(),message:'',held:false,breaking:false});clearFx();parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}
+
+const events={
+ delete:['投稿削除','自分の手札から1枚選んで消そう。'],
+ rt:['リツイート爆増','次に引く数字は2倍！ その1枚はみんなに公開。'],
+ influencer:['インフルエンサー紹介','トロフィーが最多の人から、失格の人を除いて1枚ずつもらう。自分がトップなら変化なし。'],
+ reply:['リプライ祭り','失格の人以外は全員、好きな山からもう1枚！ 残り回数はそのまま。']
+};
+const tiers=['','silver','gold','diamond'],followers=['','10万人','100万人','1000万人'];
+// Each row follows the avatar, regardless of seating order.
+const phrases=[null,
+ {hi:['慎重にね','ゆっくりね'],draw:['これなら…','一枚だけ','よく見て…'],pass:['ここまで！','安全第一'],out:['うそっ…','油断した…'],win:['やったね！','ほっとした'],lose:['一枚減った…','次は慎重に'],lead:['守りたいな','焦らずに'],chase:['追いつこう','あわてずに']},
+ {hi:['よろしく！','楽しもう！'],draw:['次いこう','もう一枚！','どうかな？'],pass:['満足！','ここで交代'],out:['しまった！','惜しいなあ'],win:['いい感じ！','やったあ！'],lose:['取り返そう','残念だなあ'],lead:['この調子！','先頭だね'],chase:['やるね！','負けないよ']},
+ {hi:['バズるぞ！','いくぜ！'],draw:['もっと！','攻めるぞ！','連投だ！'],pass:['十分だ！','決めたぜ！'],out:['燃えた〜','攻めすぎ！'],win:['最強！','バズった！'],lose:['くやしい！','返して〜！'],lead:['独走だぜ！','まだいける'],chase:['追い越すぞ','逆転だ！']}
+];
+function say(q,key){
+ const lines=phrases[q.avatar][key],id=q.avatar+key;
+ const n=state.lines.get(id)||0;state.lines.set(id,n+1);
+ return q.line=lines[n%lines.length];
 }
-function act(action){
- const who=game.players[game.turn];advance(game,action);
- lastLog=who.name+(action==='pass'?' がパスしました。':' が '+action+' の山から1枚引きました。');
- if(game.done){finishRound();return}
- render();schedule();
+function greet(g){
+ const top=Math.max(...g.players.map(p=>p.trophies));
+ const leaders=g.players.filter(p=>p.trophies===top);
+ const leader=leaders.length===1?leaders[0]:null;
+ for(const q of g.players.slice(1))say(q,leader===q?'lead':leader===g.players[0]?'chase':'hi');
 }
-function schedule(){
- clearTimeout(timer);
- if(game&&!game.done&&game.turn!==0){
-  timer=setTimeout(()=>{if(!game.done&&game.turn!==0){const v=cpuView(game,game.turn);act(cpuChoose(v,game.rng))}},game.players[0].out?260:520);
+function face(i,m=0){
+ const bg=['#ffeb55','#50e5ff','#ff85b6','#ffa444'][i],hair=['#402d6d','#183975','#792354','#c63919'][i];
+ const cuts=['M9 33Q10 1 36 9L54 6 48 14Q70 19 62 39L48 25 29 32 34 24Z','M9 41Q0 7 34 6Q68 2 62 43L51 26 47 32 40 23 34 30 23 24Z','M6 51Q-2 9 31 8Q69 1 66 51L54 56 52 26 42 32 43 22Q31 33 18 32L16 58Z','M8 43 2 23 13 24 9 10 27 16 40 3 44 15 63 9 57 24 68 24 61 44 50 29 40 35 32 27 18 34Z'];
+ const eyes=m===3?'M20 36l7 4-7 4m31-8-7 4 7 4':m===4||m===2?'M19 41q5-8 10 0m13 0q5-8 10 0':m===1?'M20 36l8 3m15 0 8-3M25 40v3m21-3v3':'M25 38v5m21-5v5';
+ const mouth=['M30 50q6 5 12 0','M30 49q6 8 13-1Z','M31 51h10','M29 54q7-14 14 0Z','M26 48h20q-9 18-20 0Z'][m];
+ return svg(`<g stroke="#070b25" stroke-width="2.6"><circle cx="36" cy="36" r="34" fill="${bg}"/><path d="M15 61q20-19 42 0-18 17-42 0Z" fill="${hair}"/><ellipse cx="36" cy="36" rx="25" ry="26" fill="#ffd2ab"/><path fill="${hair}" d="${cuts[i]}"/><path stroke-width="3.3" d="${eyes}"/><path fill="#ff5162" d="${mouth}"/>${i===1?'<circle cx="25" cy="40" r="9"/><circle cx="46" cy="40" r="9"/><path d="M34 39h3"/>':i===2?'<path fill="#ffdf45" d="m52 13 4 4 6-1-3 6 3 5-7-1-4 4v-6l-6-4 6-1Z"/>':''}</g>`,'face','0 0 72 72');
+}
+const cups=n=>'<span class="cups" aria-label="トロフィー'+n+'枚">'+[1,2,3].map(k=>k<=n?'<i>'+icon('cup')+'</i>':icon('cup')).join('')+'</span>';
+const tell=t=>$('live').textContent=t;
+const percent=r=>Math.round(100*r)+'%';
+function nav(g){
+ $('app').className='playing'+(state.fast?' fast':'');
+ $('brand').textContent='ROUND '+g.round;
+ $('nav').innerHTML=btn('rule',g.mode?g.rule.name:'はじめて','txt')+tool('help','help','遊び方')+tool('fast','speed','早送り')+tool('quit','exit','やめる');
+ document.querySelector('[data-do=fast]').style.color=state.fast?'#ffdf37':'';
+}
+const meterScale=1.14;
+function watching(g){
+ return !g.done&&!eligible(g,0)&&!(g.pending&&(g.turn===0||g.pending.queue?.includes(0)));
+}
+function pileInfo(g,t){
+ const p=g.players[0],r=riskFor(p.hand,t,p.limit,p.rt,p.known).risk;
+ return {color:risk&&r>.4?'#ffb6c6':'white',text:!g.decks[t].length?'山が空':risk?'失格 '+percent(r):'投稿する'};
+}
+function board(deal=false,move=null){
+ const g=state.g,p=g.players[0],e=evaluate(p.hand,p.limit),a=e.raw/p.limit;
+ const legal=state.phase==='input'?legalActions(g):[],del=g.pending?.kind==='delete',reply=g.pending?.kind==='reply';
+ const watch=!state.breaking&&watching(g),me=g.turn===0&&!g.done,can=me&&state.phase==='input';
+ nav(g);
+ $('app').style.setProperty('--heat',a>.85?'#b21940':a>.6?'#bc5214':'#1a53b5');
+ $('app').style.setProperty('--hot',a>.85?'#ff6b72':a>.6?'#ffb936':'#4be9ff');
+ // Keep the award hidden until every hand has been revealed.
+ const owned=i=>g.players[i].trophies-(g.result?.rows[i].change||0);
+ const rivals=g.players.slice(1).map((q,j)=>{
+   const i=j+1,m=q.out?3:q.last==='pass'?2:q.last?1:0;
+   return `<div class="rival ${g.turn===i?'active':''} ${q.out?'out':''}"><div class="portrait">${face(q.avatar,m)}</div><div class="speech">${q.line||phrases[q.avatar].hi[0]}</div>
+   <div class="backs ${q.hand.length>3?'crowd':''}" data-count="${q.hand.length}枚">${q.hand.map((c,k)=>pic(c.endsWith('*')?c:'back-'+c[0],deal?'deal':move?.i===i&&move.card&&k===q.hand.length-1?'new':'')).join('')}</div><div class="who">${q.name} ${cups(owned(i))}</div></div>`;
+ }).join('');
+ const prompt=watch?'あとは見守ろう！':can?(del?'消す手札をタップ！':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):state.message||'配っています…';
+ let hint=can&&state.tutorial&&!g.pending&&!p.rt&&!state.tips.has(p.draws)?['山をタップ！ '+p.limit+'をねらおう',p.limit+'を超えたら炎上！','危ないときは止まろう！'][p.draws]:null;
+ let latest=p.hand.at(-1),meta=latest?META[base(latest)]:[];
+ const stat=state.breaking?'計測中…':p.out?'失格':'あと '+(p.limit-e.raw);
+ const formula=e.bonus&&!p.out?`<small class="formula">${e.raw}＋役${e.bonus}＝${e.score}点</small>`:'';
+ const many=p.hand.length>4;
+ $('main').innerHTML=`<div id="board" class="${watch?'watch':''}"><div class="rivals">${rivals}</div>
+ <div class="gauge"><div class="scores"><div>あなた<br>${owned(0)?'<span class="mine">'+icon('cup')+followers[owned(0)]+'</span>':cups(0)}</div>
+ <div class="total">${formula}<b id="sum">${e.raw}</b> バズ <span class="taglimit">上限 ${p.limit}</span></div><div>${stat}<br>残り ${g.rule.draws-p.draws} 回</div></div>
+ <div class="track" role="meter" aria-label="バズ" aria-valuenow="${Math.max(0,e.raw)}" aria-valuemax="${Math.max(p.limit,e.raw)}" style="--line:${100/meterScale}%"><i style="transform:scaleX(${Math.max(0,Math.min(1,a/meterScale))})"></i></div></div>
+ <div class="handarea"><div class="hand ${p.hand.length>=7?'big':''}" style="--n:${p.hand.length}">${p.hand.map((c,i)=>btn((can&&del?'del':'view')+i,pic(c)+'<span class="rank">'+value(c)+'</span><span class="caption">'+((many&&(innerWidth<720||innerHeight<550||p.hand.length>6))||META[base(c)][0].length>(p.hand.length>=4?4:6)?base(c):META[base(c)][0])+'</span>','card '+(deal?'deal':move?.i===0&&move.card&&i===p.hand.length-1?'incoming':''),`style="--tilt:${(i-(p.hand.length-1)/2)*2}deg;animation-delay:${deal?i*.14:0}s" aria-label="${base(c)} ${META[base(c)][0]} ${value(c)}"`)).join('')}</div>
+ <div class="handnote">${latest?'<b>'+meta[0]+'</b> '+meta[1]:''}</div></div>
+ <div class="dock"><div class="prompt">${hint?'<span class="tip">'+hint+'</span>':'<b>'+prompt+'</b>'}
+ ${btn('risk','めやす '+(risk?'ON':'OFF'),'','title="失格のめやす（自分の手札と見えた札から計算）" aria-pressed="'+risk+'"')}</div>
+ <div class="piles">${TYPES.map((t,i)=>{
+   const info=pileInfo(g,t);
+   return btn(t,`<div class="deck">${pic('back-'+t)}<b>${['LOW','MID','HIGH'][i]}</b><i>${['−1〜4','2〜7','5〜10'][i]}</i></div><small style="color:${info.color}">${info.text}</small>`,'pile',`style="--tone:${['#53edff','#6bfa99','#ff7988'][i]}" ${legal.includes(t)?'':'disabled'}`);
+ }).join('')}</div><div class="actions">${g.mode===2?btn('E',icon('bolt')+(p.used?'使用済み':'イベント'),'sub event',legal.includes('E')?'':'disabled'):''}
+ ${btn('pass',icon('stop')+'ここで止まる','sub',legal.includes('pass')?'':'disabled')}</div></div></div>`;
+}
+const modal=$('modal');
+function dialog(title,html){
+ modal.innerHTML=`<div class="dialogtop"><h2>${title}</h2>${tool('close','close','閉じる')}</div>${html}`;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;pause();
+}
+const combinations=['L4・M2・M3','M3・M5・M6','L−1・L0・もう1枚のLOW','M7かH7 と H10','H8・H10','H8・H9'];
+function album(found=book){
+ dialog('役の図鑑　'+found.size+' / 6',[...BUZZ,...BAN].map(([name],i)=>`${i%3?'':'<h3>'+(i?'BAN　即失格':'BUZZ　1役 ＋6点')+'</h3>'}<div class="entry">${found.has(name)?sticker('star','ic'):icon('help')}<div><b>${found.has(name)?name:'？？？'}</b><small>${combinations[i]}</small></div></div>`).join('')+'自分の手札で見つけよう！');
+}
+function help(){
+ dialog('遊び方',`<p class="caution">数字や役はゲームのルールで、現実の SNS で炎上や特定が起きる確率ではありません。</p><h3>山を選んで、投稿しよう！</h3><p>最初はLOWとMIDが1枚ずつ。合計が「バズ」だよ。上限（ふつうは21）を超えると炎上して失格！ 上限を守って最高点をねらおう。</p>
+ <h3>投稿する？　ここで止まる？</h3><p>山はLOW（−1〜4）、MID（2〜7）、HIGH（5〜10）。各数字が3枚ずつで、毎回ぜんぶ戻して切るよ。1人3回まで引けるよ。全員が続けて止まるか、引ける人がいなくなったら公開。誰かが引けば、止まった人もまた選べるよ。失格のめやすは自分の手札と、捨てた札・渡した札・公開された2倍札から計算。相手の伏せ札は使わないよ。手札をタップすると拡大できるよ。</p>
+ <h3>トロフィー3枚で優勝！</h3><p>同点なら誰ももらえないよ。単独トップで1枚。銀で10万人、金で100万人、ダイヤで1000万人のフォロワーを集めよう。金の間は上限−1。失格で1枚失うよ。</p>
+ <h3>BUZZ役は＋6点。BAN役は失格！</h3><p>役の加点は上限に数えないよ。BANは合計に関係なく失格だよ。</p>
+ ${btn('book',icon('book')+'役の図鑑','sub')}
+ <h3>ルールカード</h3><p>「いつもの」から毎回1枚めくるよ。通常は変化なし。深夜テンションは上限−3、学校行事週は引ける回数＋1、承認欲求MAXは上限＋5。</p>
+ <h3>イベントカード</h3><p>「ぜんぶ入り」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。</p>
+ ${EVENTS.map(k=>`<div class="entry">${pic('event-'+k)}<div><b>${events[k][0]}</b><small>${events[k][1]}</small></div></div>`).join('')}
+ <p>キー操作　1・2・3 で山、E でイベント、スペースで止まる。演出はタップで短くできるよ。</p>
+ <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）<br>絵には画像生成AI（Google Gemini など）を使いました。</small></p>${btn('close','閉じる','sub cancel')}`);
+}
+
+let ac,master;
+function audioStart(){
+ if(!sound||state.auto)return;
+ try{
+ if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=.48;master.connect(ac.destination)}
+ if(ac.state==='suspended')ac.resume().catch(()=>{});
+ }catch{}
+}
+function note(f,len=.1,type='sine',amp=.16,delay=0,end=f){
+ if(!sound||!master||state.auto)return;
+ const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+delay;
+ o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+len);
+ v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(amp,t+.009);v.gain.exponentialRampToValueAtTime(.001,t+len);
+ o.connect(v);v.connect(master);o.start(t);o.stop(t+len+.01);
+}
+function sfx(k){
+ if(k==='draw')note(240,.21,'triangle',.25,0,920);
+ if(k==='flip'){note(1500,.07,'triangle',.24,0,380);note(750,.16,'sine',.18,.045)}
+ if(k==='beat'){note(105,.16,'sine',.65,0,42);note(90,.13,'sine',.4,.13,39)}
+ if(k==='stop'){note(330,.13,'square',.09,0,110);note(680,.23,'triangle',.25,.09,340)}
+ if(k==='stamp'){note(165,.28,'square',.22,0,40);note(66,.41,'triangle',.5)}
+ if(k==='fire')for(let j=0;j<8;j++)note(110+j*31,.46,'sawtooth',.085,j*.055,32);
+ if(k==='win')[523,659,784,1047,784,1047].forEach((f,i)=>note(f,.43,'triangle',.25,i*.11));
+ if(['stamp','stop','fire','win'].includes(k)&&!reduced.matches&&!state.auto&&!state.preview&&navigator.userActivation?.hasBeenActive)navigator.vibrate?.(k==='stop'?18:40);
+}
+const canvas=$('particles'),ctx=canvas.getContext('2d');
+let parts=[];
+function scatter(kind,n=32){
+ if(reduced.matches||state.auto)return;
+ if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
+ for(let i=0;i<n&&parts.length<82;i++){
+   const x=Math.random(),y=Math.random();
+   parts.push({kind,x:innerWidth*(kind==='fire'?x:.26+x*.48),y:innerHeight*(kind==='fire'?1.05:.62+y*.24),vx:(Math.random()-.5)*240,vy:-130-Math.random()*470,life:1,size:kind==='fire'?3+y*y*17:10+y*25,c:kind==='fire'?['#ff3720','#ff9128','#ffda37'][i%3]:kind==='heart'?'#ff3971':['#ffda24','#ff3178','#51ebff','#fff'][i%4]});
  }
 }
-function newRound(){
- clearTimeout(timer);startRound(game);selected=null;lastLog='LOW と MID を1枚ずつ配りました。';show('result',false);render();schedule();
+function particles(dt){
+ if(state.burning&&!reduced.matches){
+   state.spark-=dt;
+   if(state.spark<=0){scatter('fire',4);state.spark=.065}
+ }
+ if(!parts.length)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(let p of parts){
+   p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*(p.kind==='confetti'?570:160);p.life-=dt*.85;
+   ctx.globalAlpha=Math.max(0,p.life)*(p.kind==='fire'?.72:1);ctx.fillStyle=p.c;
+   if(p.kind==='confetti')ctx.fillRect(p.x,p.y,p.size*.38,p.size*.6);
+   else if(p.kind==='fire'){
+     const {x,y,size:s}=p;ctx.beginPath();ctx.moveTo(x,y-s*1.5);
+     ctx.bezierCurveTo(x-s*.85,y,x-s*.45,y+s*.3,x,y+s*.3);
+     ctx.bezierCurveTo(x+s*.62,y+s*.25,x+s*.45,y-s*.4,x,y-s*1.5);ctx.fill();
+   }else{ctx.font=p.size+'px sans-serif';ctx.fillText('♥',p.x,p.y)}
+ }
+ parts=parts.filter(p=>p.life>0);if(!parts.length)ctx.clearRect(0,0,canvas.width,canvas.height);
 }
-$('begin').onclick=()=>{game=createGame(Number($('count').value)+1);show('start',false);show('help',false);show('game');newRound();$('hand').querySelector('button')?.focus()};
-$('next').onclick=()=>{newRound();$('hand').querySelector('button')?.focus()};
-$('again').onclick=()=>{clearTimeout(timer);game=null;document.body.classList.remove('playing');show('game',false);show('help',false);show('start');$('begin').focus()};
-for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>{if(game&&!game.done&&game.turn===0&&!b.disabled)act(b.dataset.action)};
-function openHelp(button){helpReturn=button;show('help');$('help').scrollIntoView({block:'start'});$('close-help').focus()}
-$('help-start').onclick=()=>openHelp($('help-start'));$('help-game').onclick=()=>openHelp($('help-game'));
-$('close-help').onclick=()=>{show('help',false);helpReturn?.focus()};
+function clearFx(){
+ state.burning=false;
+ $('fx').innerHTML='';$('fx').style.background='';$('main').classList.remove('shake');state.tick=null;
+}
+function scene(html,hint='タップで早送り'){
+ $('fx').innerHTML=`<div class="scene">${html}${hint?'<small>'+hint+'</small>':''}</div>`;
+ tell($('fx').innerText);
+}
+function flipScene(card,title,text,back='rule',riskValue=0){
+ const special=back==='rule'||back==='event';
+ scene(`<h2>${title}</h2><div class="jumbo"><div class="flip">${special?'<div class="special '+back+'">'+back.toUpperCase()+'</div>':pic('back-'+back)}${pic(card)}</div></div><p>${text}</p>`);
+ $('fx').style.background='rgba(2,5,21,'+(.87+.12*riskValue)+')';sfx('draw');
+}
+function turnCard(title,text){
+ const f=$('fx');f.querySelector('.flip').classList.add('open');f.querySelector('h2').textContent=title;f.querySelector('p').textContent=text;tell(title+'、'+text);sfx('flip');
+}
+function* specialCard(k,i=0){
+ const g=state.g,rule=!k;
+ const [title,desc]=rule?[g.rule.name,g.rule.text]:events[k];
+ flipScene(rule?'rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)]:'event-'+k,rule?'ROUND '+g.round:g.players[i].name+'のイベント',rule?'今回のルールは…':'何が起こるかな？',rule?'rule':'event');
+ yield 360;turnCard(title,desc);yield hold(rule?950:1450,900);clearFx();
+}
+function danger(loss,limit){
+ const ban=loss.bans[0];$('main').classList.add('shake');
+ if(ban){
+   const pair=ban.name===BAN[0][0]?[loss.hand.some(c=>base(c)==='M7')?'M7':'H7','H10']:['H8',ban.name===BAN[1][0]?'H10':'H9'];
+   scene(`<div class="bad"></div><div class="bigword stamp">BAN</div><div class="combo">${pair.map(c=>pic(c)).join('')}</div><h2>${ban.name}</h2><p>なぜアウト？　${ban.reason}</p>`);sfx('stamp');
+ }else{
+   state.burning=true;state.spark=0;
+   scene(`<div class="bad"></div><div class="ember">${sticker('fire')+sticker('fire')}</div><div class="bigword">炎上</div><h2>${loss.raw} バズ！ 上限 ${limit} 超え</h2><p>バーストで失格…</p>${['それはちょっと…','引いた','えっ！？','びっくり…','まって…','本当に？'].map((s,i)=>`<div class="comment" style="--x:${[5,65,29,7,65,40][i]}%;--y:${[13,20,27,73,78,86][i]}%;--a:${i%2?6:-6}deg;animation-delay:${i*.08}s">${s}</div>`).join('')}`,'');sfx('fire');scatter('fire',36);
+ }
+}
+function celebrate(role){
+ const g=state.g,h=g.players[0].hand.map(base);
+ const cards=role===BUZZ[0][0]?['L4','M2','M3']:role===BUZZ[1][0]?['M3','M5','M6']:['L-1','L0',h.filter((c,i)=>c[0]==='L'&&i!==h.indexOf('L-1')&&i!==h.indexOf('L0'))[0]];
+ scene(`<div class="win"><div class="bigword">＋6</div><div class="combo">${cards.map(c=>pic(c)).join('')}</div></div><h2>${role}</h2><p>BUZZ役！ 上限はそのまま</p>`);scatter('confetti');sfx('win');
+}
+function roll(node,from,to){
+ if(!node)return;
+ let last=from;node.textContent=from;
+ state.tick=f=>{
+   let v=Math.round(from+(to-from)*f);node.textContent=v;
+   if(v!==last){last=v;note(450+v*22,.063,'triangle',.13)}
+ };
+}
+function results(g,upTo,final=false){
+ const {rows,roundWinner:w,leaders}=g.result,wp=g.players[w],n=wp?.trophies;
+ const title=wp?wp.name+'の勝ち！':leaders.length?'同点！':'全員失格！';
+ const praise=!final?'':w===0&&state.held?'止まれる人！ ':w>0?say(wp,'win')+' ':'';
+ const encore='トロフィーはおあずけ';
+ $('main').innerHTML=`<div class="result" style="--rows:${rows.length}"><h2>${final?title:'手札オープン！'}</h2>
+ ${rows.map((e,i)=>{
+ const p=g.players[i],shown=i<=upTo,h=e.hand||p.hand;
+ const highlight=final&&(leaders.length?leaders.includes(i):true);
+ const status=e.bans.length?'<span class="banname">'+e.bans[0].name.replace('BAN','<br>BAN')+'</span>':'炎上';
+ return `<div class="row ${highlight?wp?'best':leaders.length?'tied':'burnt':''}">
+ <div class="identity">${face(p.avatar,final&&i===w?4:shown&&p.out?3:0)}<div class="name">${p.name}<br>${cups(p.trophies-(final?0:e.change))}</div></div>
+ <div class="cards" style="--n:${h.length}">${h.map(c=>`<span class="tile ${i===upTo&&!final?'reveal':''}">${pic(shown?c:'back-'+c[0])}${shown&&c.endsWith('*')?'<b class="twice">×2</b>':''}</span>`).join('')}</div>
+ <div id="points${i}" class="points">${!shown?'？':p.out?status:e.score}${shown&&e.bonus&&!p.out?'<small>役 ＋'+e.bonus+'</small>':''}${final&&e.change<0?'<small>−1 枚</small>':''}</div></div>`;
+ }).join('')}
+ <div class="award">${!final?'順番に公開中…':!wp?'<div class="encore">'+icon('cup')+encore+'<small>'+(leaders.length?'次こそ単独トップへ！':'次は上限を守って再挑戦！')+'</small></div>':pic('trophy-'+tiers[n],'deal')+'<span>'+praise+'フォロワー'+followers[n]+'！<br>'+['','銀を獲得','金を獲得！ 次は上限−1','ダイヤを獲得'][n]+'</span>'}</div>
+ ${final?btn('next',g.winner===null?'次のラウンド':'優勝を見る','primary'):''}</div>`;
+ if(final)tell(title+' '+praise+(wp?'フォロワー'+followers[n]:encore));
+}
+function champion(){
+ const g=state.g,w=g.players[g.winner],s=state.stats;
+ state.title=s.fires>=3?'炎のチャレンジャー':s.stops>=3?'引き際の達人':s.fires===0?'冷静な投稿職人':'バズの探検家';
+ $('main').innerHTML=`<div class="scene champ"><h2>${w.name}が優勝！</h2><div class="combo win">${tiers.slice(1).map(t=>pic('trophy-'+t,'deal')).join('')}</div><b>フォロワー1000万人！</b><p>あなたの称号「${state.title}」</p>
+ <p>${g.round}ラウンド　停止 ${s.stops}回　炎上 ${s.fires}回</p>
+ ${btn('again',icon('play')+'もう1回','primary')}<div class="links">${btn('share','結果を共有')+btn('home','タイトルへ')}</div><small id="shared"></small></div>`;
+ tell(w.name+'が優勝！ あなたの称号は'+state.title);sfx('win');scatter('confetti',70);
+}
+async function share(){
+ const g=state.g,s=state.stats,url='https://imaeakira.github.io/buzz-or-burst-21/';
+ const text='BUZZ or BURST 21　'+g.players[g.winner].name+'が優勝！ '+g.round+'ラウンド、停止'+s.stops+'回、炎上'+s.fires+'回。称号「'+state.title+'」';
+ if(navigator.share)try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}
+ const msg=$('shared');if(!msg)return;
+ try{await navigator.clipboard.writeText(text+' '+url);msg.textContent='コピーしました！'}
+ catch{const el=document.createElement('textarea');el.value=text+' '+url;msg.replaceChildren(el);el.select();if(document.execCommand('copy'))msg.textContent='コピーしました！'}
+}
+
+// Protected waits use real, visible time even when the speed button is on.
+const hold=(ms,min=800)=>({ms,min});
+function* suspense(r){
+ if(r<=.1){yield 330;return}
+ const beats=1+Math.round(r*3);
+ let played=1;sfx('beat');
+ state.tick=f=>{if(f<1&&f*beats>=played){sfx('beat');played++}};
+ yield beats*(420-150*r);
+}
+function* transfer(g,move){
+ const q=g.players[move.i];
+ const cards=move.taken.map(({j,c})=>{
+   const show=!move.i||!j||c.endsWith('*');
+   return `<div><small>${g.players[j].name}から</small>${pic(show?c:'back-'+c[0])}${show?META[base(c)][0]+'<br>'+value(c)+' バズ':'1枚'}</div>`;
+ }).join('');
+ scene('<h2>'+q.name+(cards?'がもらった！':'は変化なし')+'</h2><div class="transfer">'+cards+'</div>');
+ yield hold(950);clearFx();
+}
+function* meter(before,after,p){
+ const track=document.querySelector('.track'),bar=track.firstElementChild;
+ const burst=after.burst,top=p.limit;
+ const number=$('sum');
+ roll(number,before.raw,after.raw);
+ const count=state.tick;
+ state.tick=f=>{
+   count(f);
+   const raw=before.raw+(after.raw-before.raw)*f;
+   bar.style.transform='scaleX('+Math.max(0,Math.min(1,raw/top/meterScale))+')';
+   track.setAttribute('aria-valuenow',Math.max(0,Math.round(raw)));
+   if(burst&&raw>top)track.classList.add('over');
+ };
+ state.tick(0);
+ if(!p.out&&after.raw>before.raw)scatter('heart',8+after.raw);
+ if(burst){
+   yield hold(400,400);
+   track.classList.add('crack');yield hold(300,300);
+ }else yield 320;
+}
+// Only this generator changes turns. It yields milliseconds or a named input gate.
+function* match(g){
+ while(g.winner===null){
+   state.tutorial=g.round===0&&!state.seen;
+   startRound(g,state.tutorial?0:null);greet(g);
+   state.message='';state.held=false;state.tips=new Set();
+   const shownPass=new Set();
+   nav(g);$('main').innerHTML='';
+   if(g.mode)yield* specialCard(null);
+   board(true);sfx('draw');yield 500;
+   while(!g.done){
+     const i=g.turn,q=g.players[i],me=g.players[0],before=evaluate(me.hand,me.limit),wasOut=me.out;
+     let a,repeat=false;const watch=watching(g);
+     if(!i){
+       state.phase='input';board();tell('あなたの番。'+before.raw+'バズ。上限'+me.limit+'。'+(g.pending?g.pending.kind==='reply'?'もう1枚引こう':'消す手札を選ぼう':'山を選んで投稿'));
+       a=yield 'input';
+       if(state.tutorial){if(!g.pending&&!me.rt)state.tips.add(me.draws);state.seen=true;save('seen',true)}
+       if(!g.pending)state.held=a==='pass'&&before.raw>=me.limit-4;
+     }else{
+       a=cpuChoose(cpuView(g,i),g.rng);
+       repeat=watch&&a==='pass'&&shownPass.has(i);
+       if(a==='pass')shownPass.add(i);else shownPass.delete(i);
+       if(!repeat){
+         state.message=q.name+'の番';board();yield watch?65:190;
+       }
+     }
+     const r=TYPES.includes(a)&&!i?riskFor(q.hand,a,q.limit,q.rt,q.known).risk:0;
+     const move=advance(g,a);
+     if(repeat)continue;
+     if(i)say(q,q.out?'out':a==='pass'?'pass':'draw');
+     for(const {j} of move.taken)if(j&&g.players[j].out)say(g.players[j],'out');
+     if(move.event){
+       yield* specialCard(move.event,i);
+       if(move.event==='influencer')yield* transfer(g,move);
+     }else if(a==='pass'&&!i){
+       state.stats.stops++;sfx('stop');scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
+     }else if(move.card&&(!i||move.card.endsWith('*'))){
+       const c=move.card,d=META[base(c)];
+       flipScene(c,i?q.name+'が公開！':r>.4?'ドキドキ…':'投稿中…',i?'数字が2倍！':risk?'失格 '+percent(r):'どうなる…？',a,r);
+       yield* suspense(r);
+       turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(940,900);clearFx();
+     }
+     const after=evaluate(me.hand,me.limit);
+     state.message=i?q.name+(q.out?'は失格！':move.removed?'が投稿削除':a==='pass'?'はストップ':move.event?'がイベント':('が'+({L:'LOW',M:'MID',H:'HIGH'})[a]+'を投稿')):me.out?'失格…':a==='pass'?'ストップ！':move.removed?'削除したよ！':'投稿完了！';
+     state.breaking=!wasOut&&after.burst;
+     if(state.breaking)state.message='バズを集計中…';
+     board(false,move);
+     if(i){
+       tell(state.message);sfx(q.out?'fire':a==='pass'?'stop':'draw');
+       if(after.raw===before.raw)yield watch?145:430;
+     }
+     if(after.raw!==before.raw&&!wasOut)yield* meter(before,after,me);
+     state.breaking=false;
+     if(!wasOut){
+       const fresh=after.buzz.filter(x=>!before.buzz.some(y=>x.name===y.name));
+       for(const x of [...fresh,...after.bans])book.add(x.name);
+       if(fresh.length||after.bans.length)save('book',[...book]);
+       if(me.out){
+         if(me.loss.burst)state.stats.fires++;
+         danger(me.loss,me.limit);yield hold(me.loss.bans.length?2400:1650);clearFx();
+       }else{
+         for(const x of fresh){celebrate(x.name);yield 1530;clearFx()}
+         if(after.raw===me.limit&&before.raw!==me.limit){
+           scene('<div class="win"><div class="bigword">'+me.limit+'</div></div><h2>ぴったり！</h2>');sfx('win');scatter('confetti',56);yield 1330;clearFx();
+         }
+       }
+     }
+   }
+   state.tutorial=false;
+   for(let i=0;i<g.players.length;i++){
+     results(g,i);sfx('flip');let e=g.result.rows[i];
+     if(!e.disqualified){
+       let node=$('points'+i);node.firstChild.textContent='';
+       let num=document.createElement('span');node.prepend(num);roll(num,0,e.score);
+     }
+     tell(g.players[i].name+(e.disqualified?'は失格':e.score+'点'));yield 565;
+     if(e.change<0){
+       const c=pic('trophy-'+tiers[g.players[i].trophies+1]);
+       scene('<div class="broken">'+c+c+'</div><h2>'+g.players[i].name+'　−1枚</h2>'+(i?'<p>'+say(g.players[i],'lose')+'</p>':''),'');sfx('stamp');yield 850;clearFx();
+     }
+   }
+   results(g,g.players.length,true);
+   if(g.result.roundWinner!==null){sfx('win');scatter('confetti',50)}
+   else{note(523,.17);note(784,.29,'triangle',.16,.15);scatter('confetti',24)}
+   yield 'result';
+ }
+ champion();yield 'champion';
+}
+function step(input){
+ if(!state.iter)return;
+ if(state.tick){state.tick(1);state.tick=null}
+ state.phase='busy';
+ const {value:v}=state.iter.next(input);
+ if(typeof v==='string'){
+   state.phase=v;state.wait=0;
+   state.guardUntil=performance.now()-state.skipAt<350?performance.now()+300:0;
+   state.skipAt=-Infinity;
+ }else{
+   state.wait=state.duration=v.ms??v;state.minimum=v.min||0;
+   if(state.minimum)last=performance.now();
+   state.ms+=state.duration;
+ }
+}
+function skip(){
+ if(!state.iter)return;
+ state.skipAt=performance.now();
+ if(state.minimum>0){state.wait=state.minimum;return}
+ step();
+}
+function start(){
+ reset();state.seen=state.seen||read('seen',false);state.g=createGame(count,Math.random,mode);state.stats={stops:0,fires:0};state.iter=match(state.g);step();
+}
+let last=0;
+function pause(){
+ const paused=document.hidden||modal.open;
+ document.body.classList.toggle('paused',paused);
+ if(ac){if(paused||!sound)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})}
+ last=performance.now();
+}
+function frame(now){
+ const dt=Math.min(65,Math.max(0,now-last));last=now;
+ if(!document.hidden&&!modal.open){
+   if(state.phase==='busy'&&!state.auto){
+     state.minimum=Math.max(0,state.minimum-dt);
+     state.wait=Math.max(state.minimum,state.wait-dt*(state.fast?5:1));
+     if(state.wait<=0)step();else state.tick?.(1-state.wait/state.duration);
+   }
+   particles(dt/1000);
+ }
+ requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',pause);
+reduced.addEventListener?.('change',()=>{if(reduced.matches){parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}});
+modal.addEventListener('close',pause);
+function act(a){
+ audioStart();
+ if(a==='sound'){
+   sound=!sound;save('sound',sound);$('audio').innerHTML=icon(sound?'sound':'mute');$('audio').setAttribute('aria-pressed',sound);pause();
+   if(sound){audioStart();note(680)}return;
+ }
+ if(a==='close'){modal.close();return}
+ if(a==='home'){modal.close();home();return}
+ if(a==='book'){album();return}
+ if(a==='help'){help();return}
+ if(modal.open)return;
+ if(a==='quit'){dialog('試合をやめる？',btn('close','続ける','sub cancel')+btn('home','やめてタイトルへ','sub cancel'));return}
+ const g=state.g;
+ if(a==='rule'){dialog(g.rule.name,pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'detail')+'<p>'+g.rule.text+'　あなたの上限 '+g.players[0].limit+'</p>');return}
+ if(a==='fast'){state.fast=!state.fast;nav(g);tell(state.fast?'早送りオン':'早送りオフ');if(state.phase==='busy'&&state.fast)skip();return}
+ if(state.phase==='home'){
+   if(a==='start'){if(mode===0)risk=true;start();return}
+   if(/^[nm][012]$/.test(a)){if(a[0]==='n')count=+a[1]+2;else mode=+a[1];settings();note(500+90*Number(a[1]))}
+   return;
+ }
+ if(['input','result','champion'].includes(state.phase)&&performance.now()<state.guardUntil&&
+    (['L','M','H','pass','E','next','again'].includes(a)||a.startsWith('del')))return;
+ if(state.phase==='champion'){if(a==='again')start();if(a==='share')share();return}
+ if(state.phase==='result'){if(a==='next')step();return}
+ if(a==='risk'){
+   risk=!risk;save('risk',risk);
+   const b=document.querySelector('[data-do=risk]');
+   b.textContent='めやす '+(risk?'ON':'OFF');b.setAttribute('aria-pressed',risk);
+   for(const t of TYPES){
+     const label=document.querySelector('[data-do='+t+'] small'),info=pileInfo(g,t);
+     label.textContent=info.text;label.style.color=info.color;
+   }
+   return;
+ }
+ if(a.startsWith('view')){
+   const c=g.players[0].hand[+a.slice(4)],m=META[base(c)];
+   dialog(m[0],pic(c,'detail')+'<h3>'+base(c)+'　'+value(c)+' バズ</h3><p>'+m[1]+'<br>'+m[2]+'</p>');return;
+ }
+ if(state.phase==='busy'){skip();return}
+ if(state.phase==='input'&&legalActions(g).includes(a))step(a);
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');
+ if(el)act(el.dataset.do);
+ else if(!modal.open&&state.phase==='busy'&&!e.target.closest('header'))act('skip');
+});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ const a={'1':'L','2':'M','3':'H',e:'E',E:'E',' ':'pass'}[e.key];
+ if(a&&['busy','input'].includes(state.phase)){e.preventDefault();act(a)}
+});
+
+
+
+$('audio').innerHTML=icon(sound?'sound':'mute');$('audio').setAttribute('aria-pressed',sound);home();
+requestAnimationFrame(frame);
+// Static QA scenes use the same renderers as live turns and never save discoveries.
+function preview(key){
+ state.preview=true;
+ if(key==='home')return;
+ if(key==='help'){help();return}
+ if(key==='book'){album(new Set([BUZZ[0][0],BAN[1][0]]));return}
+ state.g=createGame(['open5','open7','tie','out','watch','many','remove'].includes(key)?4:3,Math.random,2);
+ const g=state.g,p=g.players[0];startRound(g,0);p.hand=['L2','M3'];
+ state.stats={fires:1,stops:5};state.tips=new Set();state.tutorial=key==='deal';state.phase='input';
+ greet(g);
+ if(['open5','open7','tie','out'].includes(key)){
+   const hands=[['L4','M2','M3','L1','H5'],['L1','M4','M5','M6','H5'],['L0','M7','H10','L1','L0'],['L1','M2','H5*','M3','L2']];
+   g.players.forEach((q,j)=>{
+     q.hand=key==='out'?['L2','M6','H9','H6']:hands[j];
+     if(key==='open7')q.hand.push('L-1','L0');
+     if(j===2)q.trophies=1;
+   });
+   nav(g);roundEnd(g);results(g,3,!key.startsWith('open'));return;
+ }
+ if(key==='watch'){
+   p.hand=['L2','M6','H9','H6'];p.draws=2;assess(p);g.turn=2;state.phase='busy';
+   g.players[1].last='pass';say(g.players[1],'pass');say(g.players[2],'draw');
+ }
+ if(key==='many')p.hand=['L1','M2','M3','M4','M2','L4','L1'];
+ if(key==='transfer'){
+   transfer(g,{i:0,taken:[{j:1,c:'M6'},{j:2,c:'H6'}]}).next();
+ }
+ if(key==='remove'){p.hand=['L2','M6','H9','L0'];g.pending={kind:'delete',owner:0}}
+ if(key==='high'||key==='danger'){p.hand=['L2','M3','H8','M6'];p.draws=2;p.trophies=1}
+ board();
+ if(key==='danger')flipScene('M5','ドキドキ…','失格 '+percent(riskFor(p.hand,'M',21).risk),'M',.82);
+ if(key==='burst'){p.hand=['L2','M6','H9','H6'];assess(p);board();danger(p.loss,21)}
+ if(key.startsWith('ban')){
+   const hand=[['M7','H10'],['H8','H10'],['H8','H9']][+key[3]];
+   danger({...evaluate(hand),hand},21);
+ }
+ if(key==='buzz')celebrate(BUZZ[0][0]);
+ if(EVENTS.includes(key)){const it=specialCard(key);it.next();it.next()}
+ if(['open','trophy','champion'].includes(key)){
+   g.round=7;nav(g);g.players[0].hand=['L4','M2','M3','H6'];g.players[1].hand=['L2','M4','H5','M6'];p.trophies=key==='champion'?2:1;
+   roundEnd(g);results(g,key==='open'?1:3,key!=='open');if(key==='champion'){state.phase='champion';champion()}
+ }
+}
+if(location.hash.startsWith('#debug='))preview(location.hash.slice(7));
+
 </script></body></html>

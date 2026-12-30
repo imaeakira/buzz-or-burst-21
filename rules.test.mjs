@@ -69,9 +69,9 @@ test('全員失格でも優勝者を作らない、ダイヤは1人だけ',()=>{
 });
 test('隠し情報：他人の手札や山順を読めないProxyでもCPU判断が成功',()=>{
  const fakeDeck=new Proxy({length:18},{get(t,k){if(k!=='length')throw Error('deck contents');return t[k]}});
- const fake={players:[{hand:['L4','M7'],limit:21,draws:0,personality:'ふつう'},new Proxy({},{get(){throw Error('opponent')}})],rule:R.RULES[0],decks:{L:fakeDeck,M:fakeDeck,H:fakeDeck}};
+ const fake={players:[{known:[],hand:['L4','M7'],limit:21,draws:0,personality:'ふつう'},new Proxy({},{get(t,k){if(k==='out')return false;throw Error('opponent')}})],rule:R.RULES[0],decks:{L:fakeDeck,M:fakeDeck,H:fakeDeck}};
  const v=R.cpuView(fake,0);
- assert.deepEqual(Object.keys(v).sort(),['available','draws','hand','limit','maxDraws','personality']);
+ assert.deepEqual(Object.keys(v).sort(),['alone','available','draws','hand','known','limit','maxDraws','personality']);
  const result=R.cpuChoose(v,seedRand(1));assert.ok(['L','M','H','pass'].includes(result));v.hand.push('H10');assert.equal(fake.players[0].hand.length,2);
  const g=controlled(3),a=R.cpuChoose(R.cpuView(g,1),seedRand(42));
  g.players[0].hand=['H9','H10'];g.players[2].hand=['M7','H8'];for(const t of R.TYPES)g.decks[t].reverse();
@@ -91,6 +91,117 @@ test('1000試合 CPUのみ・決着と各試合一意の優勝者',()=>{
  }
  const mean=a=>a.reduce((s,n)=>s+n,0)/a.length;
  console.log('SIMULATION',JSON.stringify({games:all.length,average:mean(all),max:Math.max(...all),groups:Object.fromEntries(Object.entries(groups).map(([n,a])=>[n,{games:a.length,average:mean(a),max:Math.max(...a)}]))}));
+});
+function eventGame(kind,n=3){
+ const g=R.createGame(n,seedRand(15),2);R.startRound(g,0);g.events=[kind];
+ for(const p of g.players)p.hand=['L0','M2'];
+ return g;
+}
+test('モード別の山・全イベント1枚ずつ・次のラウンドでリセット',()=>{
+ for(const mode of [0,1,2]){
+   const g=R.createGame(3,seedRand(2),mode);R.startRound(g);
+   if(!mode)assert.equal(g.rule,R.RULES[0]);
+   assert.equal(R.legalActions(g).includes('E'),mode===2);
+   if(mode===2){
+     assert.deepEqual(Array.from(g.events).sort(),['delete','influencer','reply','rt']);
+     g.events=['reply','rt'];R.advance(g,'E');R.advance(g,'pass');R.advance(g,'pass');
+     assert.equal(R.legalActions(g).includes('E'),false);R.advance(g,'pass');
+     R.startRound(g);assert.equal(g.events.length,4);assert.ok(g.players.every(p=>!p.used&&!p.rt));
+   }
+ }
+});
+test('投稿削除は1手で好きな札を消す。BAN回避・不正な添字を拒否',()=>{
+ const g=eventGame('delete',2);g.players[0].hand=['L2','M7'];R.advance(g,'E');
+ assert.throws(()=>R.advance(g,'del2'));assert.throws(()=>R.advance(g,'pass'));R.advance(g,'del1');
+ assert.deepEqual(Array.from(g.players[0].hand),['L2']);assert.equal(g.players[0].draws,1);
+ R.advance(g,'pass');g.decks.H=['H10'];R.advance(g,'H');assert.ok(!g.players[0].out);
+});
+test('リツイート爆増は次の1枚だけ。公開・元の役・危険度・負の数字',()=>{
+ const g=eventGame('rt',2),p=g.players[0];p.hand=['L4','M2'];R.advance(g,'E');R.advance(g,'pass');
+ g.decks.M=['M2','M3'];const m=R.advance(g,'M');assert.equal(m.card,'M3*');assert.equal(e(p.hand).score,18);
+ R.advance(g,'pass');assert.equal(R.advance(g,'M').card,'M2');
+ assert.equal(e(['M7','H10*']).bans.length,1);assert.equal(e(['L-1*','L0']).raw,-2);
+ assert.equal(R.riskFor(['M7','L4'],'H',21,true).bad,15);
+ assert.equal(R.riskFor(['H8*'],'H',21).total,17);
+});
+test('紹介は同率トップ全員から。合計が上限以内でもBANになる',()=>{
+ const g=eventGame('influencer');g.players[1].trophies=g.players[2].trophies=1;
+ g.players[1].hand=['H8'];g.players[2].hand=['H9'];
+ const m=R.advance(g,'E');assert.equal(m.taken.length,2);assert.equal(g.players[0].out,true);
+ assert.ok(g.players.slice(1).every(p=>p.hand.length===0));
+});
+test('紹介は全員ゼロ・自分もトップなら移動なし。既失格は復帰しない',()=>{
+ for(const t of [0,1]){const g=eventGame('influencer');g.players[0].trophies=g.players[1].trophies=t;
+ assert.equal(R.advance(g,'E').taken.length,0)}
+ const g=eventGame('influencer',2);g.players[1].trophies=1;g.players[1].hand=['H8','H9'];
+ g.players[1].out=true;g.players[1].loss=e(g.players[1].hand);
+ R.advance(g,'E');R.advance(g,'pass');assert.equal(g.result.rows[1].disqualified,true);assert.equal(g.players[1].trophies,0);
+});
+test('祭りは回数切れの人も選択。失格者は飛ばす。2倍を適用して元の順番へ',()=>{
+ const g=eventGame('reply',4);g.players[1].draws=3;g.players[2].out=true;g.players[3].rt=true;g.decks.H=['H5'];
+ R.advance(g,'E');assert.equal(g.turn,0);assert.throws(()=>R.advance(g,'pass'));R.advance(g,'L');
+ assert.equal(g.turn,1);assert.ok(['L','M','H'].includes(R.cpuChoose(R.cpuView(g,1))));R.advance(g,'M');
+ assert.equal(g.turn,3);assert.ok(R.advance(g,'H').card.endsWith('*'));
+ assert.equal(g.turn,3);assert.deepEqual(Array.from(g.players,p=>p.draws),[1,3,0,0]);assert.equal(g.players[2].hand.length,2);
+});
+test('イベントのCPUも相手の手札とイベント山の順を見ない',()=>{
+ const g=eventGame('delete');g.players[1]=new Proxy(g.players[1],{get(t,k){if(!['out','trophies'].includes(k))throw Error('hidden');return t[k]}});
+ g.events=new Proxy(g.events,{get(t,k){if(k!=='length')throw Error('hidden');return t[k]}});
+ assert.equal(R.cpuChoose(R.cpuView(g,0),()=>0),'E');
+});
+
+test('人数ごとの席、顔、性格が一致',()=>{
+ const expected=['あなた:バズりたい','ナギ:しんちょう','ソラ:ふつう','レオ:バズりたい'];
+ for(const ids of [[0,2],[0,1,3],[0,1,2,3]]){
+   const ps=R.createGame(ids.length).players;
+   assert.deepEqual(Array.from(ps,p=>p.avatar),ids);
+   assert.deepEqual(Array.from(ps,p=>p.name+':'+p.personality),ids.map(i=>expected[i]));
+ }
+});
+test('紹介は最多のうち生存者だけ。全員失格なら次点からも取らない',()=>{
+ for(const both of [true,false]){
+   const g=eventGame('influencer',4);
+   g.players[3].trophies=1;
+   for(const j of [1,2]){
+     const p=g.players[j];p.trophies=2;
+     if(both||j===1){p.out=true;p.hand=['H8','H9'];p.loss={...e(p.hand),hand:p.hand.slice()}}
+   }
+   const m=R.advance(g,'E');
+   assert.deepEqual(Array.from(m.taken,t=>t.j),both?[]:[2]);
+   R.roundEnd(g);
+   assert.equal(g.result.rows.reduce((n,row,i)=>n+(row.hand||g.players[i].hand).length,0),8);
+ }
+});
+test('投稿削除と紹介で手を離れた札を自分だけが除外。ラウンドごとにリセット',()=>{
+ for(const kind of ['delete','influencer']){
+   const g=eventGame(kind),j=kind==='delete'?0:1,p=g.players[j];
+   p.hand=['H9','H8'];p.trophies=1;g.rng=()=>0;
+   R.advance(g,'E');if(!j)R.advance(g,'del0');
+   const v=R.cpuView(g,j);assert.deepEqual(Array.from(v.known),['H9']);
+   const r=R.riskFor(v.hand,'H',21,false,v.known);
+   assert.equal(r.total,16);assert.equal(r.bad,5);assert.equal(r.expected,(13*3+14*3+15*3+16*2)/16);
+   assert.equal(R.cpuView(g,2).known.length,0);
+   R.roundEnd(g);R.startRound(g);assert.ok(g.players.every(q=>!q.known.length));
+ }
+});
+test('公開2倍札は全員が除外し、紹介の前後とも二重に数えない',()=>{
+ const g=eventGame('influencer');g.players[0].rt=true;g.players[0].trophies=1;g.decks.H=['H5'];
+ R.advance(g,'H');g.rng=()=>.99;
+ for(let k=0;k<2;k++){
+   for(const i of [0,1,2]){
+     const v=R.cpuView(g,i);assert.equal(R.riskFor(v.hand,'H',21,false,v.known).total,17);
+     assert.equal(v.known.length,i===k?0:1);
+   }
+   if(!k)assert.equal(R.advance(g,'E').taken[0].c,'H5*');
+ }
+});
+test('最後の生存者は必ずパス。祭りと削除の強制選択は守る',()=>{
+ for(const kind of ['reply','delete']){
+   const g=eventGame(kind,4);g.turn=3;
+   for(const p of g.players.slice(0,3))p.out=true;
+   assert.equal(R.cpuChoose(R.cpuView(g,3),()=>0),'pass');
+   R.advance(g,'E');assert.ok(R.legalActions(g).includes(R.cpuChoose(R.cpuView(g,3))));
+ }
 });
 console.log('TOTAL',tests,'PASS');
 // Exact rational enumeration: numbers of physical remaining copies are integer
@@ -148,3 +259,5 @@ function stopped(h,t,k){return k===0||e(h).disqualified?leaf(h):branches(h,t,h2=
 for(const [label,t,k] of [['A','H',3],['B','H',2],['C','H',1],['D','L',3],['E','M',3]]){
  const out=initial(h=>stopped(h,t,k));console.log('ACTUAL_STOP',JSON.stringify({label,values:out.map(q=>q.dec())}));
 }
+
+

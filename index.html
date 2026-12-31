@@ -20,7 +20,7 @@ h1,h2,h3,p{margin:0}strong,b,h1,h2,h3{font-weight:400;font-family:d,sans-serif}
 button{display:inline-flex;justify-content:center;align-items:center;gap:7px;position:relative;background:none;color:inherit;border:0;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;min-width:44px;padding:0;transition:transform .14s,filter .14s}
 button:disabled{cursor:default}button:enabled:active{transform:translateY(3px) scale(.97)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(hover:hover){button:enabled:hover{filter:brightness(1.16);transform:translateY(-2px)}}
+@media(hover:hover){button:enabled:hover:not(.pile,.rival,.card){filter:brightness(1.16);transform:translateY(-2px)}}
 svg{display:block;flex:none}img{display:block;pointer-events:none;border-radius:6%;object-fit:cover}
 small{font-size:12px}i{font-style:normal}.ic{width:1.4em;height:1.4em;vertical-align:middle;display:inline-block}
 #app{position:relative;height:100vh;height:100dvh;isolation:isolate;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
@@ -164,7 +164,6 @@ header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);he
 .win img{height:min(32dvh,37vw);box-shadow:0 0 2px 3px #ffffab,0 0 30px #ffd440}
 .win .bigword{color:var(--gold)}.bad{background:radial-gradient(ellipse,#e8321a80,#320418cc);position:absolute;inset:0;z-index:-1}
 .comment{position:absolute;top:var(--y);left:var(--x);transform:rotate(var(--a));background:#fff;color:var(--ink);padding:5px 14px;border-radius:16px 16px 16px 0;font:clamp(14px,2.2dvh,25px) r;border:3px solid var(--ink)}
-.tip{background:#fff;color:var(--ink);padding:6px 10px;border-radius:14px 14px 14px 0;font:clamp(12px,1.8dvh,18px) r}
 
 
 .result{width:min(94%,850px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:1dvh 0 2dvh}
@@ -219,7 +218,7 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 @keyframes reveal{from{transform:perspective(700px) rotateY(90deg)}}
 @keyframes fall{to{transform:translate(var(--dx),26vh) rotate(var(--spin));opacity:0}}
 .deal,.jumbo{animation:enter .39s cubic-bezier(.2,.85,.38,1.1) backwards}
-.bigword{animation:slam .32s both}.pop,.tip{animation:pop .24s backwards}
+.bigword{animation:slam .32s both}.pop{animation:pop .24s backwards}
 .comment{animation:slide .28s backwards}.shake{animation:shake .34s}
 .reveal{animation:reveal .29s backwards}
 .broken{position:absolute;left:50%;top:30%;width:110px;display:flex;z-index:2}
@@ -345,7 +344,7 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 .desc{color:#ffe43d}
 @keyframes bounceIn{0%{transform:scale(.7) translateY(25%)}62%{transform:scale(1.07) translateY(-4%)}100%{transform:none}}
 @keyframes pull{from{opacity:0;transform:translate(0,14vh) scale(.25)}}
-@keyframes gain{from{transform:translate(-12vw,20vh) rotate(-30deg) scale(.1);opacity:0}60%{transform:translate(2vw,-5vh) scale(1.55)}}
+@keyframes gain{from{transform:rotate(-12deg) scale(.25);opacity:0}to{transform:none;opacity:1}}
 .incoming{animation:bounceIn .28s both}
 .backs .new{animation:pull .35s both}
 .award .deal{animation:gain .65s both}
@@ -357,8 +356,7 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 @media(max-width:700px){.row .points small{font-size:12px}.row .points{min-width:3em}}
 @media(max-height:540px) and (orientation:landscape){.row .points{line-height:1.15}}
 
-.notice{color:#dbe7ff;line-height:1.45;text-wrap:balance;margin-top:-1.4dvh}
-.caution{color:#ffe789;font-size:14px}
+
 .modes .choice,.who,.speech,.scores,.pile small{white-space:nowrap}
 img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;color:white;font:13px/1.25 r;object-fit:contain;aspect-ratio:480/684}
 .card img.missing{padding-top:38%}
@@ -371,9 +369,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 .deletePick .primary:disabled{opacity:.58;filter:grayscale(1)}
 
 .card[data-do^=del][aria-pressed=true]:after{content:'×';position:absolute;left:-4px;top:-5px;border-radius:50%;background:#ca1438;color:white;font:18px/22px d;width:23px;height:23px;border:2px solid white}
-.watch .piles,.watch .actions{opacity:.32}
-.watch .prompt b{color:#fff;font-size:clamp(16px,2.5dvh,24px)}
-.watch .prompt b:before{content:'★';color:var(--gold);margin-right:.4em}
 .pile:disabled,.actions button:disabled{pointer-events:none}
 .total{position:relative}
 .formula{position:absolute;bottom:98%;left:50%;transform:translateX(-50%);font:clamp(13px,2dvh,20px)/1.1 r;color:#ffed6e}
@@ -413,7 +408,7 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .row .tile img.missing{font-size:12px}
 }
 @media(max-width:700px) and (orientation:portrait){
- .notice{margin-top:-1dvh}
+ 
  .rival{gap:2px}
  .card .rank{min-height:25%;min-width:38%}
  .gauge:has(.formula){transform:translateY(5px)}
@@ -421,7 +416,7 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .rival .portrait{width:clamp(38px,6.4dvh,60px)}
 }
 @media(max-height:540px) and (orientation:landscape){
- .settings{gap:5px}.notice{margin:0;font-size:12px;line-height:1.2}
+ .settings{gap:5px}
  .modes .choice{gap:1px;height:46px}
  .modes .pic{width:17px}
  .art{width:min(98%,80dvh)}
@@ -486,14 +481,14 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 .nicks .face{width:30px}.nicks input{height:36px;font:16px z,sans-serif;background:transparent;color:white;border:none;width:100%;min-width:0;padding:0}
 .nicks input::placeholder{color:#b9c9ec;font-size:14px}
 .nicks label:focus-within{outline:2px solid var(--gold)}.nicks input:focus{outline:none}
-.settings .links{margin:-.7dvh 0}.notice{margin-top:-.6dvh}
+.settings .links{margin:-.7dvh 0}
 @media(max-height:760px),(max-width:700px){
  .settings{gap:clamp(8px,1.45dvh,14px)}
  .settings .choice{font-size:14px}.settings .formats .choice{font-size:17px}
  .settings .label{font-size:13px;margin-bottom:4px}
  .settings .modes .choice{font-size:13px}
  .choice small{font-size:12px}
- .settings .notice{line-height:1.35}
+ 
 }
 @media(max-height:740px) and (orientation:portrait),(max-height:660px) and (orientation:landscape){
  .settings .label{display:none}
@@ -502,7 +497,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .settings .note{margin-top:6px}
  .settings .links{margin:-5px 0}
  .settings .choice[data-do^=l]{height:46px}
- .settings section:has([data-do=l1]){margin-top:12px}
 }
 @media(max-aspect-ratio:11/10){
  .home{width:min(92vw,550px)}
@@ -517,7 +511,7 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .home:has(.names) .deco,.home:has(.names) .tag{display:none}
 }
 @media(max-height:600px) and (orientation:portrait){
- .settings{gap:7px}.settings .notice{line-height:1.2}.settings .note{font-size:12px}
+ .settings{gap:7px}.settings .note{font-size:12px}
  .settings .primary{height:45px}.names p{margin-bottom:2px}
  .settings .links{margin:-5px 0}
  .hero{max-height:20dvh}
@@ -528,10 +522,9 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .hero{grid-column:1;grid-row:1;min-height:0;container-type:size}
  .art{width:min(90%,92cqh)}
  .formats{grid-area:2/1}.seats{grid-area:3/1}.names{grid-area:4/1}
- .settings section:has([data-do=l1]){grid-area:1/2;align-self:end;margin:0}
  .how{grid-area:2/2}.settings .primary{grid-area:3/2;height:46px;font-size:19px}
  .settings .links{grid-area:4/2;align-self:start;margin:2px 0 28px}
- .settings .notice{grid-area:4/2;align-self:end;margin:0;line-height:1.2}
+ 
  .settings .formats .choice{height:46px;font-size:15px}
  .settings .modes .choice{flex-direction:row;height:44px;font-size:12px}
  .settings .modes .pic{width:17px}
@@ -592,7 +585,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .player .status{min-width:56px}.player .seat{font-size:13px}
  .turn .face{width:48px}
  .scene.champ p{font-size:14px}
- .tip{line-height:1.2;padding:4px 8px}
 }
 @media(max-height:600px) and (orientation:portrait){
  .rival .portrait{width:22px}.rival .suit{width:21px}.rival{padding:1px}
@@ -608,13 +600,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .player{height:19dvh}.player .face{width:34px}.player .suit{width:30px}
  .turn{gap:6px;font-size:14px}.turn h2{font-size:19px}.turn .face{width:36px}
  .table .primary,.handoff .primary{font-size:16px;height:48px}
- .scene.champ{display:grid;grid-template-columns:44% 54%;gap:4px 2%;justify-items:center;width:94%;align-content:center}
- .champ h2,.champ.group h2{font-size:21px;grid-area:1/1}
- .champ .combo.win{grid-area:2/1/5/2}.champ.group .combo.win img,.scene.champ .combo.win img{height:23dvh}
- .champ>b{grid-area:5/1}.champ .links{grid-area:6/1}.champ #shared{grid-area:7/1;font-size:12px}
- .champ .honors,.champ p,.champ .primary,.champ .sub{grid-column:2}
- .champ .honors{grid-row:1/5}.champ p{font-size:13px}.champ .primary{font-size:16px}
- .champ .honors>div{padding:2px 6px}
 }
 @media(max-height:540px) and (orientation:landscape){
  header .round{height:44px;width:44px}
@@ -654,7 +639,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  .turn h2{font-size:clamp(19px,6vw,26px)}
 }
 @media(max-height:580px) and (orientation:portrait){
- .home:has(.nicks label:nth-child(3)):has([data-do=l1]) .hero{display:none}
  .home:has(.names) .settings{max-height:100%;overflow-y:auto;padding:6px}
 }
 /* ONLINE-STYLE-BEGIN */
@@ -864,7 +848,6 @@ details summary{cursor:pointer;min-height:44px}
 }
 /* The same three choices are used on the title screen and in a room. */
 .castPicker .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.settings section.castPicker:has([data-do=l1]){margin:0}
 
 .castPicker .choices .castCard.choice{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;height:clamp(94px,13dvh,136px);gap:2px 5px;line-height:1.1;font-size:clamp(14px,2dvh,20px);padding:3px;white-space:nowrap;min-width:0}
 .castPicker .castCard[aria-pressed=true]{background:var(--cast);border-color:white;box-shadow:0 4px 0 #08112d,0 0 12px color-mix(in srgb,var(--cast) 34%, transparent)}
@@ -872,29 +855,16 @@ details summary{cursor:pointer;min-height:44px}
 .castCard .face{width:clamp(27px,4.2dvh,46px)}
 .castPicker .castCard b{font-size:1em}.castPicker .castCard small{font:clamp(12px,1.5dvh,15px)/1.1 z;letter-spacing:-.05em}
 .castCard:not([aria-pressed=true]) strong{color:var(--cast)}
-.castSeats{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;font:12px z}
-.castSeats .swap{border-radius:12px;border:1px solid #ffffff47;gap:5px;font:12px z;padding:0 5px;min-width:44px;min-height:44px;background:#07153c}
-.swap .face{width:26px}.cpuFace{display:inline-flex;flex:none;border-radius:50%;box-shadow:0 0 0 2px var(--ring);vertical-align:middle}
+.cpuFace{display:inline-flex;flex:none;border-radius:50%;box-shadow:0 0 0 2px var(--ring);vertical-align:middle}
 .portrait .cpuFace{width:100%}
-@media(max-width:410px){
- .castSeats .swap{gap:3px;padding:0 3px}.swap .face{width:22px}
-}
 @media(max-height:715px){
  .castPicker .choices .castCard.choice{height:86px;gap:1px 4px;font-size:14px}.castPicker .castCard .face{width:25px}
- .castSeats{margin-top:6px}
 }
 @media(max-height:665px) and (orientation:portrait){
- .home:has(.castSeats) .art{width:min(95%,183cqh);aspect-ratio:2}
- .home:has(.castSeats) .logo{width:63%;top:17%;left:0}
- .home:has(.castSeats) .fan{inset:8% 0 0 62%}
- .home:has(.castSeats) .deco,.home:has(.castSeats) .tag{display:none}
  .home:has(.names):has(.castPicker) .hero{display:none}
 }
 @media(max-height:480px) and (orientation:landscape){
  .castPicker .choices .castCard.choice{height:80px}.castPicker .castCard .face{width:22px}
- .settings .castSeats{margin-top:5px}
- .home:has(.castSeats) .notice{grid-area:4/1;align-self:center}
- .home:has(.castSeats) .links{margin:0;align-self:center}
 }
 .rival .speech.talking{color:#fff187;background:#142453;border-radius:7px;line-height:1.1;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
 .tableTalk{color:var(--cyan);font:clamp(12px,1.8dvh,18px) z}
@@ -902,10 +872,6 @@ details summary{cursor:pointer;min-height:44px}
 .actions .event:has(small){line-height:1.05;gap:3px}
 @media(max-width:400px){.actions .event:has(small) .ic{width:18px}}
 .row .identity:has(.cpuFace) .name{white-space:nowrap;letter-spacing:-.04em}
-@media(max-height:590px) and (orientation:portrait){
- .home:has(.castSeats) .hero{display:none}
- .home:has(.castSeats) .settings{gap:6px}
-}
 /* The three private callouts share the logo's outline and slam. */
 .scene .bigword.impact{width:min(100%,72dvh,635px);margin:auto;position:relative;line-height:0;filter:drop-shadow(0 5px 8px #04052580);border:0;padding:0;white-space:nowrap;transform:rotate(-6deg);text-shadow:none;-webkit-text-stroke:0}
 .impact svg{width:100%;overflow:visible}
@@ -998,14 +964,12 @@ details summary{cursor:pointer;min-height:44px}
  .reopenRoom{font-size:13px;min-height:34px}
  dialog:has(.quickRules){padding-bottom:10px}
  dialog:has(.quickRules) .dialogtop{padding-block:4px;margin-bottom:6px}
- .quickRules+.caution{margin:6px 0}
  .rulesMore{margin:6px 0}
  .rulesMore summary{padding:10px}
  .quickRules{gap:5px}.quickRules b{font-size:14px;line-height:25px;min-width:25px}
 }
 /* Player badges and card table */
 .chooseFace{min-width:44px;min-height:44px;color:var(--gold);font:13px r}
-.seats .chooseFace{height:clamp(46px,6.5dvh,70px);border-radius:12px;background:#101a41;border:1px solid #5595cb;padding:2px 6px;gap:3px}
 .chooseFace .face{width:34px;flex:none}
 .nicks label{padding-block:0;padding-left:0}
 .nicks .chooseFace{margin-block:-1px}
@@ -1016,8 +980,6 @@ details summary{cursor:pointer;min-height:44px}
 .pick .choice[data-do^=mode]{flex-direction:column;gap:0;line-height:1.15}
 .pick .choice[data-do^=mode] small{line-height:1.15}
 @media(max-width:430px){
- .seats .chooseFace{flex-direction:column;font-size:12px;gap:0}
- .seats .chooseFace .face{width:29px}
  .badgeGrid{margin-inline:-12px;gap:5px}
  .badgeGrid .choice{font-size:12px}
  .playing #nav .txt{max-width:102px}
@@ -1027,7 +989,6 @@ details summary{cursor:pointer;min-height:44px}
 @media(max-height:540px) and (orientation:landscape){
  .badgeGrid{grid-template-columns:repeat(5,1fr);gap:5px}
  .badgeGrid .face{width:27px}
- .settings .seats>.chooseFace{height:44px}
  .pick .choice[data-do^=mode]{font-size:12px;padding-inline:0;letter-spacing:-.045em}
  .lobby .pick{grid-template-columns:56px minmax(0,1fr)}
  .lobby .choices{gap:5px}
@@ -1041,7 +1002,6 @@ details summary{cursor:pointer;min-height:44px}
 #touchTip{position:fixed;max-width:min(360px,92vw);background:#081332;border:2px solid var(--cyan);border-radius:12px;box-shadow:0 6px 14px #0008;padding:10px 13px;color:white;font:clamp(14px,2dvh,18px)/1.5 r;z-index:90;pointer-events:none;text-align:left}
 #board .hand .card .caption{height:auto;min-height:20%;padding:2px 0;display:grid;place-items:center;container-type:inline-size;font:clamp(12px,1.7dvh,19px)/1.07 z}
 #board .caption span{white-space:nowrap;display:block;font-size:clamp(12px,calc(98cqw / var(--chars)),max(12px,1.7dvh));letter-spacing:-.04em}
-#board .handnote.previewNote{white-space:normal;line-height:1.2;font-family:r;color:#ffed93;max-width:100%;text-wrap:balance}
 #board .piles{justify-content:space-evenly;gap:1%}
 #board .pile{width:31%;flex-direction:column;gap:4px;min-width:0;position:relative}
 #board .pile .deck{transform:none;height:min(38cqw,calc(100% - 32px));max-height:none}
@@ -1062,7 +1022,6 @@ details summary{cursor:pointer;min-height:44px}
  #board .hand .card .caption:has(br){min-height:24px}
  #board .hand:has(.card:nth-child(6)) .caption span{transform:scaleX(.74)}
  #board .handarea:has(.previewNote){grid-template-rows:minmax(0,1fr) auto}
- #board .handnote.previewNote{height:auto;font-size:12px}
 }
 .row[role=button]{cursor:pointer}
 .row[role=button]:is(:focus-visible,:hover){outline:3px solid var(--cyan)}
@@ -1070,7 +1029,9 @@ details summary{cursor:pointer;min-height:44px}
 .verdict{position:absolute;bottom:0;left:0;width:100%;line-height:1.2;font:clamp(12px,1.8dvh,19px) r;color:#fff2ac;white-space:nowrap}
 .caseCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(119px,45%),1fr));gap:8px}
 .explainCard{border-radius:9px;border:1px solid #859bc1;padding:5px;gap:4px;font:14px r;background:#0b143a}
-.explainCard b{display:block;color:var(--cyan)}
+.explainCard span{word-break:keep-all;line-height:1.25}
+.explainCard b{display:block;color:var(--cyan);word-break:keep-all}
+.explanation h3 span{white-space:nowrap}
 .explainCard img{width:36%;max-width:62px}
 .explainCard.cause{border:2px solid #ffc14a;box-shadow:0 0 12px #ff6d28;background:#672040}
 .explanation b,#casePost{color:#ffe481}
@@ -1089,21 +1050,10 @@ details summary{cursor:pointer;min-height:44px}
  .champ .primary,.champ .sub{min-height:44px;height:46px}
  .scene.champ h2{font-size:23px}
 }
-@media(max-height:540px) and (orientation:landscape){
- .row[role=button] .cards{padding-bottom:16px}
- .verdict{font-size:12px}
- .scene.champ .suggest{grid-column:1;grid-row:8}
- .scene.champ .combo.win img{height:24dvh}
- .scene.champ{grid-template-rows:repeat(4,44px) auto auto auto auto;gap:3px 2%}
- .scene.champ .honors{gap:1px}
- .scene.champ .links{grid-row:6}
- .champ #shared{grid-row:7}
-}
-/* Wide screens: three areas. Opponents above the hand, draw piles below it, public journal on the right. */
 @media(min-width:1000px) and (min-height:600px) and (pointer:fine){
  .home{width:min(94vw,1600px);grid-template-columns:51% 46%}
  .settings{gap:clamp(6px,1.35dvh,18px)}
- .settings :is(.notice,.note,.choice small,.castCard small,.castCard span,.links button,.chooseFace,.castCard b,.seatPick,.label){font-size:16px}
+ .settings :is(.note,.choice small,.castCard small,.castCard span,.links button,.chooseFace,.castCard b,.seatPick,.label){font-size:16px}
  .playing header{height:clamp(64px,8dvh,86px);padding-inline:2vw}
  .playing .brand{margin-left:172px;font-size:23px}
  header .round, .playing header .round{width:auto;min-width:84px;height:46px;gap:6px;padding:0 12px;font:16px r;border:1px solid #82adcd88;background:#0a1431;border-radius:14px}
@@ -1119,7 +1069,7 @@ details summary{cursor:pointer;min-height:44px}
  #board .rivals{justify-content:center;gap:2%}
  #board .rival{width:32%;max-width:385px;gap:3px 9px}
  #board .rival .face{width:clamp(45px,6.6dvh,84px)}
- #board .rival .who,#board .rival .speech,#board .mini .chip,#board .suits,#board .mineName,#board .handnote,#board .prompt button,#board .tip,#board .taglimit,.result small,.honors button{font-size:clamp(16px,1.75dvh,21px)}
+ #board .rival .who,#board .rival .speech,#board .mini .chip,#board .suits,#board .mineName,#board .handnote,#board .prompt button,#board .taglimit,.result small,.honors button{font-size:clamp(16px,1.75dvh,21px)}
  #board .gauge{width:93%}
  #board .total b{font-size:clamp(40px,6dvh,74px)}
  #board .scores{font-size:clamp(17px,2.25dvh,26px)}
@@ -1130,21 +1080,12 @@ details summary{cursor:pointer;min-height:44px}
  #board .event .deck b{letter-spacing:-.06em}
  #board .caption span{font-size:clamp(16px,1.85dvh,21px)}
  .desk{grid-area:1/2/5/3;width:100%;height:95%;display:flex;flex-direction:column;gap:2dvh;font:clamp(16px,1.92dvh,23px)/1.4 r;text-align:left}
- .deskRule,.deskLog{border:1px solid #6cb7ed77;border-radius:20px;background:linear-gradient(135deg,#192d61ed,#080f2ded);box-shadow:0 5px 0 #080b22;padding:clamp(12px,1.9dvh,23px)}
+ .deskRule{border:1px solid #6cb7ed77;border-radius:20px;background:linear-gradient(135deg,#192d61ed,#080f2ded);box-shadow:0 5px 0 #080b22;padding:clamp(12px,1.9dvh,23px)}
  .deskRule{width:100%;gap:1vw;text-align:left;font:inherit}
  .deskRule .currentRule{width:30%;transform:rotate(-5deg)}
  .deskRule strong{display:block;margin:4px 0;color:var(--gold);font-size:1.17em}
- .deskLog{flex:1;display:flex;flex-direction:column;gap:1.25dvh;min-height:0}
- .deskLog h3{color:var(--cyan);font-size:1.2em}
- .deskLog ol{padding:0;list-style:none;flex:1;min-height:0;overflow:auto}
- .deskLog li{display:flex;gap:5px;justify-content:space-between;border-top:1px solid #adc9ff40;padding:1dvh 0}
- .deskLog li b{text-align:right;color:#ffe783}
- .deskLog .sub{font-size:inherit;height:48px}
- .keys{color:#bde7ff;line-height:1.8;text-align:center}
- .keys b{border-radius:6px;color:white;background:#293e69;padding:2px 6px;border:1px solid #6d89c1}
  .result,.table{width:min(85vw,1360px)}
  .row .name,.result .points small,.result .banname,.row .points .fireLabel{font-size:clamp(16px,1.95dvh,22px)}
- .row[role=button] .cards{padding-bottom:3dvh}
  .caseCards .explainCard{font-size:16px}
  .badgeGrid .choice,.netbox .nameset .choice{font-size:16px}
  .netbox .nameset .choice{padding:4px}
@@ -1154,17 +1095,11 @@ details summary{cursor:pointer;min-height:44px}
  #app.playing #nav .txt{max-width:230px}
 }
 #nav .txt small{word-break:keep-all}
-#touchTip .currentRule{display:block;margin:0 auto 8px;width:min(165px,27dvh)}
-#board .hand:has(.card:nth-child(6)) .caption span.longCaption{transform:scaleX(.61)}
 @media(min-width:1000px) and (pointer:fine){
- .journal,.fieldInfo,.readGuide,.entry small,.explanation,.netbox .minor,.netbox small,.settings .castSeats,.settings .castSeats button{font-size:16px}
+ .journal,.fieldInfo,.readGuide,.entry small,.explanation,.netbox .minor,.netbox small{font-size:16px}
  #board .mini{height:clamp(26px,2.8dvh,33px)}
  #board .hand .card .caption{padding:3px 0}
- #board .hand:has(.card:nth-child(6)) .caption span.longCaption{transform:scaleX(.89)}
- .deskRule:hover img{transform:none}
  #board .hand .card{margin-inline:min(1.2cqw,12px)}
- .row[role=button] .cards{padding:0 32% 0 0;justify-content:center}
- .row[role=button] .verdict{left:auto;right:0;width:35%;bottom:50%;transform:translateY(50%);white-space:normal}
 }
 @media(max-width:700px) {
  .playing #nav .txt{min-width:80px}
@@ -1177,9 +1112,6 @@ details summary{cursor:pointer;min-height:44px}
  .explanation .explainCard img{max-height:60px;width:auto}
  .explanation p,.explanation h3{font-size:14px;line-height:1.35;margin:5px 0}
  dialog:has(.explanation) .dialogtop{margin-bottom:5px;padding-block:2px}
- .netplay .scene.champ [data-do=netLeave].txt{grid-area:6/1;min-height:44px;padding:0 24px}
- .netplay .scene.champ .honors button{min-height:44px}
- .netplay .scene.champ{grid-template-rows:repeat(4,44px) auto auto auto auto;max-width:none}
 }
 /* Card choices and public results on all screens */
 .modeName{line-height:1.16;display:block;word-break:keep-all;white-space:normal}
@@ -1187,18 +1119,16 @@ details summary{cursor:pointer;min-height:44px}
 .settings .modes .choice:last-child .modeName{max-width:6.3em}
 .settings .note{line-height:1.25}
 .modeNote{font:14px/1.25 r;color:#fff19c;display:block}
-.castSeats .swap,.playing #nav .txt,.prompt [data-do=risk]{border:1px solid #7dd6fb;border-radius:11px;background:#0a1742;box-shadow:0 3px #030c20}
+.playing #nav .txt,.prompt [data-do=risk]{border:1px solid #7dd6fb;border-radius:11px;background:#0a1742;box-shadow:0 3px #030c20}
 .prompt [data-do=risk]{padding:4px 9px}
 .playing #nav .txt{padding:3px 6px}
-.stockPanel,.turnName,.readLabel,.hasHint .direction b{display:none}
+.turnName{display:none}
 .direction{min-width:0;text-align:left}
-.direction .tip{display:block}
 #app:has(.result,.champ) #particles{z-index:0}
 #main:has(.result,.champ){position:relative;z-index:1}
 .row .tile.bonusCause,.explainCard.bonusCause{outline:2px solid var(--cyan);outline-offset:-1px;border-radius:5px;box-shadow:0 0 8px #00cdff88}
 .row .tile.cause{outline:2px solid #ffec68;outline-offset:-1px;border-radius:5px;box-shadow:0 0 12px #ff7726;z-index:1}
 .verdict{white-space:normal;line-height:1.15}
-.row[role=button] .cards:has(.verdict br){padding-bottom:3.1em}
 @media(max-width:700px),(max-height:540px) and (orientation:landscape){
  .settings .modes .choice{font-size:13px;letter-spacing:-.04em}
  .settings .modes .pic{display:none}
@@ -1210,15 +1140,10 @@ details summary{cursor:pointer;min-height:44px}
  .modeNote{font-size:12px}
  .lobby .picks{gap:4px}
  .playing #nav .txt{padding:1px 3px}
- .row[role=button] .cards{padding-bottom:29px}
- .row[role=button] .verdict{font-size:12px;letter-spacing:-.04em}
- .row[role=button] .cards:has(.verdict br){padding-bottom:42px}
- .row .cards:has(.verdict br+br) .verdict{line-height:1.02}
  .scene.champ p{font-size:13px;line-height:1.26}
  .queueTop b{font-size:13px}
 }
 @media(max-height:540px) and (orientation:landscape){
- .row[role=button] .cards{padding-bottom:25px}
  .scene.champ p{font-size:12px}
  .settings .modes .choice:first-child .modeName{font-size:13px}
  .lobby .modeNote{font-size:12px;margin:-2px 0}
@@ -1229,15 +1154,15 @@ details summary{cursor:pointer;min-height:44px}
 }
 @media(min-width:1000px) and (min-height:600px) and (pointer:fine){
  /* The board reserves the middle column for decisions. */
- #board{width:min(96vw,1600px);height:100%;grid-template-columns:clamp(210px,19vw,285px) minmax(0,1fr) clamp(255px,23vw,355px);column-gap:clamp(12px,1.55vw,30px);grid-template-rows:10% 13% 35% 42%;--stockHeight:clamp(170px,30dvh,265px)}
- #board .rivals{grid-area:1/1/5/2;flex-direction:column;justify-content:flex-start;padding:10px 0 var(--stockHeight);gap:clamp(6px,1dvh,12px)}
- .readLabel{display:block;font:15px r;color:#98f6ff}
+ #board{width:min(96vw,1600px);height:100%;grid-template-columns:clamp(210px,19vw,285px) minmax(0,1fr) clamp(255px,23vw,355px);column-gap:clamp(12px,1.55vw,30px);grid-template-rows:10% 13% 35% 42%}
+ #board .rivals{grid-area:1/1/5/2;flex-direction:column;justify-content:center;padding:20px 0;gap:clamp(6px,1dvh,12px)}
  #board .rivals .rival{width:100%;max-width:none;min-height:0;flex:1;max-height:22dvh;grid-template-columns:31% minmax(0,1fr);grid-template-rows:1fr auto auto;gap:2px 6px;padding:5px 7px;align-content:center}
  #board .rival .portrait{grid-area:1/1;justify-self:center;width:auto}
  #board .rival .face{width:clamp(42px,6.9dvh,70px)}
  #board .rival .suits{grid-area:1/2;gap:4px}
  #board .rival .suit{width:clamp(29px,4.75dvh,43px)}
  #board .rival .suit b{font-size:14px}
+ #board .rival .suit.double{min-width:38px}
  #board .rival .who{grid-area:2/1/3/2;max-width:100%;font:18px/1.1 r;white-space:nowrap}
  #board .rival .who span.long,#board .rival .who span{font-size:18px;white-space:nowrap}
  #board .rival .who .cups{position:absolute;top:5px;left:6px;font-size:11px;transform:translateY(-4px)}
@@ -1248,32 +1173,15 @@ details summary{cursor:pointer;min-height:44px}
  #board .rival .speech.talking,#board .rival .speech.stamped{position:absolute;top:0;right:0;transform:translateY(-100%);max-width:100%;border-radius:10px;padding:5px;background:#131c46;color:#fff485}
  #board .rival .mini{grid-area:3/1/4/3;height:24px}
  #board .mini .chip{font-size:15px}
- .stockPanel{display:flex;grid-area:1/1/5/2;align-self:end;flex-direction:column;justify-content:safe center;gap:5px;width:100%;height:calc(var(--stockHeight) - 18px);margin-bottom:10px;padding:9px 12px;border:1px solid #506092;border-radius:15px;background:#091338e6;font:14px/1.35 r;text-align:left;overflow:auto}
- .stockPanel b{color:#97eaff;font-size:16px}
- .stockPanel .stock{justify-content:start;gap:4px}
- .stockPanel .chip{font:14px r;padding:3px 5px}
- #board .desk{grid-area:1/3/5/4;height:100%;padding:10px 0;gap:10px}
- .deskRule{padding:12px 10px;justify-content:space-evenly;gap:8px;font:16px/1.35 r}
- .deskRule .currentRule{width:clamp(62px,10dvh,108px)}
- .deskRule strong{font-size:18px}
- #inspector,#resultDetail{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(150deg,#142854ee,#07102ff5);border:1px solid #669bd3a6;border-radius:18px;padding:14px;font:16px/1.5 z;scrollbar-width:thin}
- #inspector{flex:1}
- #inspector.fixed{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
- .focusCard{display:block;width:min(60%,17dvh);margin:0 auto 10px;box-shadow:0 6px 14px #0005}
- #inspector h3,#resultDetail h3{font:18px/1.35 r;color:var(--gold);margin-bottom:6px}
- #inspector p,#resultDetail p{margin:7px 0;text-align:left}
- #inspector .post,#inspector b,#resultDetail b{color:#8ff4ff}
- #inspector .entry{display:flex;gap:5px;align-items:center}
- #inspector .entry img{width:36px}
- #inspector .journal{font-size:16px}
- #inspector .faceUp{display:flex;flex-direction:column}
- #inspector .faceUp img{width:50px}
- .desk .keys{font:14px/1.4 r}
+ #board .desk{grid-area:1/3/5/4;justify-content:center;align-items:center}
+ .deskRule{flex-direction:column;gap:18px;font:18px/1.4 r;text-align:center;padding:24px 10px}
+ .deskRule .currentRule{width:min(80%,35dvh);transform:none;border-radius:10px}
+ .deskRule strong{font-size:22px}
+ #board:not(:has(.desk)){grid-template-columns:clamp(225px,21vw,305px) minmax(0,1fr);width:min(95vw,1340px)}
  #board .dock{display:contents}
  #board .prompt{grid-area:1/2;width:100%;padding:0 5px}
- #board .prompt b,#board .hasHint .direction b{display:block;font:22px/1.15 r;color:var(--gold)}
+ #board .prompt b{display:block;font:22px/1.15 r;color:var(--gold)}
  #board .turnName{display:inline;color:white}
- #board .prompt .tip{font:15px/1.2 r;background:none;color:#cfeeff;padding:3px 0 0}
  #board .prompt button{min-height:44px;font-size:16px;white-space:nowrap}
  #board .gauge{grid-area:2/2;width:98%}
  #board .scores{font-size:clamp(16px,2.25dvh,24px)}
@@ -1288,23 +1196,18 @@ details summary{cursor:pointer;min-height:44px}
  #board .hand.big .card img{width:42%;height:100%;object-fit:cover;object-position:center 30%;border-radius:8px 0 0 8px}
  #board .hand.big .card .caption{position:static;width:58%;background:none;padding:14px 0 0}
  #board .hand.big .caption span{font-size:clamp(14px,calc(97cqw / var(--chars)),17px);letter-spacing:-.04em}
- #board .hand.big .caption .longCaption{transform:scaleX(.78)}
  #board .hand.big .rank{font-size:16px;min-height:0;padding:0 4px;color:var(--gold)}
  #board .handnote,#board .handnote.warningHand{line-height:1.25;height:auto;text-align:center;padding:2px 6px;font-size:16px}
  #board .handnote br{display:none}
  #board .handnote b{margin-right:8px}
- #board .piles{grid-area:4/2;width:100%;height:calc(100% - clamp(64px,9dvh,90px));align-self:start;gap:1%;justify-content:space-evenly}
+ #board .piles{grid-area:4/2;width:100%;height:calc(100% - clamp(68px,9.8dvh,92px));align-self:start;gap:10px;justify-content:space-evenly}
  #board .pile,#board .piles:has(.event) .pile{height:100%;width:24%;gap:5px}
  #board .pile .deck,#board .piles:has(.event) .deck{height:min(157px,calc(100cqh - 37px),30cqw);width:auto}
  #board .pile .deck b,#board .pile .deck i,#board .pile small{font-size:clamp(16px,2dvh,19px)}
  #board .pile small{letter-spacing:-.03em}
- #board .actions{grid-area:4/2;width:70%;align-self:end;margin-bottom:10px}
+ #board .actions{grid-area:4/2;width:70%;align-self:end;margin-bottom:max(10px,env(safe-area-inset-bottom))}
  #board .actions button{height:clamp(44px,6.7dvh,64px)}
  #board :is(.deletePick,.handoff){grid-area:4/2}
- #board .pile:after,#board .actions [data-do=pass]:after{display:inline-block;font:14px/1.4 r;background:#131d42;color:white;border:1px solid #a7bce8;border-radius:6px;min-width:22px;padding:0 4px}
- #board .pile:after{position:absolute;top:4px;right:4px}
- #board [data-do=L]:after{content:'1'}#board [data-do=M]:after{content:'2'}#board [data-do=H]:after{content:'3'}#board [data-do=E]:after{content:'4 / E'}
- #board .actions [data-do=pass]:after{content:'S / スペース';margin-left:12px}
  .netbox .nameset,.badgeGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
  .badgeGrid .choice,.netbox .nameset .choice{font-size:16px}
  .netbox:has(.nameset){width:min(92vw,710px)}
@@ -1318,25 +1221,6 @@ details summary{cursor:pointer;min-height:44px}
  .settings .modes .choice:last-child .pic{display:none}
  .settings .modes .choice{flex-direction:row}
  .champ .links [data-do=home],.champ [data-do=netLeave]{border:2px solid var(--cyan);border-radius:12px;font:17px r;min-height:46px;padding:0 18px;background:#0b173a}
- #main:has(#resultDetail){display:grid;grid-template-columns:minmax(0,1fr) 30%;gap:1.6%;width:min(96vw,1600px);align-self:center;grid-template-rows:minmax(0,1fr)}
- #resultDetail{height:95%;padding:16px}
- #resultDetail .caseCards{grid-template-columns:repeat(2,minmax(0,1fr))}
- #resultDetail .explainCard{font:16px r;min-height:54px}
- #resultDetail .explainCard span{overflow-wrap:anywhere}
- #resultDetail .explanation .trail{font-size:16px}
- #main:has(#resultDetail) .result{width:100%;gap:6px;padding:6px 0 10px}
- .result .row[aria-pressed=true]{outline:2px solid var(--cyan)}
- #main:has(#resultDetail) .row{flex:1;max-height:22dvh;min-height:0;padding:3px 1%;gap:6px}
- #main:has(#resultDetail) .row .cards{padding:0 39% 0 0}
- #main:has(#resultDetail) .verdict{width:46%;font:clamp(16px,1.8dvh,19px)/1.32 r;overflow-wrap:anywhere}
- #main:has(#resultDetail) .verdict:has(br~br){font-size:15px;line-height:1.15}
- #main:has(#resultDetail) .row .name{font-size:18px}
- #main:has(#resultDetail) .row .face{width:clamp(35px,5dvh,56px)}
- #main:has(#resultDetail) .row .points{font-size:clamp(20px,3dvh,32px)}
- #main:has(#resultDetail) .row .points .banname{font-size:16px}
- #main:has(#resultDetail) .result h2{font-size:clamp(23px,4dvh,44px)}
- #main:has(#resultDetail) .award{height:9dvh}
- #main:has(#resultDetail) .primary{height:clamp(45px,7dvh,70px)}
 }
 @media(min-width:1000px) and (pointer:fine) and (max-height:720px){
  .home .settings{gap:6px}
@@ -1346,10 +1230,8 @@ details summary{cursor:pointer;min-height:44px}
  .home .settings .label{margin-bottom:3px}
  .home .settings .links{margin-block:-3px}
  .home .settings .note{margin-top:5px}
- .home .settings .castSeats{margin-top:4px}
- .home .settings .castSeats button{font-size:14px}
  .home .settings .castCard small{font-size:14px}
- .home .settings .notice{font-size:14px}
+ .home 
  .playing .brand{font-size:16px}
 }
 /* Words stay whole, and labels keep clear of the button edges. */
@@ -1364,6 +1246,392 @@ details summary{cursor:pointer;min-height:44px}
  .home .settings .formats .choice{height:50px;font-size:17px}
  .home .settings .formats .choice span{line-height:1.15}
  .home .settings .formats .choice small{line-height:1.2}
+}
+.setupSide{display:contents}
+.settings .links{order:10}
+
+/* Seat-by-seat setup. Keep the seat column aligned across player types. */
+.settings,.lobby{--seat:clamp(48px,13vw,82px);--row:clamp(46px,6.8dvh,72px)}
+.selfRow,.castRow{display:grid;grid-template-columns:var(--seat) minmax(0,1fr);gap:6px;align-items:center}
+.selfRow>span,.castRow>span{font:clamp(13px,1.95dvh,18px) r;color:#bcf5ff;white-space:nowrap}
+.selfRow .chooseFace{width:100%;gap:12px;height:var(--row);background:#0c1844dd;border:1px solid #69b4e2;border-radius:13px;padding:0 10px}
+.selfRow .chooseFace b{font:clamp(15px,2.25dvh,21px) r;color:white}
+.selfRow .chooseFace span{margin-left:auto;border-radius:10px;padding:5px 10px;background:#244173;color:var(--cyan);border:1px solid #62d9ff}
+.nicks .chooseFace{display:flex;flex-direction:column;gap:0;color:var(--cyan);font:12px/1 r;border-right:1px solid #546992}
+.nicks .chooseFace .face{width:28px}
+.nicks label input{height:44px}
+.castPicker{display:grid;gap:7px}
+.castRow .choices{gap:6px}
+.castPicker .castRow .choices .castCard.choice{height:var(--row);grid-template-columns:auto auto;grid-template-rows:auto auto;gap:0 4px;border-radius:12px;font:clamp(13px,2dvh,19px)/1.14 r;padding:1px;align-items:center;white-space:normal}
+.castRow .castCard .face{grid-row:1/3;width:clamp(25px,4.8dvh,48px)}
+.castRow .castCard b{grid-column:2;font:clamp(12px,1.72dvh,16px)/1.2 z}
+.castRow .castCard.choice[aria-pressed=true]{color:#081633;background:linear-gradient(#88fbff,#21d2ef);border-color:#e3ffff;box-shadow:0 4px #037da0}
+.castRow .castCard .check{width:18px;height:18px;font-size:10px;top:-6px;right:0}
+.castPicker.one .castRow .choices .castCard.choice{height:clamp(96px,14dvh,146px);gap:2px 4px}
+.castRow .castCard small{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+.modeArt{display:flex;align-items:center;justify-content:center;height:1.8em;gap:1px;flex:none;font-size:clamp(13px,2.2dvh,19px)}
+.modeArt i{display:grid;place-items:center;width:1.21em;height:1.55em;border:1px solid white;border-radius:3px;box-shadow:0 2px 0 #071439;font:1em/1 d;color:#081439;background:#49edff}
+.modeArt i:first-child{transform:rotate(-9deg)}
+.modeArt .miniM{background:#77f29c}
+.modeArt .miniH{background:#ff847b;transform:rotate(6deg)}
+.modeArt .miniRule{background:#7541bb;color:white;margin-left:2px}
+.modeArt .miniEvent{background:#362272;color:#ffdf42;transform:rotate(8deg)}
+.modeArt .ic{width:1em}
+.home .settings .modes .choice,.lobby .choice[data-do^=mode]{flex-direction:column;height:clamp(62px,9.4dvh,96px);gap:2px}
+.lobby .choice[data-do^=mode]{height:64px}
+.lobby .modeArt{font-size:12px}
+.lobby .modeName{font-size:clamp(12px,2.8vw,15px);letter-spacing:-.04em}
+.netbox .nameset,.badgeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.netbox .nameset .choice,.badgeGrid .choice{min-height:clamp(54px,9dvh,95px)}
+#nav [data-do=netBack]{min-height:44px}
+@media(min-width:1000px) and (pointer:fine){
+ .settings{--seat:82px;--row:clamp(48px,7.15dvh,76px)}
+ .castRow .castCard strong,.selfRow>span,.castRow>span{font-size:18px}
+ .castRow .castCard b{font-size:16px}
+ .home .settings .castPicker.one .castCard{height:clamp(110px,16dvh,156px)}
+ .home .settings .modes .choice{height:clamp(66px,9dvh,96px)}
+ .lobby{--seat:58px;--row:52px}
+ .lobby .castRow .castCard strong,.lobby .castRow .castCard b{font-size:14px}
+}
+@media(max-width:700px),(max-height:540px){
+ .settings,.lobby{--seat:46px;--row:clamp(44px,6.7dvh,58px)}
+ .settings .choices{gap:6px}
+ .home .settings .formats .choice{line-height:1.15}
+ .home .settings .formats .choice small{line-height:1.3}
+ .home .settings .modes .choice,.lobby .choice[data-do^=mode]{font:12px/1.1 r;letter-spacing:-.045em}
+ .home .settings .modes .choice .modeName{font-size:13px}
+ .home .settings .modes .choice:first-child .modeName{font-size:12px}
+ .settings .modes .modeArt{font-size:13px}
+ .lobby .pick:has([data-do=mode0]){grid-template-columns:minmax(0,1fr)}
+ .lobby .pick:has([data-do=mode0])>span{display:none}
+ .castPicker.one .castRow .choices .castCard.choice{height:94px}
+ .settings .castRow .castCard small,.lobby .castRow .castCard small{font:12px/1.1 z;letter-spacing:-.05em}
+ .settings .links{margin:0}
+ .lobby .picks{gap:5px}
+ .lobby .choices{gap:5px}
+ .lobby .castPicker{gap:5px}
+ .lobby .castRow .castCard .face{width:24px}
+ .lobby .castRow .castCard b{font-size:12px}
+ .lobby .castPicker.one .castRow .choices .castCard.choice{height:86px}
+ #board .rivals .suit{width:clamp(27px,4dvh,33px);flex:none}
+ #board .suit b{font:12px/1.08 r;letter-spacing:-.08em;white-space:nowrap}
+ #board .suits{gap:2px;justify-content:center}
+ #board .suits:has(.double) .suit{width:25px}
+ #board .suits .double{min-width:28px}
+ #board .suit b{transform:scaleX(.86);width:116%;left:-8%}
+ #board .pile .deck b,#board .pile .deck i{white-space:nowrap;font-size:12px;line-height:1.2}
+ #board .dock{width:99%;row-gap:4px;padding-bottom:calc(9px + env(safe-area-inset-bottom));grid-template-rows:44px minmax(0,1fr) 44px}
+ #board .piles .pile{height:100%;gap:6px;justify-content:center}
+ #board .pile small{margin:0;font-size:13px;letter-spacing:-.045em;white-space:nowrap}
+ #board .piles .pile .deck{width:clamp(55px,calc(96cqh - 22px),min(88%,86px));height:min(100cqh - 22px,115px);aspect-ratio:auto}
+ #board .deck img{object-fit:cover;border-radius:6px}
+ #board .actions button{height:44px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ .home{padding:0 0 3px}
+ .home .settings,.home:has(.names) .settings{overflow:visible;padding:0;margin:0;gap:clamp(6px,1.2dvh,12px)}
+ .home .settings .note{margin-top:5px}
+ .home .settings .label{display:none}
+ .home .hero{max-height:none;display:flex}
+ .home .art{aspect-ratio:2;width:min(97%,182cqh)}
+ .home .art .logo{width:65%;top:16%;left:0}
+ .home .art .fan{inset:8% 0 0 62%}
+ .home .deco,.home .tag{display:none}
+ #board{grid-template-rows:19% 13% 27% 41%}
+ #board .handarea{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:3px;padding:4px 0}
+ #board .hand{container-type:size;height:100%}
+ #board .rivals .rival{height:96%;gap:1px;padding:1px 3px;grid-template-rows:22px minmax(0,1fr) 15px 19px;align-content:center}
+ #board .rival .portrait{width:22px}
+ #board .rival .suit{height:100%;max-height:40px;aspect-ratio:auto}
+ #board .rival .suits{height:100%;min-height:0;align-items:center}
+ #board .rival .mini{height:18px}
+}
+@media(orientation:portrait) and (max-height:700px){
+ .home .settings,.home:has(.names) .settings{gap:6px}
+ .home .settings .formats{margin:0}
+ .home .settings .formats .choice{height:46px}
+ .home .settings .primary{height:46px}
+ .home .settings .links{margin:0}
+ .home .settings .note{margin:5px 0 0;line-height:1.15}
+ .home .settings .modes .choice{height:60px}
+ .home .castPicker{gap:6px}
+ .home .names p{font-size:12px}
+ .netbox.lobby{gap:6px;padding:2px 0}
+ .lobby .invite{padding:4px}
+ .lobby .invite svg{width:108px}
+ .lobby .picks .modeNote{margin:0}
+ .lobby .invite b{font-size:27px}
+ .lobby .friendList>div{min-height:44px}
+ .lobby .choice[data-do^=mode]{height:59px}
+ .netbox.lobby .primary{height:46px}
+}
+@media(orientation:portrait) and (max-height:600px){
+ header{height:46px}
+ #board .handarea .hand:not(.big) .card{width:min(57cqh,calc(86cqw / var(--n)));transform:none}
+ #board .handnote.warningHand{font-size:12px;line-height:1.13;padding:2px 3px}
+ .rivals .speech{display:block}
+ .home .hero{min-height:0}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .home{display:grid;grid-template-columns:47% 51%;grid-template-rows:1fr;align-items:center;gap:2%;padding:2px 0}
+ .home .settings{display:contents}
+ .home .hero{display:none}
+ .home .setupSide{display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2dvh,12px);min-height:0}
+ .home .settings .links{margin:0;align-self:stretch}
+ .home .settings .formats .choice{height:46px;font-size:14px}
+ .home .settings .formats [data-do=online] small{letter-spacing:-.095em}
+ .home .settings .formats .choice small{font-size:12px}
+ .home .settings .modes .choice{height:58px}
+ .home .settings .modes .modeArt{font-size:12px}
+ .home .settings .note{margin-top:4px;line-height:1.2}
+ .home .settings .primary{height:46px}
+ .home .castPicker{gap:5px}
+ .home .names{margin:0}
+ .home .settings .nicks label{padding:0 2px}
+ .home .settings .nicks .chooseFace{margin:0}
+ .lobby .picks{gap:4px}
+ .netbox.lobby{gap:3px 2%}
+ .lobby .modeName{font-size:13px}
+ .netbox.lobby .picks{grid-row:1/4}
+ .lobby .modeNote{margin:0;font-size:12px}
+ .lobby .choice[data-do^=mode]{height:59px}
+ .netbox.lobby>.primary{height:44px}
+ .lobby .invite svg{width:100px}
+ #board .rival{height:96%;gap:0;grid-template-rows:21px minmax(0,1fr) 15px 19px;align-content:center}
+ #board .rival .portrait{width:20px}
+ #board .rival .suit{height:100%;aspect-ratio:auto;max-height:36px}
+ #board .rival .suits{height:100%;min-height:0}
+ #board .rival .mini{height:18px}
+ #board .handarea{padding:4px 0;gap:3px;grid-template-rows:minmax(0,1fr) auto}
+ #board .handarea .hand:not(.big) .card{width:min(56cqh,calc(87cqw / var(--n)));transform:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .home .settings .links{order:initial}
+ .home .setupSide{grid-row:1}
+ .home .setupSide:first-child{grid-column:1}
+ .home .setupSide:last-child{grid-column:2}
+ #app:has(.home) .brand{font-size:0}
+ #app:has(.home) .brand .logo{position:static;transform:none;width:90px;height:43px}
+}
+.brand .logo{display:none}
+@media(orientation:landscape) and (max-height:540px){#app:has(.home) .brand .logo{display:block}}
+.netbox .reopenRoom{min-height:44px}
+.netbox .invite .sub{min-height:44px;margin:1px 0 4px}
+@media(orientation:portrait) and (max-height:610px){
+ #app:has(.home) .brand{font-size:0}
+ #app:has(.home) .brand .logo{display:block;position:static;transform:none;width:94px;height:38px;margin-top:3px}
+ .home .hero{display:none}
+ .home .settings{gap:7px}
+ .home .settings .formats .choice{height:47px}
+ .netbox.lobby{gap:5px}
+ .lobby .invite{padding:2px 5px}
+ .lobby .invite svg{width:100px}
+ .lobby .invite b{font-size:24px;line-height:1.05}
+ .lobbyInfo{gap:1px 6px;line-height:1.15}
+ .lobby .picks{gap:4px}
+ .netbox.lobby .primary{height:44px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #board .pile small{letter-spacing:-.08em}
+ .home .settings .formats [data-do=online] small{transform:scaleX(.93)}
+ .home .settings .formats .choice{min-width:0}
+ .home .setupSide:last-child{padding-bottom:4px;gap:5px}
+ .home .settings .primary{height:44px}
+ .home .settings .modes .choice{height:56px}
+}
+@media(max-width:690px) and (orientation:landscape){
+ #board .piles:has(.event) small{letter-spacing:-.07em;transform:scaleX(.76)}
+ #board .hand:not(:has(.card:nth-child(6))) .caption span:has(br~br){transform:scaleX(.88)}
+ .home .setupSide:last-child{gap:4px}
+ .home .settings .note{margin-top:3px}
+ .home .settings .formats [data-do=online] small{transform:scaleX(.88)}
+}
+
+@media(max-width:700px),(max-height:540px){
+ #board .suit b{padding-bottom:2px}
+ #board .rival .suits:has(.suit:nth-child(4)){display:grid;width:100%;max-width:118px;grid-template-columns:repeat(3,minmax(0,1fr)) 27px;gap:2px}
+ #board .rival .suits:has(.suit:nth-child(4)) .suit{width:100%;min-width:0}
+ #board .rival .suits:has(.suit:nth-child(4)) b{width:132%;left:-16%;transform:scaleX(.75)}
+ #board .handarea .hand.big{height:100%;width:100%;display:grid;grid-template-columns:repeat(var(--cols),minmax(44px,58px));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;justify-items:center;container-type:size}
+ #board .handarea .hand.big .card,#board .handarea:has(.warningHand) .hand.big .card{width:100%;height:100%;max-height:74px;min-height:44px;aspect-ratio:auto;transform:none;margin:0}
+ #board .hand.big .card img{object-fit:cover;object-position:50% 30%}
+ #board .hand.big .card .caption{padding:0}
+}
+@media(orientation:portrait) and (max-height:610px){
+ .lobby:has(.castPicker) .friendList:has(>div:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .lobby:has(.castPicker) .friendList:has(>div:nth-child(3))>div{position:relative;display:flex;flex-direction:column;gap:0;font-size:12px;line-height:1.05;padding-right:40px}
+ .lobby:has(.castPicker) .friendList:has(>div:nth-child(3))>div:first-child{padding-right:0;flex-direction:row;flex-wrap:wrap}
+ .lobby .friendList .face{width:23px}
+ .lobby:has(.castPicker) .friendList:has(>div:nth-child(3)) button{position:absolute;right:0}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .netbox.lobby{padding:1px 3px 6px;grid-template-rows:auto auto auto auto;align-content:center}
+ .netbox.lobby .invite{grid-row:1/2;padding:2px}
+ .netbox.lobby .invite b{font-size:25px;line-height:1.15}
+ .netbox.lobby .invite svg{width:min(30dvh,110px)}
+ .netbox.lobby .lobbyInfo{grid-row:2/3;line-height:1.1;gap:2px}
+ .netbox.lobby .friendList{grid-row:3/5;gap:3px}
+ .netbox.lobby .friendList>div{min-height:44px}
+ .netbox.lobby .picks{grid-row:1/4}
+ .netbox.lobby>.primary{grid-row:4;height:44px}
+ .netbox.lobby .castPicker.one .castRow .choices .castCard.choice{height:82px}
+ .netbox.lobby .lobbyInfo b{font-size:12px}
+}
+/* 盤面の操作と一行のプレビュー */
+#board .piles{gap:8px}
+#board .piles .pile{flex-shrink:1}
+#board.waiting :is(.piles,.actions){opacity:.48}
+#board .direction b{white-space:nowrap}
+#board .handnote{width:100%}
+#board .handnote:not(.warningHand){display:block;white-space:nowrap;height:1.55em;line-height:1.35;padding-block:0}
+#board .handnote.previewNote:not(:has(b)){color:#ffed93}
+#board .caption span,.total,.verdict span{white-space:nowrap}
+.nicks .chooseFace{white-space:nowrap;flex:none}
+#nav .txt small{font-size:max(13px,1em)}
+#board .suit b{font-size:13px}
+#board .suits .double b{width:130%;left:-15%;transform:scaleX(.76)}
+#board .actions button{margin-bottom:0}
+#audio[data-status]:before{position:absolute;content:attr(data-status);background:#142855;color:#fff;border:1px solid var(--cyan);padding:6px 9px;font:14px r;top:100%;right:0;white-space:nowrap;border-radius:9px}
+@media(hover:hover){
+ #board .pile:enabled:hover .deck,#board .rival:hover{outline:3px solid var(--gold);outline-offset:1px}
+}
+@media(min-width:1000px) and (min-height:600px) and (pointer:fine){
+ #board .suit b{font-size:14px}
+ #board .suits .double b{width:100%;left:0;transform:none}
+ .settings .nicks .chooseFace{min-width:60px}
+ #board .handnote{font-size:clamp(16px,1.9dvh,22px)}
+ #board .handnote.warningHand{height:1.8em;white-space:nowrap}
+}
+@media(max-width:700px),(max-height:540px){
+ #board .dock{padding-bottom:calc(10px + env(safe-area-inset-bottom));row-gap:3px}
+ #board .dock{grid-template-rows:44px minmax(0,1fr) 52px}
+ #board .actions{align-self:end}
+ #board .piles:has(.event) small{font-size:13px}
+ #board .piles .pile{gap:7px}
+ #board .piles .pile .deck{height:min(100cqh - 23px,114px);max-width:95%}
+ #board .suit b{width:125%;left:-12.5%;transform:scaleX(.8)}
+ #board .handnote:not(.warningHand){font-size:12px}
+ .playing header{padding:0 5px 0 67px;gap:8px;justify-content:space-between}
+ .playing header #nav{gap:8px;min-width:0;flex:1;justify-content:flex-end}
+ .playing header .brand{font-size:13px;gap:3px}
+ .playing header #nav .txt{max-width:none;min-width:0;flex:1;max-width:165px;font:13px/1 r;height:44px;padding:0 2px}
+ .playing header #nav .txt small{font:13px/1.05 z}
+ .playing header .round{width:44px;min-width:44px;flex:none}
+ .playing header [data-do=quit]{position:absolute;left:4px;width:56px;border:1px solid var(--cyan);border-radius:10px;color:var(--cyan);font:13px r}
+ .playing header [data-do=quit] .ic{display:none}
+ .playing header [data-do=quit]:after{content:'やめる'}
+ .playing:has(.champ) header [data-do=quit]:after{content:'戻る'}
+ .playing header .discard span{display:none}
+ .playing header .discard{width:44px;height:44px}
+ .playing header .brand:has(.discard){font-size:0}
+ .playing header .brand:has(.discard) .discard{position:relative}
+ #board .prompt b{font-size:14px}
+ #board .prompt button{flex:none}
+}
+@media(orientation:portrait) and (max-width:700px){.playing header #nav .txt{height:48px}}
+@media(orientation:portrait) and (max-width:410px){
+ .playing header .brand:has(.discard)+#nav .txt>span{width:100%}
+ .playing header .brand:has(.discard)+#nav .txt small{white-space:nowrap;line-height:1.05;letter-spacing:-.06em}
+ .playing header .brand:has(.discard)+#nav .barName{display:block;width:120%;margin-inline:-10%;transform:scaleX(.83)}
+}
+/* 公開の行だけをスクロール。授与と次の操作は画面に残す。 */
+#main .result{display:flex;flex-direction:column;gap:5px;justify-content:center;padding:4px 0 calc(11px + env(safe-area-inset-bottom))}
+.resultRows{position:relative;min-height:0;display:flex;flex-direction:column;gap:5px;width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.resultRows .row{flex:none;margin:0;width:100%;height:clamp(68px,14dvh,160px)}
+.result .row[role=button]:is(:focus-visible,:hover){outline-offset:-3px}
+.result .award,.result h2,.result .primary{flex:none}
+.result .award{height:clamp(44px,8dvh,86px);line-height:1.2}
+.result .award img{height:98%}
+.result .points small,.result .points .banname{font-size:clamp(13px,1.9dvh,19px)}
+.result .verdict{font-size:clamp(13px,1.9dvh,20px);line-height:1.17}
+.result .verdict span{color:var(--cyan)}
+@media(min-width:950px),(orientation:landscape){
+ .result .row[role=button] .cards{padding:0 45% 0 0}
+ .result .row .verdict{left:auto;right:0;width:53%;bottom:50%;transform:translateY(50%);text-align:left}
+ .result .row .cards{padding-right:0}
+ .result .row .name{font-size:clamp(14px,2dvh,20px)}
+}
+@media(max-width:949px) and (orientation:portrait){
+ #main .result{width:98%}
+ .result h2{font-size:clamp(20px,4dvh,30px)}
+ .result .row .cards{height:100%}
+ .resultRows .row:not([role=button]){height:16.6dvh}
+ .result .row[role=button] .cards{padding-bottom:33px}
+ .result .row[role=button]:has(.verdict br){height:max(100px,16dvh)}
+ .result .row[role=button] .cards:has(.verdict br){padding-bottom:63px}
+ .result .verdict{letter-spacing:-.05em}
+ .result .points .banname{line-height:1.1}
+ .result .primary{height:45px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #main .result{width:97%;gap:2px 2%;padding:0 0 calc(8px + env(safe-area-inset-bottom));display:grid;grid-template:auto minmax(0,1fr) 44px/36% 1fr;align-content:stretch;height:calc(100dvh - 51px);min-height:0}
+ .result h2{font-size:19px;line-height:1.15;grid-column:1/-1}
+ .resultRows{grid-column:1/-1;gap:2px;align-self:stretch;justify-content:safe center}
+ .result .verdict{letter-spacing:-.05em}
+ .result .award{height:44px;font-size:13px;grid-area:3/1}
+ .result .primary{height:44px;width:100%;max-width:none;grid-area:3/2}
+ .result:not(:has(.award)) .primary{grid-column:1/-1;width:70%;justify-self:center}
+ .resultRows .row{height:clamp(44px,calc((100dvh - 144px)/var(--rows) - 2px),80px)}
+ .resultRows .row:has(.verdict br){min-height:48px}
+ .resultRows .row:has(.verdict br~br){height:max(64px,calc((100dvh - 144px)/var(--rows) - 2px))}
+ .resultRows .row .cards{padding-right:45%}
+ .result .row .verdict{width:55%;font-size:13px}
+ .result .row .identity{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;width:96px;flex:none;text-align:left}
+ .result .row .identity .name{line-height:1.15;white-space:nowrap}
+ .result .row .identity .face,.result .row .identity>svg{width:26px;flex:none;margin:0}
+ .result .row .identity .name svg{width:12px;height:12px}
+}
+/* 優勝 */
+@media(min-width:1000px) and (min-height:600px){
+ .scene.champ p{max-width:100%;line-height:1.25}
+ .scene.champ{gap:clamp(5px,.8dvh,12px)}
+ .scene.champ .combo.win img{height:clamp(76px,calc(40dvh - 181px),205px)}
+}
+.champ .links{display:flex;justify-content:center;gap:9px}
+.champ .links button,.champ [data-do=netLeave]{min-height:44px;border:1px solid var(--cyan);border-radius:10px;background:#0b173a}
+.scene.champ [data-do=up]{font-size:clamp(14px,2dvh,18px);min-height:44px}
+@media(orientation:landscape) and (max-height:540px){
+ #main .scene.champ{display:grid;width:97%;max-width:none;grid-template-columns:41% 57%;grid-template-rows:repeat(4,44px) auto 44px;gap:2px 2%;align-content:center;justify-items:center;height:100%;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .scene.champ h2{grid-area:1/1;font-size:20px}
+ .scene.champ .combo.win{grid-area:2/1/4/2;margin:0}
+ .scene.champ .combo.win img{height:min(24dvh,84px)}
+ .scene.champ>b{grid-area:4/1;font-size:14px}
+ .scene.champ .suggest{grid-area:4/1;align-self:end;font-size:12px}
+ .scene.champ:has(.suggest)>b{align-self:start}
+ .scene.champ #shared{grid-area:5/1;font-size:12px;line-height:1.1}
+ .scene.champ .links,.netplay .scene.champ [data-do=netLeave]{grid-area:6/1;width:100%;gap:6px}
+ .scene.champ .links button{padding:1px 6px;font-size:13px}
+ .scene.champ .honors{grid-area:1/2/5/3;gap:1px;width:100%}
+ .scene.champ .honors>div{padding:0}
+ .scene.champ p{grid-area:5/2;font-size:12px;line-height:1.1}
+ .scene.champ .primary,.scene.champ .sub{grid-area:6/2;height:44px;width:100%;min-width:0;padding:0 4px;font-size:16px}
+ .scene.champ:has([data-do=up],[data-do=another]) .primary{justify-self:start;width:46%;font-size:14px}
+ #main .scene.champ :is([data-do=up],[data-do=another]){justify-self:end;width:52%;min-width:0;font-size:13px;line-height:1.15}
+}
+@media(orientation:portrait) and (max-height:650px){
+ #main .scene.champ{gap:3px;padding:0 0 6px}
+ #main .champ .honors{gap:1px}
+ #main .champ .combo.win{margin:0}
+ #main .champ .combo.win img{height:10dvh}
+ #main .champ:has(.suggest) .combo.win img{height:8dvh}
+ #main .champ h2{font:19px/1.1 d;transform:none}
+ #main .champ :is(p,small){font-size:12px;line-height:1.15;margin:0}
+ #main .champ .links{margin:0}
+ #main .champ .primary{margin-bottom:5px}
+}
+/* 小窓の見出しは本文の外側 */
+dialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:0}
+dialog .dialogtop{flex:none;position:static;margin:0!important;padding:5px 12px}
+.dialogBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px;scrollbar-width:thin}
+.dialogContent{padding:10px 0 19px}
+dialog:has(.dialogBody.moreBelow):after{content:'▼';position:absolute;inset:auto 0 0;pointer-events:none;color:var(--cyan);text-align:center;font:16px/30px r;background:linear-gradient(transparent,#0a102e 85%)}
+dialog .entry b,dialog .fieldInfo :is(h3,.chip){font-size:clamp(14px,2dvh,19px)}
+@media(orientation:landscape) and (max-height:540px){
+ dialog[open]{width:min(94vw,720px);max-height:94dvh}
+ .dialogContent:has(>.detail),.fieldInfo{display:flow-root;text-align:left}
+ .dialogContent>.detail,.fieldInfo .currentRule{float:left;width:auto;height:63dvh;margin:0 20px 10px 0}
+ .dialogContent:has(>.detail) :is(p,h3),.fieldInfo :is(p,h3){margin:5px 0;font-size:15px;line-height:1.36}
+ .fieldInfo .stock{justify-content:flex-start}
 }
 </style></head><body>
 <div id="app">
@@ -2445,8 +2713,11 @@ const within=(k,f,lo,hi)=>{const v=read(k,f);return Number.isInteger(v)&&v>=lo&&
 let party=false,humans=2,addCPU=false,level=within('level',1,0,2);
 const savedSeats=read('cpuSeats',[]);
 let cpuSeats=Array.isArray(savedSeats)&&savedSeats.length===3&&savedSeats.every(validLevel)?savedSeats:Array(3).fill(level);
-function chooseCast(l){
- save('level',level=l);save('cpuSeats',cpuSeats=Array(3).fill(l));
+function pickCPU(a){
+ const seat=+a[4],choice=+a[6];
+ cpuSeats[seat]=choice;
+ save('cpuSeats',cpuSeats);save('level',level=cpuSeats[0]);
+ for(const b of document.querySelectorAll('[data-do^="seat'+seat+'-"]'))b.setAttribute('aria-pressed',b.dataset.do===a);
 }
 function castWins(l){return within('wins'+l,0,0,Number.MAX_SAFE_INTEGER)}
 function recordWin(g,winner){
@@ -2454,31 +2725,31 @@ function recordWin(g,winner){
  g.counted=true;
  for(const l of new Set(g.players.slice(g.people).map(p=>p.level)))save('wins'+l,castWins(l)+1);
 }
-function castPicker(n,online=false){
- const levels=cpuSeats.slice(0,n),copies=[0,0,0];
- return `<section class="castPicker"><div class="choices">${CAST.map((c,i)=>btn((online?'level':'l')+i,
-   face(c.avatar,0,c.color)+'<strong>'+c.name+'</strong><b>'+c.strength+'</b><small>'+c.tag+'</small><small>勝った数 '+castWins(i)+'</small>','choice castCard',
-   `style="--cast:${c.color}" aria-pressed="${levels.every(l=>l===i)}"`)).join('')}</div>
-   ${n>1?`<div class="castSeats"><span>顔で変更</span>${levels.map((l,i)=>{
-     const p=castSeat(l,++copies[l]);
-     return btn('swap'+i,portrait(p)+'<span>'+p.name+'</span>','swap',`aria-label="CPU ${i+1}人目、${p.name}、${LEVELS[l]}。押すと交代"`);
-   }).join('')}</div>`:''}</section>`;
+function castPicker(n){
+ return `<section class="castPicker ${n===1?'one':''}">${cpuSeats.slice(0,n).map((l,j)=>
+   `<div class="castRow" role="group" aria-label="相手${j+1}人目"><span>${j+1}人目</span><div class="choices">${CAST.map((c,i)=>
+     btn('seat'+j+'-'+i,face(c.avatar,0,c.color)+'<strong>'+c.name+'</strong><b>'+c.strength+'</b>'+
+       (n===1?'<small>'+c.tag+'</small><small>勝った数 '+castWins(i)+'</small>':'')+'<i class="check">'+icon('check')+'</i>',
+       'choice castCard',`style="--cast:${c.color}" aria-pressed="${l===i}"`)).join('')}</div></div>`).join('')}</section>`;
 }
-function swapSeat(i){cpuSeats[i]=(cpuSeats[i]+1)%3;save('cpuSeats',cpuSeats)}
 const labels={L:'LOW',M:'MID',H:'HIGH'},ranges={L:'−1〜4',M:'2〜7',H:'5〜10'};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja'):null;
 // Keep a joiner only inside an emoji sequence. Limit combining marks per base.
 // Human badges are local artwork. The wire format still uses the name index.
-const badges=Array.from({length:5},(_,i)=>within('badge'+i,[0,1,2,3,4][i],0,19));
+const availableFaces=[0,1,2,3,4,5,6,9];
+const badges=Array.from({length:5},(_,i)=>{
+ const id=read('badge'+i,i);
+ return availableFaces.includes(id)?id:i;
+});
 function mascot(i,m=0){
- const ink='#141437',white='#fff9e6',pink='#ff85a5',leaf='#63e570',gold='#ffcb39',blue='#53d9ff';
+ if(!availableFaces.includes(i))return svg(`<circle cx="36" cy="36" r="33" fill="#394778" stroke="#aff4ff" stroke-width="3"/><text x="36" y="48" fill="white" text-anchor="middle" font-size="34">${onlineNames[i]?.[0]||'？'}</text>`,'face mascot legacyFace','0 0 72 72');
+ const ink='#141437',white='#fff9e6',pink='#ff85a5',gold='#ffcb39';
  const path=(d,c,w=3)=>`<path d="${d}" fill="${c}" stroke-width="${w}"/>`;
  const oval=(x,y,a,b,c,w=3)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke-width="${w}"/>`;
  const dot=(x,y,r,c)=>oval(x,y,r,r,c,0);
  const pair=fn=>fn(1)+`<g transform="translate(72 0) scale(-1 1)">${fn(-1)}</g>`;
  const head=c=>oval(36,40,29,25,c);
- const top=path('M36 19Q13 17 15 4Q32 2 36 13Q41 0 56 6Q55 18 36 19',leaf);
  const cheek=pair(()=>dot(17,46,4,'#ff8395'));
  let art;
  switch(i){
@@ -2489,33 +2760,26 @@ function mascot(i,m=0){
  case 4: art=path('M4 39 10 5 27 19H45L62 5 68 39 36 67Z','#ff7f30')+path('M5 40Q24 38 36 51Q47 38 67 40L36 67Z',white,1)+dot(36,47,4,ink);break;
  case 5: art=pair(()=>oval(15,18,12,12,'#ba6746')+dot(15,18,6,'#ffbe77'))+head('#d68a4e')+oval(36,49,13,11,'#ffe4a0',0)+dot(36,44,4,ink);break;
  case 6: art=path('M26 21Q12 4 33 13Q43 -4 46 20',gold)+head('#ffeb52')+path('M28 46 36 41 44 46 36 53Z','#ff8c20',2);break;
- case 7: art=pair(()=>oval(15,26,14,16,'#92b1df')+dot(14,26,8,pink))+oval(36,40,25,25,'#c3daf3')+oval(36,42,5,7,ink,1);break;
- case 8: art=path('M16 25Q13 10 26 4L39 13Q61 14 61 40L70 48Q68 68 33 64Q9 63 9 41Z',blue)+path('M12 46Q39 59 68 46Q65 63 36 63Q17 63 12 46',white,0);break;
  case 9: art=oval(36,36,29,31,'#334085')+path('M36 29C12 0 -5 63 36 63C77 63 60 0 36 29',white,0)+path('M30 45 36 41 42 45 36 51Z',gold,2);break;
- case 10: art=path('M7 34C1 4 71 4 65 34Q37 98 7 34','#ff4568')+path('M35 14 16 7 22 18 11 24 30 23 36 30 43 23 60 24 50 16 56 7 41 13 38 3Z',leaf,2)+pair(()=>dot(15,31,2,white)+dot(24,51,2,white));break;
- case 11: art=head('#ff9b24')+top+path('M12 32Q14 25 21 24','none',4).replace('<path','<path stroke="#fff4a8"');break;
- case 12: art=[ [36,55],[23,44],[49,44],[14,27],[57,27],[36,25] ].map(([x,y])=>oval(x,y,12,12,'#b685ff')).join('')+oval(36,41,19,15,'#c995ff',0)+top;break;
- case 13: art=head('#94f070')+pair(()=>path('M10 31 30 16M12 25 25 31M14 54 24 61M16 58 23 53','none',2).replace('<path','<path stroke="#fffda9"'))+path('M36 19V9L24 5 47 9',leaf,5);break;
- case 14: art=top+path('M36 24C5 0 -12 51 36 67C84 51 67 0 36 24L42 31','#ff9fbb');break;
- case 15: art=oval(36,58,34,9,white)+path('M16 19H56L65 54Q38 68 7 54Z','#ffe36c')+path('M14 24Q9 8 36 11Q63 8 58 25Q46 19 39 29Q30 21 14 24','#b55825')+dot(37,9,7,'#ff3860');break;
- case 16: art=oval(36,57,33,10,leaf)+path('M4 47C7 5 64 5 68 47Q68 62 36 62Q4 62 4 47',white)+oval(36,13,9,8,'#ff9e24');break;
- case 17: art=path('M22 9H50L48 22Q63 29 57 52L56 65H16L15 53Q10 29 24 22Z',blue)+path('M19 6H53V16H19Z','#287aff')+dot(30,24,4,white)+dot(43,56,3,white);break;
- case 18: art=path('M49 35 69 18 66 38 69 55 48 47Q29 78 9 53Q-7 25 23 18L32 8 48 13 45 21Z','#f5a43d')+path('M11 27 25 22M52 32 54 46','none',3);break;
- default:art=oval(36,37,32,31,'#e19749')+path('M8 36C9 -2 64 0 64 36Q61 44 55 41Q47 55 36 42Q20 52 15 40Q9 45 8 36',pink,2)+oval(36,26,8,7,ink,2)+pair(()=>path('M16 24l5 1M24 15l3 2','none',3).replace('<path','<path stroke="#fff383"'));
  }
  const eyes=pair(()=>m===3?path('M20 33 28 38 20 42','none',4):m===4||m===2?path('M19 39Q24 30 29 39','none',4):oval(24,37,4,6,ink,0)+dot(23,35,1.6,white));
  const mouth=m===3?'M30 55Q36 46 42 55':m===4?'M28 50H44Q36 66 28 50Z':'M31 51Q36 56 41 51';
  return svg(`<g stroke="${ink}">${art}${cheek}${eyes}${path(mouth,m===4?pink:'none',3)}</g>`,'face mascot badge'+i,'0 0 72 72');
 }
+// Typing a matching nickname suggests its animal. An explicit choice wins until the name changes.
+const badgeOverrides=[];
 function badgeChoice(slot,name=''){
+ if(badgeOverrides[slot]===name.trim())return badges[slot];
  const found=onlineNames.indexOf(name.trim());
- return found<0?badges[slot]:found;
+ return availableFaces.includes(found)?found:badges[slot];
 }
 function faceButton(slot,name){
- return btn('face'+slot,mascot(badgeChoice(slot,name))+(slot===4?'顔を選ぶ':''),'chooseFace','aria-label="顔を選ぶ"');
+ const id=badgeChoice(slot,name);
+ return btn('avatar'+slot,mascot(id)+(slot===4?'<b>'+onlineNames[id]+'</b><span>顔をかえる</span>':'<span>かえる</span>'),'chooseFace','aria-label="'+esc(slot===4?'あなた':name||'プレイヤー'+(slot+1))+'の顔をかえる"');
 }
 function picker(slot){
- dialog('顔を選ぼう',`<div class="badgeGrid">${onlineNames.map((n,i)=>btn('badge'+slot+'-'+i,mascot(i)+n,'choice','aria-pressed="'+(badges[slot]===i)+'"')).join('')}</div>`);
+ const name=slot===4?'あなた':drafts[slot]||'プレイヤー'+(slot+1);
+ dialog(esc(name)+'の顔をえらぼう',`<div class="badgeGrid">${availableFaces.map(i=>btn('badge'+slot+'-'+i,mascot(i)+onlineNames[i],'choice','aria-pressed="'+(badgeChoice(slot,name)===i)+'"')).join('')}</div>`);
 }
 function nickname(s,max=6){
  const clean=s.slice(0,512).replace(/[\p{Cc}\u115f\u1160\u2800\u3164\uffa0]|(?!\u200d)\p{Cf}/gu,'')
@@ -2545,7 +2809,9 @@ function clipNick(e){
  if(el.matches('.nicks input')&&!e.isComposing){
    const short=nickname(el.value);
    const button=el.previousElementSibling;
-   button.innerHTML=mascot(badgeChoice(+button.dataset.do.slice(4),short));if(el.value!==short)el.value=short;
+   const seat=+button.dataset.do.slice(6);
+   if(badgeOverrides[seat]!==short.trim())badgeOverrides[seat]=null;
+   button.outerHTML=faceButton(seat,short);if(el.value!==short)el.value=short;
  }
 }
 document.addEventListener('input',clipNick);
@@ -2553,7 +2819,10 @@ document.addEventListener('compositionend',clipNick);
 let count=within('count',3,2,4),mode=within('mode',0,0,2),knownEvents=new Set([].concat(read('events',[]))),sound=read('sound',true),risk=read('risk',true),book=new Set(read('book',[]));
 const modes=['数字カードだけ','ルールあり','ルール＋イベントあり'];
 const notes=['いちばんかんたん。まずはここから','毎ラウンド、ルールカードを1枚めくる','さらに、イベントカードも引ける。慣れたらこれ'];
-const modeLabel=i=>'<span class="modeName">'+modes[i].replace('＋','＋<wbr>')+'</span>';
+function modeLabel(i){
+ const cards=['L','M','H'].map(t=>`<i class="mini${t}">${t}</i>`).join('');
+ return '<span class="modeArt" aria-hidden="true">'+cards+(i?'<i class="miniRule">'+svg('<path d="M10 2h4l1 3 3 1 3-1 2 4-3 3 1 3 2 1-3 4-3-1-2 1-1 3h-4l-1-3-3-1-2 1-3-4 2-2v-4L1 8l3-4 3 2 2-1z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="4" fill="#7541bb" stroke="none"/>')+'</i>':'')+(i===2?'<i class="miniEvent">'+icon('bolt')+'</i>':'')+'</span><span class="modeName">'+modes[i].replace('＋','＋<wbr>')+'</span>';
+}
 const invitations=['次はルールカードも入れてみる？','次はイベントカードも入れてみる？'];
 function chooseRow(k,title,values){
  return `<section><h2 class="label">${icon(k==='n'?'people':'pad')}${title}</h2><div class="choices ${k==='m'?'modes':''}">${values.map((txt,i)=>btn(k+i,txt+'<i class="check">'+icon('check')+'</i>','choice')).join('')}</div></section>`;
@@ -2567,21 +2836,23 @@ function settings(){
 function setup(names=drafts){
  const cpu=!party||addCPU&&humans<4;
  document.querySelector('.settings').innerHTML=`
- <div class="formats">${['ひとりで','みんなで'].map((t,i)=>btn(i?'party':'solo',icon(i?'people':'pad')+'<span>'+t+'<small>'+(i?'1台を回して':'CPUと')+'</small></span>','choice','aria-pressed="'+(party===!!i)+'"')).join('')}</div>
+ <div class="setupSide"><div class="formats">${['ひとりで','みんなで'].map((t,i)=>btn(i?'party':'solo',icon(i?'people':'pad')+'<span>'+t+'<small>'+(i?'1台を回して':'CPUと')+'</small></span>','choice','aria-pressed="'+(party===!!i)+'"')).join('')}</div>
  <div class="seats">${chooseRow(party?'h':'n',party?'人の数':'対戦人数',[2,3,4].map(n=>'<b>'+n+'</b>人'))}
- ${party?'':faceButton(4)}
+
  ${party&&humans===4?'<small class="longGame">4人は<wbr>長めだよ</small>':''}
  ${party&&humans<4?btn('cpu',(addCPU?'✓ ':'＋ ')+'CPU 1人','choice','aria-pressed="'+addCPU+'"'):''}</div>
+ ${party?'':`<div class="selfRow"><span>あなた</span>${faceButton(4)}</div>`}
  ${party?`<section class="names"><p>本名ではなく、ニックネームでね <small>（6文字まで）</small></p><div class="nicks">${Array.from({length:humans},(_,i)=>`<label>${faceButton(i,names[i]||'')}<input autocomplete="off" spellcheck="false" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}" value="${esc(names[i]||'')}"></label>`).join('')}</div></section>`:''}
- ${cpu?castPicker(party?1:count-1):''}
- <div class="how">${chooseRow('m','あそび方',modes.map((s,i)=>sticker(['leaf','bolt','fire'][i])+modeLabel(i)))}<p id="note" class="note" aria-live="polite"></p></div>
+ <div class="links">${btn('help',icon('help')+'遊び方')+btn('book',icon('book')+'役の図鑑')}</div></div>
+ <div class="setupSide">${cpu?castPicker(party?1:count-1):''}
+ <div class="how">${chooseRow('m','あそび方',modes.map((s,i)=>modeLabel(i)))}<p id="note" class="note" aria-live="polite"></p></div>
  ${btn('start',icon('play')+'ゲームスタート','primary')}
- <div class="links">${btn('help',icon('help')+'遊び方')+btn('book',icon('book')+'役の図鑑')}</div><small class="notice">数字はゲームの点数です。<br>本物の SNS では、投稿の前に、ひと呼吸。</small>`;
+ </div>`;
  settings();
- if(onlineServer)document.querySelector('.formats').insertAdjacentHTML('beforeend',btn('online','<span>つないで<small>それぞれのスマホで</small></span>','choice'));
+ if(onlineServer)document.querySelector('.formats').insertAdjacentHTML('beforeend',btn('online','<span>ネット対戦<small>それぞれのスマホで</small></span>','choice'));
 }
 function home(){
- releaseBack();reset();state.phase='home';$('app').className='';$('brand').innerHTML=icon('bolt')+'SNS CARD BATTLE';$('nav').innerHTML='';
+ releaseBack();reset();state.phase='home';$('app').className='';$('brand').innerHTML=icon('bolt')+'SNS CARD BATTLE'+logo().replaceAll('id="g','id="barG').replaceAll('url(#g','url(#barG');$('nav').innerHTML='';
  $('main').innerHTML=`<div class="home"><div class="hero"><div class="art">${logo()}
  <div class="fan">${pic('L2')+pic('M3')+pic('H9')}</div>
  ${sticker('heart','deco')+sticker('like','deco right')+sticker('star','deco star')+sticker('bolt','deco zap')}
@@ -2630,17 +2901,17 @@ function nav(g){hideTip();
  $('app').className='playing'+(state.fast?' fast':'');
  const c=discards(g).at(-1);
  $('brand').innerHTML='R '+g.round+(c?btn('rule',pic(c)+'<span>削除<br>'+base(c)+'</span>','discard'):'');
- $('nav').innerHTML=btn('rule','<span>場を見る<small>'+g.rule.name+'<wbr> '+ruleEffect(g)+'</small></span>','txt')+tool('help','help','遊び方')+tool('fast','speed','早送り')+tool('quit','exit',(net.active?'部屋を出る':'タイトルへ')+'（やめる）');
+ $('nav').innerHTML=btn('rule','<span>場を見る<small><span class="barName">'+g.rule.name+'</span><wbr> '+ruleEffect(g)+'</small></span>','txt')+tool('help','help','遊び方')+tool('fast','speed','早送り')+tool('quit','exit',(net.active?'部屋を出る':'タイトルへ')+'（やめる）');
  document.querySelector('[data-do=fast]').style.color=state.fast?'#ffdf37':'';
  if(focus)document.querySelector('#nav [data-do="'+focus+'"]')?.focus({preventScroll:true});
 }
 const meterScale=1.14;
 // A handoff discards the private DOM, including off-screen and accessibility content.
 function scrub(){
- state.pin=null;state.tableFocus=null;
+ state.tableFocus=null;
  hideTip();state.ruleGate=false;
  if(modal.open)modal.close();
- modal.replaceChildren();clearFx();$('main').replaceChildren();tell('');
+ clearDialog();clearFx();$('main').replaceChildren();tell('');
  parts=[];ctx.clearRect(0,0,canvas.width,canvas.height);
  state.message='';state.breaking=false;
  $('app').style.setProperty('--heat','#1a53b5');$('app').style.setProperty('--hot','#4be9ff');
@@ -2705,7 +2976,7 @@ function fieldInfo(){
    const action=x.event?events[x.event][0]:x.removed?'削除 '+base(x.removed)+' '+META[base(x.removed)][0]:x.a==='pass'?'止まる':(x.forced?'祭り ':'')+(x.card?base(x.card)+'×2 '+META[base(x.card)][0]:x.a);
    return `<li>${esc(g.players[x.i].name)}　${action}${(x.taken||[]).map(y=>'　'+esc(g.players[y.j].name)+'から '+y.t).join('')}</li>`;
  }).join('');
- dialog('場を見る',`<div class="fieldInfo">${rulePic(g)}<h3>${g.rule.name}　${g.rule.text}　${ruleEffect(g)}</h3>
+ dialog('場を見る',`<div class="fieldInfo">${rulePic(g)}<h3>${g.rule.name}　${g.rule.text===ruleEffect(g)?'':g.rule.text+'　'}${ruleEffect(g)}</h3>
  <p>先手　<b>${esc(g.players[first].name)}</b>${p?'　自分の上限 '+p.limit:''}</p>
  <div class="stock">${TYPES.map(t=>pileToken(t,t+' 残り'+g.decks[t].length+'枚')).join('')}</div>
  ${g.mode===2?`<h3>まだ出ていないイベント</h3><p class="eventsLeft">${remaining.map(k=>'<span>'+events[k][0]+'</span>').join(' ・ ')||'全部出たよ'}</p>`:''}
@@ -2780,7 +3051,7 @@ function announceReveal(g,i){
  else if(comeback(g,i))scatter('confetti',24);
 }
 
-function inspectHand(i,inline=false){
+function inspectHand(i){
  const g=state.g,q=g.players[i],j=state.viewer;
  if(!q||j===i||!document.querySelector('[data-do="read'+i+'"]'))return;
  const view=j===null?null:cpuView(g,j);
@@ -2796,7 +3067,6 @@ function inspectHand(i,inline=false){
  <div class="guess">合計 ${r.min}〜${r.max}　<b>だいたい${r.about}</b></div>
  <p>見えた札を引いた残りの平均だよ。役の＋6点や、BAN・バーストは考えていないよ。</p></div>
  <div class="journal"><h3>このラウンドの行動</h3><small>${(g.round-1)%g.players.length===i?'先手　':''}${g.mode===2?(q.used?'イベント使用済み':'イベント未使用'):''}</small>${trail(g.log,i)}${faceUp(g)}${historyHTML(g,i)}</div>`;
- if(inline)return content;
  dialog(esc(q.name)+'の札を読む',content+btn('close','もどる','sub cancel'));
 }
 function publicBoard(g,kind='cpu',i=g.turn){
@@ -2865,48 +3135,8 @@ function ruleEffect(g){
  return '上限'+(21+g.rule.delta)+'・'+g.rule.draws+'回';
 }
 const rulePic=g=>pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'currentRule');
-function ruleSummary(g){
- return g.rule.name+'　'+ruleEffect(g)+'。トロフィーが2枚なら上限−1';
-}
-const wideTable=matchMedia('(min-width:1000px) and (min-height:600px) and (pointer:fine)');
 function desk(g){
- const shared=[...discards(g),...g.players.flatMap(p=>p.hand.filter(c=>c.endsWith('*')))];
- const left=EVENTS.filter(k=>!g.log.some(x=>x.event===k));
- return `<div class="stockPanel" tabindex="0">
- <b>山の残り</b><div class="stock">${TYPES.map(t=>pileToken(t,t+' '+g.decks[t].length+'枚')).join('')}</div>
- <p>場に公開　${shared.map(c=>META[base(c)][0]+' '+value(c)).join('、')||'なし'}</p>
- ${g.mode===2?'<b>残りのイベント</b><p>'+left.map(k=>events[k][0]).join(' ／ ')+'</p>':''}
- </div>
- <aside class="desk">
- ${btn('rule',rulePic(g)+'<span>今のルール<strong>'+g.rule.name+'</strong>'+ruleEffect(g)+'</span>','deskRule')}
- <div id="inspector" tabindex="0"></div>
- <div class="keys">押すと固定　Esc で戻る<br>矢印で選んで Enter で決定</div></aside>`;
-}
-function inspectDesk(action,pin=false){
- const box=$('inspector'),g=state.g;
- if(!box||!wideTable.matches||state.viewer===null||!g||$('coverHand'))return false;
- const p=g.players[state.viewer];
- if(pin)state.pin=state.pin===action?null:action;
- const a=state.pin||action||'view'+(p.hand.length-1);
- let html='';
- if(/^read[0-3]$/.test(a)){
-   const i=+a.at(-1),q=g.players[i];
-   if(!q||i===state.viewer)return false;
-   html='<h3>'+esc(q.name)+'の札を読む</h3>'+inspectHand(i,true);
- }else if(/^(view|del)\d+$/.test(a)){
-   const c=p.hand[parseInt(a.match(/\d+/)[0])];if(!c)return false;
-   const id=base(c),[name,post,about,extra]=META[id];
-   const links=[...BUZZ,...BAN].filter((r,i)=>combinations[i].includes(id)||(i===2&&id[0]==='L'));
-   html=`${pic(c,'focusCard')}<h3>${name}　${value(c)} バズ</h3><p class="post">${post}</p><p>${about}</p>${extra?'<p>'+extra+'</p>':''}
-   ${links.map(([name,reason])=>'<p><b>'+name+'</b>　'+reason+'</p>').join('')}`;
- }else if(TYPES.includes(a)){
-   html=pic('back-'+a,'focusCard')+'<h3>'+labels[a]+'　'+ranges[a]+' バズ</h3><p>残り '+g.decks[a].length+'枚。数字カードを1枚引くよ。</p>';
- }else if(a==='E'){
-   html='<h3>イベント　1回だけ</h3>'+EVENTS.filter(k=>!g.log.some(x=>x.event===k)).map(k=>'<p><b>'+events[k][0]+'</b><br>'+events[k][1]+'</p>').join('');
- }else return false;
- if(box.dataset.action!==a){box.innerHTML=html;box.dataset.action=a;box.scrollTop=0}
- box.classList.toggle('fixed',!!state.pin);
- return true;
+ return g.mode?'<aside class="desk">'+btn('rule',rulePic(g)+'<span>今のルール<strong>'+g.rule.name+'</strong>'+ruleEffect(g)+'</span>','deskRule')+'</aside>':'';
 }
 function bonusCause(e,c){
  if(e.disqualified)return false;
@@ -2938,55 +3168,59 @@ function eventLabel(g,canUse){
  const label=p.used?'使用済み':!g.events.length?'山が空':!canUse?'今は引けない':!v?'1回だけ':bad?'取り返せる '+percent(eventChance(v)):'危険 '+percent(eventRisk(v));
  return `<div class="deck"><div class="eventBack">${icon('bolt')}</div><b>イベント</b><i>残り${g.events.length}枚</i></div><small style="color:${bad?'#8affd9':'white'}">${label}</small>`;
 }
+function nameParts(c){
+ const id=base(c),name=META[id][0];
+ if(id==='L-1')return [name.slice(0,2),name.slice(2,7),name.slice(7)];
+ const cut=({M7:2,L4:3,M6:3,H9:4,L1:4,M3:4,L2:3,H7:2,H10:5})[id]??(name.length>4?Math.ceil(name.length/2):name.length);
+ return [name.slice(0,cut),name.slice(cut)].filter(Boolean);
+}
 function caption(c){
- const name=META[base(c)][0],n=[...name].length;
- const cut=({'M7':2,'L4':3,'M6':3,'H9':4,'L1':4,'M3':4,'L2':3,'H7':2,'L-1':6})[base(c)]??(n>4?Math.ceil(n/2):n);
- // The bracketed name keeps its words whole on three lines.
- if(name==='匿名アカウント（裏垢）')return '<span class="caption"><span style="--chars:5">匿名<br>アカウント<br>（裏垢）</span></span>';
- return `<span class="caption"><span class="${Math.max(cut,n-cut)>=6?'longCaption':''}" style="--chars:${Math.max(cut,n-cut)}">${name.slice(0,cut)}${n>cut?'<br>'+name.slice(cut):''}</span></span>`;
+ const words=nameParts(c),width=Math.max(...words.map(w=>w.length));
+ return `<span class="caption"><span style="--chars:${width}">${words.join('<br>')}</span></span>`;
 }
 function hideTip(){
  const tip=$('touchTip');if(tip)tip.remove();
  const note=document.querySelector('.handnote.previewNote');
  if(note){note.innerHTML=note.original;note.classList.remove('previewNote')}
 }
-function showTip(el){
+function showTip(el,touch=false){
  hideTip();
  const g=state.g;if((!g&&!el.dataset.tip)||$('coverHand')||$('backQuestion'))return;
  const a=el.dataset.do;
  let t=el.dataset.tip;
- if(el.matches('.rival,.card,.pile')&&inspectDesk(a))return;
- if(el.matches('.card,.tile,.explainCard')){
+ 
+ if(el.matches('.pile,.card')){
+   if(el.matches('.pile')&&!touch)return;
+   const note=document.querySelector('.handnote');if(!note)return;
+   const meta=META[el.querySelector('img')?.dataset.card];
+   const msg=el.matches('.card')?meta?.slice(0,2).join(' '):a==='E'?'イベントは1回だけ。残り'+g.events.length+'枚':labels[a]+'　'+ranges[a]+' バズ　残り'+g.decks[a].length+'枚';
+   if(!msg)return;
+   note.original=note.innerHTML;note.classList.add('previewNote');if(meta)note.innerHTML='<b>'+esc(meta[0])+'</b> '+esc(meta[1]);else note.textContent=msg;return;
+ }
+ if(el.matches('.explainCard')){
    const meta=META[el.querySelector('img')?.dataset.card];if(!meta)return;
    t=meta[0]+' '+meta[1];
-   if(el.matches('.card')){
-     const note=document.querySelector('.handnote');
-     note.original=note.innerHTML;note.classList.add('previewNote');note.textContent=t;return;
-   }
- }else if(a==='rule')t=ruleSummary(g);
- else if(a?.startsWith('read'))t='裏の色と行動がヒント。押すと札の幅とこれまでの記録が読めるよ';
- else if(a==='E')t='1ラウンドに1回だけ。残りのイベントから1枚。危険はすぐ失格の手になるめやす';
- else if(TYPES.includes(a))t=labels[a]+'　'+ranges[a]+' バズ。残り'+g.decks[a].length+'枚';
+   if($('casePost')){$('casePost').textContent=t;return}
+ }
  if(!t)return;
  const box=document.createElement('div');box.id='touchTip';box.textContent=t;
- if(a==='rule')box.insertAdjacentHTML('afterbegin',rulePic(g));
  (modal.open?modal:document.body).append(box);
  const b=el.getBoundingClientRect();
  box.style.left=Math.max(6,Math.min(innerWidth-box.offsetWidth-6,b.left+(b.width-box.offsetWidth)/2))+'px';
  box.style.top=Math.max(4,Math.min(innerHeight-box.offsetHeight-4,b.top>box.offsetHeight+14?b.top-box.offsetHeight-9:b.bottom+8))+'px';
 }
-const tipTarget=e=>e.target.closest?.('.card,.tile,.pile,.rival,.player,[data-do=rule],[data-tip],.explainCard');
+const tipTarget=e=>e.target.closest?.('.card,.pile,[data-tip],.explainCard');
 let holdTip=0,heldItem=null;
 for(const type of ['pointerover','focusin'])document.addEventListener(type,e=>{
  const el=tipTarget(e);if(el&&e.pointerType!=='touch'&&!el.contains(e.relatedTarget))showTip(el);
 });
 for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
- const el=tipTarget(e);if(el&&!el.contains(e.relatedTarget)){hideTip();if(el.matches('.rival,.card,.pile'))inspectDesk()}
+ const el=tipTarget(e);if(el&&!el.contains(e.relatedTarget))hideTip();
 });
 document.addEventListener('pointerdown',e=>{
  heldItem=null;clearTimeout(holdTip);const el=tipTarget(e);
  if(el&&e.pointerType!=='mouse'){
-   showTip(el);holdTip=setTimeout(()=>{heldItem=el},380);
+   showTip(el,true);holdTip=setTimeout(()=>{heldItem=el},380);
  }
 });
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{
@@ -3013,12 +3247,9 @@ function board(deal=false,move=null){
  const g=state.g,j=state.viewer;
  if(j===null){publicBoard(g,'cpu',move?.i??g.turn);return}
  const p=g.players[j],e=evaluate(p.hand,p.limit),a=e.raw/p.limit;
- if(state.pinnedRound!==g.round||state.pinnedViewer!==j||state.pinnedHand!==p.hand.join()){
-   state.pin=null;state.pinnedRound=g.round;state.pinnedViewer=j;state.pinnedHand=p.hand.join();
- }
- const legal=state.phase==='input'?legalActions(g):[],del=g.pending?.kind==='delete',reply=g.pending?.kind==='reply';
+ const legal=state.phase==='input'&&g.turn===j&&!g.done?legalActions(g):[],del=g.pending?.kind==='delete',reply=g.pending?.kind==='reply';
  const picking=del&&state.phase==='input'&&g.turn===j&&!g.done;
- const watch=!state.breaking&&watching(g),me=g.turn===j&&!g.done,can=me&&state.phase==='input';
+ const can=g.turn===j&&!g.done&&state.phase==='input';
  nav(g);
  $('app').style.setProperty('--heat',g.party?'#1a53b5':a>.85?'#b21940':a>.6?'#bc5214':'#1a53b5');
  $('app').style.setProperty('--hot',g.party?'#4be9ff':a>.85?'#ff6b72':a>.6?'#ffb936':'#4be9ff');
@@ -3031,19 +3262,18 @@ function board(deal=false,move=null){
    return btn('read'+i,`<div class="portrait">${portrait(q,m)}</div><div class="speech${g.talk?.i===i?' talking':''}">${esc(line)}</div>
    ${backs(q,deal?'deal':move?.i===i&&move.card?'new':'')}<div class="who"><span class="${q.name.length>=6?'long':''}">${esc(q.name)}</span>${cups(owned(i))}</div>${trail(g.log,i,true)}`,'rival '+(g.turn===i?'active ':''),'aria-label="'+esc(q.name)+'の札を読む"');
  }).join('');
- const prompt=watch?'あとは見守ろう！':can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):state.message||'配っています…';
- let hint=can&&!e.disqualified&&state.tutorial&&!g.pending&&!p.rt&&!state.tips.has(j+':'+p.draws)?['山をタップ！ '+p.limit+'をねらおう','相手の裏を見よう。HIGH が多いと炎上寸前かも！','危ないときは止まろう！'][p.draws]:null;
+ const prompt=can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):(g.players[g.turn]?.name||p.name)+'の番';
  let latest=p.hand.at(-1),meta=latest?META[base(latest)]:[];
  const stat=state.breaking?'計測中…':e.burst?overBy(e.raw,p.limit):'あと '+(p.limit-e.raw);
  const formula=e.bonus&&!e.disqualified?`<small tabindex="0" class="formula" data-tip="${e.buzz.map(x=>x.name+'　'+x.reason).join(' ')}">${e.raw}＋役${e.bonus}＝${e.score}点</small>`:'';
  
- $('main').innerHTML=`<div id="board" class="${watch?'watch':''}"><div class="rivals"><b class="readLabel">押すと札を読む</b>${rivals}</div>
+ $('main').innerHTML=`<div id="board" class="${can?'':'waiting'}"><div class="rivals">${rivals}</div>
  <div class="gauge"><div class="scores"><div><span class="mineName">${portrait(p)+esc(p.name)}</span>${owned(j)?'<span class="mine">'+icon('cup')+followers[owned(j)]+'</span>':cups(0)}</div>
  <div class="total">${formula}<b id="sum">${e.raw}</b> バズ <span class="taglimit">上限 ${p.limit}</span></div><div><span id="marginText">${stat}</span><br>残り ${g.rule.draws-p.draws} 回</div></div>
  <div class="track" role="meter" aria-label="バズ" aria-valuenow="${Math.max(0,e.raw)}" aria-valuemax="${Math.max(p.limit,e.raw)}" style="--line:${100/meterScale}%"><i style="transform:scaleX(${Math.max(0,Math.min(1,a/meterScale))})"></i></div></div>
  <div class="handarea"><div class="hand ${p.hand.length>=7?'big':''}" style="--n:${p.hand.length};--cols:${Math.ceil(p.hand.length/2)}">${p.hand.map((c,i)=>btn((can&&del?'del':'view')+i,pic(c)+'<span class="rank">'+value(c)+'</span>'+caption(c),'card '+(deal?'deal':move?.i===j&&move.card&&i===p.hand.length-1?'incoming':''),`style="--tilt:${(i-(p.hand.length-1)/2)*2}deg;animation-delay:${deal?i*.14:0}s" aria-label="${base(c)} ${META[base(c)][0]} ${value(c)}"`)).join('')}</div>
  <div class="handnote${e.disqualified?' warningHand':''}">${e.disqualified?warningText(g,j,e):latest?'<b>'+meta[0]+'</b> '+meta[1]:''}</div></div>
- <div class="dock"><div class="prompt${hint?' hasHint':''}"><div class="direction"><b><span class="turnName">${can?esc(p.name)+'の番　':''}</span>${esc(prompt)}</b>${hint?'<span class="tip">'+hint+'</span>':''}</div>
+ <div class="dock"><div class="prompt"><div class="direction"><b><span class="turnName">${can?esc(p.name)+'の番　':''}</span>${esc(prompt)}</b></div>
  ${btn('risk','めやす '+(risk?'ON':'OFF'),'','title="引いた直後の危険のめやす（自分の手札と見えた札から計算）" aria-pressed="'+risk+'"')}</div>
  ${picking?`<div class="deletePick"><strong id="deleteChoice" aria-live="polite"></strong><span>別の札を押すと選び直せるよ</span>
  ${btn('confirmDel','この1枚を消す','primary','disabled')}</div>`:`<div class="piles">${TYPES.map((t,i)=>{
@@ -3052,7 +3282,6 @@ function board(deal=false,move=null){
  }).join('')}${g.mode===2?btn('E',eventLabel(g,legal.includes('E')),'pile event','style="--tone:#e1a1ff" '+(legal.includes('E')?'':'disabled')):''}</div><div class="actions">
  ${btn('pass',icon('stop')+(g.party?'止まってふせる':'ここで止まる'),'sub',legal.includes('pass')?'':'disabled')}</div>`}</div>${desk(g)}</div>`;
  if(picking)markDeletion();
- if(wideTable.matches)inspectDesk();
  if(state.tableFocus&&state.phase==='input'&&!modal.open&&!$('coverHand')&&!$('backQuestion')){
    const target=document.querySelector('#board [data-do="'+state.tableFocus+'"]:enabled');
    // Never hand the focus to a different pile: a second key press would draw from it.
@@ -3062,9 +3291,17 @@ function board(deal=false,move=null){
  }
 }
 const modal=$('modal');
-function dialog(title,html){hideTip();
- modal.innerHTML=`<div class="dialogtop"><h2>${title}</h2>${tool('close','close','閉じる')}</div>${html}`;
- if(!modal.open)modal.showModal();modal.scrollTop=0;pause();
+function scrollCue(){
+ const body=modal.querySelector('.dialogBody');
+ body?.classList.toggle('moreBelow',body.scrollHeight-body.clientHeight-body.scrollTop>2);
+}
+const scrollSize=new ResizeObserver(scrollCue);
+function dialog(title,html){hideTip();scrollSize.disconnect();
+ modal.innerHTML=`<div class="dialogtop"><h2>${title}</h2>${tool('close','close','閉じる')}</div><div class="dialogBody"><div class="dialogContent">${html}</div></div>`;
+ if(!modal.open)modal.showModal();
+ const body=modal.querySelector('.dialogBody');
+ body.addEventListener('scroll',scrollCue);scrollSize.observe(body);scrollSize.observe(body.firstElementChild);
+ scrollCue();pause();
 }
 const combinations=['L4・M2・M3','M3・M5・M6','L−1・L0・もう1枚のLOW','M7かH7 と H10','H8・H10','H8・H9'];
 function album(found=book){
@@ -3075,7 +3312,7 @@ function help(){
  <p><b>1</b>山を選んで1枚引く</p>
  <p><b>2</b>21に近いほど強い。超えるとバースト</p>
  <p><b>3</b>いいところで止まる。最後にみんなで公開</p>
- </div><p class="caution">数字や役はゲームのルールで、現実の SNS で炎上や特定が起きる確率ではありません。</p><details class="rulesMore"><summary>くわしい遊び方</summary><h3>山を選んで、投稿しよう！</h3><p>「数字カードだけ」は L・M・H の数字カードで遊ぶよ。最初はLOWとMIDが1枚ずつ。合計が「バズ」だよ。ふつうは21を超えたら BURST（バースト）。そのラウンドの上限を守って最高点をねらおう。失格が決まるのは最後に1人ずつ手札を開く時。途中で超えても、BAN の組ができても、残りの番は自由に遊べるよ。手札が変われば取り返せることもあるよ。</p>
+ </div><details class="rulesMore"><summary>くわしい遊び方</summary><h3>山を選んで、投稿しよう！</h3><p>「数字カードだけ」は L・M・H の数字カードで遊ぶよ。最初はLOWとMIDが1枚ずつ。合計が「バズ」だよ。ふつうは21を超えたら BURST（バースト）。そのラウンドの上限を守って最高点をねらおう。失格が決まるのは最後に1人ずつ手札を開く時。途中で超えても、BAN の組ができても、残りの番は自由に遊べるよ。手札が変われば取り返せることもあるよ。</p>
  <h3>投稿する？　ここで止まる？</h3><p>数字カードの山はLOW（−1〜4）、MID（2〜7）、HIGH（5〜10）。各数字が3枚ずつで、毎回ぜんぶ戻して切るよ。1人3回まで引けるよ。全員が続けて止まるか、引ける人がいなくなったら公開。誰かが引けば、止まった人もまた選べるよ。危険のめやすは、その1枚を引いた直後に上限を超えるか BAN の組がある割合。取り返せる ◯% は、次の1枚ですぐ戻れる割合だよ。めやすを OFF にすると割合は隠れるよ。イベントは残った種類から計算。投稿削除は助かる札を消し、祭りはいちばん助かりやすい山を選ぶよ。紹介は相手の裏と表の札から予想。2倍は次の番なので入れないよ。自分の手札と、削除した札・渡した札・公開された2倍札から計算。相手の伏せ札は使わないよ。「BAN」と出たら、合計ではなく、カードの組み合わせだけが危険な割合だよ。手札をタップすると拡大できるよ。</p>
  <h3>場に出す札は表・手札は裏</h3><p>投稿削除で消した札はすぐ表で場に置こう。リツイート爆増で2倍になった札もみんなに見えるよ。「場を見る」で先手や山の残り、みんなの行動がわかるよ。</p>
  <section class="readGuide"><h3>相手を読む</h3><div>${pic('back-L')+pic('back-M')}${trail([{i:0,a:'H'},{i:0,a:'pass'},{i:0,a:'M'},{i:0,a:'E',event:'delete'}],0)}</div>
@@ -3088,7 +3325,7 @@ function help(){
  <h3>ルールカード</h3><p>「ルールあり」から毎回1枚めくるよ。通常は変化なし。深夜テンションは上限−3、学校行事週は引ける回数＋1、承認欲求MAXは上限＋5。</p>
  <h3>イベントカード</h3><p>「ルール＋イベントあり」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。最後の1回で「リツイート爆増」が出ると、2倍にする札を引けないまま終わることもあるよ。</p>
  ${EVENTS.map(k=>`<div class="entry">${pic('event-'+k)}<div><b>${events[k][0]}</b><small>${events[k][1]}</small></div></div>`).join('')}
- <p>山や札を長押しすると、説明が読めるよ。結果や称号も押してみよう。</p><p>キー操作　矢印で選んで Enter で決定。1・2・3 で山、4 か E でイベント、S かスペースで止まる。Esc で閉じる。演出はタップで短くできるよ。</p>
+ <p>山や札を長押しすると、説明が読めるよ。結果や称号も押してみよう。</p>
  <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）<br>絵には画像生成AI（Google Gemini など）を使いました。</small></p></details>${btn('close','閉じる','sub cancel')}`);
 }
 
@@ -3233,34 +3470,16 @@ function explainRow(i){
  const causes=resultCause(e,h);
  const cards=h.map((c,j)=>{
    const [name,post]=META[base(c)];
-   return btn('explain'+j,pic(c)+'<span>'+name+'<b>'+value(c)+' バズ'+(c.endsWith('*')?'（2倍）':'')+'</b></span>','explainCard'+(causes.has(j)?' cause':bonusCause(e,c)?' bonusCause':''),'aria-label="'+name+' '+post+'"');
+   return btn('explain'+j,pic(c)+'<span>'+nameParts(c).join('<wbr>')+'<b>'+value(c)+' バズ'+(c.endsWith('*')?'<wbr>（2倍）':'')+'</b></span>','explainCard'+(causes.has(j)?' cause':bonusCause(e,c)?' bonusCause':''),'aria-label="'+name+' '+post+'"');
  }).join('');
  const reasons=[...e.bans,...e.buzz].map(b=>'<p><b>'+b.name+(!e.buzz.includes(b)?'':e.disqualified?'（失格なので加点なし）':' ＋6')+'</b>　'+b.reason+'</p>').join('');
  const content=`<div class="explanation"><div class="caseCards">${cards}</div>
  <p id="casePost">札を押すと投稿を読めるよ</p>
- <h3>${h.map(c=>value(c)<0?'(−'+Math.abs(value(c))+')':value(c)).join(' ＋ ')} ＝ ${e.raw} バズ</h3>
+ <h3>${h.map(c=>value(c)<0?'(−'+Math.abs(value(c))+')':value(c)).join(' ＋ ')} ＝ <span>${e.raw} バズ</span></h3>
  <p>上限 ${p.limit}　${e.burst?'BURST! '+overBy(e.raw,p.limit):''}　${e.disqualified?'失格':e.raw+' ＋ 役 '+e.bonus+' ＝ '+e.score+'点'}</p>
  ${reasons}<h3>このラウンドの行動</h3>${trail(g.log,i)}</div>`;
- const side=$('resultDetail');
- if(wideTable.matches&&side){
-   side.innerHTML='<h3>'+esc(p.name)+'の手札</h3>'+content;side.scrollTop=0;
-   document.querySelectorAll('.result .row').forEach((row,j)=>row.setAttribute('aria-pressed',i===j));
- }else dialog(esc(p.name)+'の手札',content);
+ dialog(esc(p.name)+'の手札',content);
 }
-function resultPanel(i){
- if(!$('resultDetail'))$('main').insertAdjacentHTML('beforeend','<aside id="resultDetail" tabindex="0"></aside>');
- explainRow(i);
-}
-wideTable.addEventListener('change',()=>{
- state.pin=null;
- if(!wideTable.matches){
-   $('resultDetail')?.remove();
-   document.querySelectorAll('.row[aria-pressed]').forEach(el=>el.removeAttribute('aria-pressed'));
- }else if(document.querySelector('.result [data-do=next]')){
-   if(modal.querySelector('.explanation'))closeDialog();
-   resultPanel(state.g.result.roundWinner??0);
- }else if($('inspector'))inspectDesk();
-});
 function recordDetails(g,i){
  const rounds=(g.past||[]).slice(0,g.round-1).concat([{log:g.log,seats:g.players}]);
  const s={stops:rounds.filter(r=>r.log?.some(x=>x.i===i&&x.a==='pass')).length,
@@ -3273,7 +3492,7 @@ function honorsFor(g){
  if(!state.preview)save('finished'+g.mode,true);
  const rows=g.players.map((p,i)=>{
    const s=recordDetails(g,i);
-   return `<div>${btn('honor'+i,portrait(p,i===g.winner?4:0)+'<span>'+esc(p.name)+'</span><strong>'+s.title+'　›</strong>','','data-tip="'+s.counts+'。'+s.reason+'"')}</div>`;
+   return `<div>${btn('honor'+i,portrait(p,i===g.winner?4:0)+'<span>'+esc(p.name)+'</span><strong>'+s.title+'　›</strong>','')}</div>`;
  });
  return '<div class="honors">'+rows.join('')+'</div>';
 }
@@ -3287,7 +3506,7 @@ function results(g,upTo,final=false){
  const encore='トロフィーはおあずけ';
  // One card size for every row, set by the longest hand.
  const most=Math.max(2,...rows.map((e,i)=>(e.hand||g.players[i].hand).length));
- $('main').innerHTML=`<div class="result ${g.party?'group':''}" style="--rows:${rows.length}"><h2>${final?esc(title):'手札オープン！'}</h2>
+ $('main').innerHTML=`<div class="result ${g.party?'group':''}" style="--rows:${rows.length}"><h2>${final?esc(title):'手札オープン！'}</h2><div class="resultRows">
  ${rows.map((e,i)=>{
  const p=g.players[i],shown=i<=upTo,h=e.hand||p.hand;
  const causes=final?resultCause(e,h):new Set();
@@ -3295,12 +3514,15 @@ function results(g,upTo,final=false){
  const status=e.bans.length?'<span class="banname" role="img" aria-label="'+spoken(e.bans[0].name)+'">'+e.bans[0].name.replace('BAN','<br>BAN')+'</span>':'<span class="fireLabel" role="img" aria-label="バースト！">BURST!</span>';
  return `<div ${final?'role="button" tabindex="0" data-do="examine'+i+'"':''} class="row ${!final&&shown&&i===upTo?'opening ':''}${highlight?wp?'best':leaders.length?'tied':'burnt':shown&&p.out?'scorched':''}">
  <div class="identity">${portrait(p,final&&i===w?4:shown&&p.out?3:0)}<div class="name">${esc(p.name)}<br>${cups(p.trophies-(final?0:e.change))}</div></div>
- <div class="cards" style="--n:${most}">${final?'<small class="verdict">'+verdict(e,p)+'　›</small>':''}${h.map((c,j)=>`<span class="tile ${causes.has(j)?'cause ':final&&bonusCause(e,c)?'bonusCause ':''}${i===upTo&&!final?'reveal':''}">${pic(shown||c.endsWith('*')?c:'back-'+c[0])}${c.endsWith('*')?'<b class="twice">×2</b>':''}</span>`).join('')}</div>
+ <div class="cards" style="--n:${most}">${final?'<small class="verdict">'+verdict(e,p)+'　<span>くわしく ›</span></small>':''}${h.map((c,j)=>`<span class="tile ${causes.has(j)?'cause ':final&&bonusCause(e,c)?'bonusCause ':''}${i===upTo&&!final?'reveal':''}">${pic(shown||c.endsWith('*')?c:'back-'+c[0])}${c.endsWith('*')?'<b class="twice">×2</b>':''}</span>`).join('')}</div>
  <div id="points${i}" class="points">${!shown?'？':p.out?status:e.score}${shown&&e.bonus&&!p.out?'<small>'+e.raw+'＋役'+e.bonus+'</small>':''}${final&&e.change<0?'<small>−1 枚</small>':''}</div></div>`;
- }).join('')}
+ }).join('')}</div>
  <div class="award">${!final?revealText(g,upTo):!wp?'<div class="encore">'+icon('cup')+encore+'<small>'+(leaders.length?'次こそ単独トップへ！':'次は上限を守って再挑戦！')+'</small></div>':pic('trophy-'+tiers[n],'deal')+'<span>'+praise+'フォロワー'+followers[n]+'！<br>'+['','銀を獲得','金を獲得！ 次は上限−1','ダイヤを獲得'][n]+'</span>'}</div>
  ${final?btn('next',g.winner===null?'次のラウンド':'優勝を見る','primary'):''}</div>`;
- if(final&&wideTable.matches)resultPanel(w??0);
+ if(!final){
+   const open=document.querySelector('.resultRows .opening');
+   if(open)open.parentNode.scrollTop=open.offsetTop-open.parentNode.offsetTop+open.offsetHeight-open.parentNode.clientHeight;
+ }
  if(final)tell(title+' '+praise+(wp?'フォロワー'+followers[n]:encore));
 }
 function titleFor(s){
@@ -3323,8 +3545,8 @@ function champion(){
  const honors=honorsFor(g);
  $('main').innerHTML=`<div class="scene champ ${g.party?'group':''}"><h2>${esc(w.name)}が優勝！</h2><div class="combo win">${tiers.slice(1).map(t=>pic('trophy-'+t,'deal')).join('')}</div><b>${human?'フォロワー1000万人！':g.party?'CPU の勝ち！':'あなたは、あと'+(3-g.players[0].trophies)+'枚だった！'}</b>${honors}${suggest(g)}
  <p>${modes[g.mode]}　${levelText(g)}　${g.round}ラウンド${g.party?'':'　停止 '+s.stops+'回　失格 '+s.fires+'回'}</p>
- ${up?btn('up','つよさを上げて、もう1回','primary'):''}
- ${btn('again',icon('play')+'もう1回',up?'sub':'primary')}<div class="links">${btn('share','結果を共有')+btn('home','タイトルへ')}</div><small id="shared">本物の SNS では、投稿の前に、ひと呼吸。</small></div>`;
+ ${btn('again',icon('play')+'もう1回','primary')}${up?btn('up','相手をつよくして、もう1回','sub'):''}
+ <div class="links">${btn('share','結果を共有')+btn('home','タイトルへ')}</div><small id="shared">本物の SNS では、投稿の前に、ひと呼吸。</small></div>`;
  tell($('main').innerText);
  if(human){sfx('win');scatter('confetti',70)}else{note(523,.2);note(392,.32,'triangle',.18,.18)}
 }
@@ -3426,7 +3648,7 @@ function* match(g){
  while(g.winner===null){
    state.tutorial=g.round===0&&!state.seen;
    startRound(g,state.tutorial?0:null);g.recovered=[];
-   state.message='';state.publicLog='';state.sharedCards=[];state.tips=new Set();
+   state.message='';state.publicLog='';state.sharedCards=[];
    for(const p of g.players)Object.assign(p,{sent:[],mail:null,held:false,stopped:false});
    const shownPass=new Set();
    nav(g);$('main').innerHTML='';
@@ -3442,7 +3664,6 @@ function* match(g){
      if(human){
        state.phase='input';board();tell(me.name+'の番。'+before.raw+'バズ。上限'+me.limit+'。'+(before.burst?overBy(before.raw,me.limit)+'。':'')+(g.pending?g.pending.kind==='reply'?'もう1枚引こう':'消す手札を選ぼう':'山を選んで投稿'));
        a=yield 'input';
-       if(state.tutorial&&!g.pending&&!me.rt)state.tips.add(i+':'+me.draws);
        if(!g.pending)me.held=a==='pass'&&before.raw>=me.limit-4;
      }else{
        a=cpuChoose(cpuView(g,i),g.rng);
@@ -3613,8 +3834,9 @@ addEventListener('resize',()=>{
  width=innerWidth;if(state.phase==='input'&&!state.preview&&!modal.open&&!net.active)board();
 });
 reduced.addEventListener?.('change',()=>{if(reduced.matches){parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}});
-modal.addEventListener('close',()=>{hideTip();if(!modal.open)modal.replaceChildren();pause()});
-function closeDialog(){hideTip();modal.close();modal.replaceChildren()}
+function clearDialog(){scrollSize.disconnect();modal.replaceChildren()}
+modal.addEventListener('close',()=>{hideTip();if(!modal.open)clearDialog();pause()});
+function closeDialog(){hideTip();modal.close();clearDialog()}
 addEventListener('pagehide',coverHand);
 // One same-document entry for an active match. Reloading never arms a fresh local game.
 let backArmed=false,returningHome=false;
@@ -3684,7 +3906,7 @@ function act(a){hideTip();
    if(modal.open||state.phase!=='input'||state.g?.pending?.kind!=='delete')return;
    if(confirm)a='del'+state.selectedDel;
    if(!legalActions(state.g).includes(a))return;
-   if(select){if(wideTable.matches)inspectDesk(a,true);state.selectedDel=+a.slice(3);markDeletion();return}
+   if(select){state.selectedDel=+a.slice(3);markDeletion();return}
  }
  if(/^examine[0-3]$/.test(a)){explainRow(+a.at(-1));return}
  if(/^explain\d+$/.test(a)&&$('casePost')){
@@ -3694,19 +3916,20 @@ function act(a){hideTip();
    const i=+a.at(-1),g=state.g,s=recordDetails(g,i);
    dialog(esc(g.players[i].name)+'の称号','<h3>'+s.title+'</h3><p>'+s.counts+'</p><p>'+s.reason+'</p>');return
  }
- if(/^face[0-4]$/.test(a)){nickValues();picker(+a.at(-1));return}
+ if(/^avatar[0-4]$/.test(a)){nickValues();picker(+a.at(-1));return}
  if(/^badge[0-4]-\d+$/.test(a)){
-   const [slot,n]=a.slice(5).split('-').map(Number);save('badge'+slot,badges[slot]=n);
+   const [slot,n]=a.slice(5).split('-').map(Number);if(!availableFaces.includes(n))return;
+   if(slot<4)badgeOverrides[slot]=drafts[slot];
+   save('badge'+slot,badges[slot]=n);
    closeDialog();setup();return;
  }
  if(a==='rule'&&state.g){fieldInfo();return}
- if(/^(read|view)\d+$/.test(a)&&$('inspector')&&wideTable.matches){
-    inspectDesk(a,true);return;
- }
  if(/^record[0-3]$/.test(a)&&state.g){playerRecord(+a.at(-1));return}
  if(netAct(a))return;
  if(a==='sound'){
    sound=!sound;save('sound',sound);$('audio').innerHTML=icon(sound?'sound':'mute');$('audio').setAttribute('aria-pressed',sound);pause();
+   const audio=$('audio');audio.dataset.status=sound?'音 ON':'音 OFF';tell(audio.dataset.status);
+   clearTimeout(state.soundTimer);state.soundTimer=setTimeout(()=>delete audio.dataset.status,950);
    if(sound){audioStart();note(680)}return;
  }
  if(a==='close'){closeDialog();return}
@@ -3727,10 +3950,9 @@ function act(a){hideTip();
      if(a==='cpu')addCPU=!addCPU;else humans=+a[1]+2;
      setup(nickValues());return;
    }
-   if(/^swap[012]$/.test(a)){swapSeat(+a.at(-1));setup(nickValues());return}
-   if(/^[nml][012]$/.test(a)){
+   if(/^seat[012]-[012]$/.test(a)){pickCPU(a);return}
+   if(/^[nm][012]$/.test(a)){
      if(a[0]==='n')save('count',count=+a[1]+2);
-     else if(a[0]==='l')chooseCast(+a[1]);
      else save('mode',mode=+a[1]);
      if(a[0]==='m')settings();else setup(nickValues());note(500+90*Number(a[1]));
    }
@@ -3776,50 +3998,10 @@ document.addEventListener('click',e=>{
  else if(!modal.open&&['busy','notice'].includes(state.phase)&&!e.target.closest('header'))act('skip');
 });
 document.addEventListener('keydown',e=>{
- if(e.repeat){if([' ','Enter','1','2','3','4','e','E','s','S'].includes(e.key))e.preventDefault();return}
- if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
- const key=e.key,el=document.activeElement;
- if(key==='Escape'){
-   hideTip();
-   if(document.querySelector('dialog[open]'))return;
-   if(state.pin&&$('inspector')){state.pin=null;inspectDesk();e.preventDefault();return}
-   if($('resultDetail')&&el?.closest('#resultDetail,.row')&&document.querySelector('.row[aria-pressed=true]')){document.querySelector('.row[aria-pressed=true]').focus();e.preventDefault();return}
-   e.preventDefault();if(document.querySelector('.ruleWait'))act('gotRule');
-   else if(state.g)act('quit');else if(net.active)act('netBack');
-   return;
- }
- if(el?.matches('input,textarea'))return;
- if(key.startsWith('Arrow')){
-   if(el?.matches('#inspector,#resultDetail,.stockPanel')&&['ArrowDown','ArrowUp'].includes(key))return;
-   if(state.phase==='input'&&!document.querySelector('dialog[open],#backQuestion,#coverHand,.ruleWait')&&!$('fx').children.length){
-     const cards=[...document.querySelectorAll('.hand .card:enabled')],piles=[...document.querySelectorAll('.piles .pile:enabled,.actions button:enabled,.deletePick button:enabled')];
-     const from=cards.includes(el)?cards:piles,other=from===cards?piles:cards;
-     let group=from,index=from.indexOf(el);
-     if(index<0){group=piles.length?piles:cards;index=0}
-     else if((key==='ArrowUp'||key==='ArrowDown')&&other.length){group=other;index=Math.min(index,other.length-1)}
-     else index=(index+(key==='ArrowLeft'||key==='ArrowUp'?-1:1)+group.length)%group.length;
-     if(group[index]){e.preventDefault();group[index].focus({preventScroll:true});return}
-   }
-   const root=$('backQuestion')||$('coverHand')||(modal.open&&modal)||document.querySelector('.ruleWait')||($('fx').querySelector('button')&&$('fx'))||$('app');
-   const opts=[...root.querySelectorAll('button:enabled,summary,[role=button][tabindex]')].filter(b=>b.getClientRects().length&&b.checkVisibility({visibilityProperty:true}));
-   if(!opts.length)return;
-   e.preventDefault();
-   const dir=['ArrowRight','ArrowDown'].includes(key)?1:-1;
-   opts[opts.includes(el)?(opts.indexOf(el)+dir+opts.length)%opts.length:0].focus();return;
- }
- if((key==='Enter'||key===' ')&&el?.matches('[role=button]')){e.preventDefault();el.click();return}
- if(document.querySelector('dialog[open]'))return;
- // Places to read keep their own keys: Space scrolls or unfolds there, and never plays a move.
- if((key==='Enter'||key===' ')&&el?.matches('[tabindex="0"]:not(button),summary,a,input,textarea,select'))return;
- if(key==='Enter'&&!el?.matches('button,summary')){
-   const b=document.querySelector('#backQuestion [data-do=backContinue],#coverHand [data-do=uncover]')||document.querySelector('.ruleWait button,#fx [data-do=ok],button[data-do=next],button[data-do=show],button[data-do=hide],button[data-do=confirmDel],button[data-do=start]');
-   if(b){e.preventDefault();b.click()}else if(state.phase==='busy'){e.preventDefault();act('skip')}
-   return;
- }
- // After its pile ran out the board itself has the focus: a repeated Space must do nothing at all.
- if(key===' '&&(el?.closest('button')||el===$('board')))return;
- const a={'1':'L','2':'M','3':'H','4':'E',e:'E',E:'E',' ':'pass',s:'pass',S:'pass'}[key];
- if(a&&state.phase==='input'&&!$('fx').children.length&&!document.querySelector('.ruleWait')&&document.querySelector('[data-do="'+a+'"]:enabled')){e.preventDefault();act(a)}
+ if(e.key==='Escape')hideTip();
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ if(e.repeat&&e.target.closest?.('button,[role=button]')){e.preventDefault();return}
+ if(e.target.matches('[role=button]')){e.preventDefault();e.target.click()}
 });
 
 /* ONLINE-BEGIN */
@@ -3881,7 +4063,7 @@ function netExit(local=false){
 function netPanel(html,cls=''){
  net.ruleRound=null;net.eventHint=null;
  reset();party=false;net.active=true;state.phase='network';
- $('app').className='';$('brand').innerHTML=icon('bolt')+'つないで';
+ $('app').className='';$('brand').innerHTML=icon('bolt')+'ネット対戦';
  $('nav').innerHTML=btn('netBack',net.seat?'部屋を出る':'タイトルへ','txt');
  $('main').innerHTML=`<div class="netbox ${cls}">${html}</div>`;
 }
@@ -3896,7 +4078,7 @@ function netMenu(){
 function matchPick(){
  net.match=true;
  netPanel(`<h1>だれかと</h1><p class="minor">「ルール＋イベントあり」で2〜4人。<br>好きな名前を押すと、相手をさがすよ。</p>
- <div class="choices nameset">${onlineNames.map((name,i)=>btn('find'+i,mascot(i)+name,'choice')).join('')}</div>
+ <div class="choices nameset">${availableFaces.map(i=>btn('find'+i,mascot(i)+onlineNames[i],'choice')).join('')}</div>
  <p class="minor">同じ名前の人がいたら、別の名前に変わるよ。</p>
  <p class="parents">おうちの方へ：名前もスタンプも、決まった物から選ぶだけです。文字や写真は送れません。</p>`,'pickMatch');
 }
@@ -3946,10 +4128,11 @@ function friendMenu(){
 }
 function netPick(make,error=''){
  net.match=false;net.make=make;
+ if(!availableFaces.includes(net.name))net.name=0;
  netPanel(`<h1>${make?'部屋を作る':'部屋に入る'}</h1>
  ${make?'':`<input id="roomNumber" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="部屋の番号（6けた）" aria-label="部屋の番号" value="${esc(net.code)}">`}
  <p class="minor">名前を選んでね。知っている人とだけ遊ぼう</p>
- <div class="choices nameset">${onlineNames.map((name,i)=>btn('nick'+i,mascot(i)+name,'choice',`aria-pressed="${net.name===i}"`)).join('')}</div>
+ <div class="choices nameset">${availableFaces.map(i=>btn('nick'+i,mascot(i)+onlineNames[i],'choice',`aria-pressed="${net.name===i}"`)).join('')}</div>
  ${!make?'<small>選んだ名前とゲームの進み具合を通信するよ。<br>本名・連絡先は不要。部屋は終わると消えるよ。</small>':''}
  <p id="netError" class="warning" role="alert">${error}${error?btn('localGame','1台を回して遊ぶ','backToParty'):''}</p>
  ${btn('connect',make?'この名前で作る':'この名前で入る','primary')}`);
@@ -3958,7 +4141,7 @@ function netFailure(code){
  netStop();
  if(!['busy','lost'].includes(code))remember(null);
  if(code==='name'||code==='missing')return netPick(false,netErrors[code]);
- netPanel(`<h1>つないで遊ぶ</h1><p class="warning">${netErrors[code]||netErrors.lost}</p>
+ netPanel(`<h1>ネット対戦</h1><p class="warning">${netErrors[code]||netErrors.lost}</p>
  ${btn(code==='version'?'refresh':net.seat?'resume':'netMenu',code==='version'?'読み込み直す':net.seat?'つなぎ直す':'部屋を選び直す','primary')}
  ${btn('localGame','1台を回して遊ぶ','sub')}`);
 }
@@ -3987,7 +4170,7 @@ function netLobby(v){
  <div class="friendList">${v.seats.map((s,i)=>`<div>${mascot(s.name)}${onlineNames[s.name]}${s.off?'<small>切断中</small>':i===v.me?'<small>自分</small>':i===v.host?'<small>親</small>':''}${host&&i!==v.me?btn('kick'+i,'外す'):''}</div>`).join('')}</div>
  ${host?`<div class="picks">${pick('mode','あそび方',modes.map((s,i)=>modeLabel(i)))}<small class="modeNote">${notes[net.mode]}</small>
  ${n<4?pick('cpu','CPU',['なし','＋1人','＋2人'].slice(0,Math.min(2,4-n)+1)):''}
- ${net.cpu?castPicker(net.cpu,true):''}</div>
+ ${net.cpu?castPicker(net.cpu):''}</div>
  ${btn('begin',can?'始める':n<2?'あと1人待とう':'つなぎ直しを待とう','primary',can?'':'disabled')}`:'<p class="warning">みんながそろうまで待とう！</p>'}`,'lobby');
  document.querySelector('.netbox.lobby').scrollTop=scroll;
  lobbyTime();
@@ -4004,7 +4187,7 @@ function reconnect(){
 }
 function netConnect(){
  netStop();
- if(!net.seat)netPanel('<h1>つないでいます…</h1>');
+ if(!net.seat)netPanel('<h1>接続中…</h1>');
  let ws;
  const route=net.match?(net.seat?'resume/'+net.seat.code:searchRoute()):net.seat?.code||(net.make?'new':net.code);
  try{ws=net.ws=new WebSocket(onlineServer+'/'+route)}
@@ -4220,7 +4403,7 @@ function netRender(v,old){
  p.sent=net.sentCards||[];
  p.known=[...p.sent.map(x=>x.c),...discards(g),...g.players.flatMap((q,i)=>i===me?[]:q.hand.filter(c=>c.endsWith('*')))];
  state.viewer=me;state.tutorial=false;state.phase=mine?'input':'network';
- state.message=playing?g.players[g.turn].name+'が考え中…':'手札を公開するよ！';
+ 
  if(playing||phase==='hold'){
    board(fresh&&!m);
    const minePass=document.querySelector('[data-do=pass]');
@@ -4240,7 +4423,8 @@ function netRender(v,old){
        setTimeout(()=>{line.classList.remove('stamped');line.textContent=line.dataset.line},stamp.end-Date.now());
      }
    }
-   const handNote=document.querySelector('.handnote'),news=handNote.classList.contains('warningHand')?document.createElement('span'):handNote,off=seats.find(s=>s.off&&!s.left);
+   const handNote=document.querySelector('.handnote'),off=seats.find(s=>s.off&&!s.left);
+   const news=off&&!handNote.classList.contains('warningHand')?handNote:document.createElement('span');
    if(seats[me].sleep){
      const wake=document.createElement('button');wake.className='wakeSeat';wake.dataset.do='wake';wake.textContent='おやすみ中　タップで戻る';
      $('board').append(wake);
@@ -4350,8 +4534,7 @@ function netAct(a){
  else if(a==='resume')netConnect();
  else if(a==='refresh')location.reload();
  else if(a==='invite')sendLink();
- else if(/^level[012]$/.test(a)){chooseCast(+a.at(-1));netLobby(v)}
- else if(/^swap[01]$/.test(a)){swapSeat(+a.at(-1));netLobby(v)}
+ else if(/^seat[01]-[012]$/.test(a))pickCPU(a);
  else if(/^(cpu|mode)\d$/.test(a)){
    net[a.slice(0,-1)]=+a.at(-1);if(a.startsWith('mode'))save('friendMode',net.mode);netLobby(v);
    if(a.startsWith('cpu'))document.querySelector('.lobby>.primary')?.scrollIntoView({block:'nearest'});
@@ -4415,7 +4598,7 @@ function preview(key){
  if(key==='book'){album(new Set([BUZZ[0][0],BAN[1][0]]));return}
  state.g=createGame(['open5','open7','tie','out','watch','many','remove'].includes(key)?4:3,Math.random,2);
  const g=state.g,p=g.players[0];startRound(g,0);p.hand=['L2','M3'];
- state.stats={fires:1,stops:5};state.tips=new Set();state.tutorial=key==='deal';state.phase='input';
+ state.stats={fires:1,stops:5};state.tutorial=key==='deal';state.phase='input';
 
  if(['open5','open7','tie','out'].includes(key)){
    const hands=[['L4','M2','M3','L1','H5'],['L1','M4','M5','M6','H5'],['L0','M7','H10','L1','L0'],['L1','M2','H5*','M3','L2']];

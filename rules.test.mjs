@@ -235,6 +235,19 @@ test('リプライ祭りの順は2番目からでも全員に回り、削除は�
  assert.equal(g.turn,2);R.advance(g,'E');assert.equal(g.turn,2);
  const c=g.players[2].hand[1];assert.equal(R.advance(g,'del1').removed,c);assert.equal(g.turn,3);
 });
+test('公開結果の説明と履歴で、倍札・複合役・同時のBANとバーストの内訳が一致',()=>{
+ const g=R.createGame(2,seedRand(120),2);R.startRound(g,0);
+ g.players[0].hand=['L4','M2*','M3','M5','M6'];
+ g.players[1].hand=['H10','M7','H8'];
+ const {rows:[a,b]}=R.roundEnd(g);
+ assert.equal(a.raw,22);assert.equal(a.buzz.length,2);assert.equal(a.bonus,12);
+ assert.ok(a.burst&&b.burst);assert.equal(b.bans.length,2);
+ for(const [i,p] of g.past[0].seats.entries()){
+   const v=e(p.hand,p.limit);
+   assert.equal(p.out,v.disqualified);assert.equal(p.score,v.score);
+   assert.equal(v.raw,g.result.rows[i].raw);
+ }
+});
 console.log('TOTAL',tests,'PASS');
 // Exact rational enumeration: numbers of physical remaining copies are integer
 // weights. For F choose max expected score; ties choose lower failure, then stop,

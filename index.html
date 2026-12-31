@@ -15,7 +15,8 @@
 @font-face{font-family:z;src:url(fonts/zen.woff2);font-display:swap}
 :root{--ink:#060920;--cyan:#48e9ff;--gold:#ffdf37;--pink:#ff4278;--heat:#1b62df;--hot:#4be9ff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#080d25;color:white;font:16px/1.45 z,sans-serif;text-align:center;overflow:hidden;user-select:none}
+body{margin:0;background:#080d25;color:white;font:16px/1.45 z,sans-serif;text-align:center;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{overscroll-behavior:none;touch-action:manipulation}input,textarea{-webkit-user-select:text;user-select:text}
 h1,h2,h3,p{margin:0}strong,b,h1,h2,h3{font-weight:400;font-family:d,sans-serif}
 button{display:inline-flex;justify-content:center;align-items:center;gap:7px;position:relative;background:none;color:inherit;border:0;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;min-width:44px;padding:0;transition:transform .14s,filter .14s}
 button:disabled{cursor:default}button:enabled:active{transform:translateY(3px) scale(.97)}
@@ -3220,7 +3221,7 @@ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
 document.addEventListener('pointerdown',e=>{
  heldItem=null;clearTimeout(holdTip);const el=tipTarget(e);
  if(el&&e.pointerType!=='mouse'){
-   showTip(el,true);holdTip=setTimeout(()=>{heldItem=el},380);
+   showTip(el,true);holdTip=setTimeout(()=>{heldItem=el},500);
  }
 });
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{

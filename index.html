@@ -112,7 +112,7 @@ header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);he
 .buzzTag{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-8deg;z-index:2;padding:.28em .42em;border-radius:.45em;white-space:nowrap;text-align:center;color:#3a1800;background:linear-gradient(#fff27a,#ffb300);border:2px solid #fff;box-shadow:0 2px 0 #7a3d00,0 0 14px #ffd23c;font:clamp(13px,2.1dvh,20px)/1.08 r;animation:buzzTag 1.1s ease-in-out infinite}
 @keyframes buzzTag{50%{scale:1.08}}
 .handnote .chance{color:#ffe35a!important}
-.cups i path{fill:currentColor}.cups>svg{opacity:.5}
+.cups i{display:flex}.cups i path{fill:currentColor}.cups>svg{opacity:.5}
 .backs{display:flex;justify-content:center;padding-left:9px}.backs img{height:clamp(28px,5dvh,60px);margin-left:-9px;box-shadow:0 0 0 1px var(--ink)}
 .active .face{filter:drop-shadow(0 0 6px #ffe44c)}
 .active .speech{background:#ffdf37}.out .face{filter:grayscale(.8)}.out .speech{background:#ff7394}
@@ -155,8 +155,7 @@ header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);he
 .jumbo{height:min(47dvh,78vw,550px);aspect-ratio:480/684;perspective:1200px;position:relative}
 .flip{position:absolute;inset:0;transform-style:preserve-3d}
 .flip.open{transform:rotateY(180deg);animation:turnOver .6s}
-.flip.tense:not(.open){animation:thump .56s ease-out infinite}
-@keyframes thump{16%{scale:var(--thump)}34%{scale:.99}48%{scale:calc(var(--thump) - .02)}70%{scale:1}}
+.beatDot{opacity:0}.beatDot.on{opacity:1}
 .jumbo~*{position:relative;z-index:1}
 .jumbo~p,.ruleWait p{white-space:pre-line;text-align:center}
 .scene:has(.flip.open)>:is(h2,p){animation:turnText .6s}
@@ -235,7 +234,6 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
  /* Turning a card over is the game itself. Keep it, without the lunge, when the system asks for less motion. */
  .flip.open{animation:turnFlat .6s var(--wait,0s) backwards!important}
- .flip.tense:not(.open){animation:thump .56s ease-out infinite!important}
  .scene:has(.flip.open)>:is(h2,p){animation:turnText .6s!important}
  .reveal{animation:reveal .4s backwards!important}
  .fast :is(.flip.open,.scene:has(.flip.open)>:is(h2,p),.reveal){animation-duration:.2s!important}}
@@ -953,7 +951,6 @@ details summary{cursor:pointer;min-height:44px}
  .pickMatch .choice{height:40px}
 }
 /* Short rules, seat notices and confirmation when navigating away. */
-.longGame{font:14px/1.35 r;width:4.3em;word-break:keep-all;color:#ffdf67;align-self:center;text-wrap:balance}
 #marginText{font-variant-numeric:tabular-nums}
 .lobbyInfo{display:flex;align-items:center;justify-content:center;gap:4px 9px;flex-wrap:wrap}
 .lobbyInfo b{font:14px r;color:#ffdf67}
@@ -1053,7 +1050,12 @@ details summary{cursor:pointer;min-height:44px}
 .explanation .trail{margin-top:10px}
 .honors>div{padding:0}
 .honors button{width:100%;min-height:44px;justify-content:start;gap:6px;font:inherit;text-align:left;padding:2px 8px}
-.honors strong{color:#fff097}
+.honors strong{color:#fff097;font-size:min(1em,max(13px,3.9vw))}
+.phrase{display:inline-block}
+.honors .place{flex:none;width:2.1em;font:inherit;color:#bfe9ff;text-align:right}
+.honors .who{display:grid;gap:1px;line-height:1.1;flex:none}.honors .cups{justify-content:start;font-size:11px}
+.honors .first button{background:linear-gradient(90deg,#6b4a00c9,#2c2358c9);box-shadow:inset 0 0 0 2px #ffcf3f;border-radius:10px}.honors .first .place{color:#ffe14d}
+@media(max-width:340px){.honors button{gap:4px;padding:2px 5px}.honors .who,.honors strong{font-size:12px}.honors .place{width:1.9em}}
 .suggest{color:var(--cyan);font:clamp(13px,1.9dvh,20px) r}
 .scene.champ{gap:clamp(4px,1dvh,12px)}
 .scene.champ .combo.win img{height:min(19dvh,30vw)}
@@ -1175,7 +1177,7 @@ details summary{cursor:pointer;min-height:44px}
  #board .rival .who .cups{position:absolute;left:12px;bottom:9px;display:inline-flex}
  #board .rivals .rival .speech{grid-area:2/2;justify-self:start;align-self:start;max-width:100%;padding:0;text-align:left;white-space:normal;background:none;border:none;color:#b1faff;font:16px/1.15 r}
  #board .rival .speech:before{display:none}
- #board .rivals .rival .speech:is(.talking,.stamped){grid-area:2/2/4/4;position:absolute;z-index:2;left:0;bottom:0;border-radius:10px;padding:5px 9px;background:#131c46;color:#fff485}
+ #board .rivals .rival .speech:is(.talking,.stamped){align-self:center;border-radius:10px;padding:2px 9px;background:#131c46;color:#fff485}
  #board .rival .mini{grid-area:3/2/4/4;height:24px;justify-content:flex-start}
  #board .mini .chip{font-size:15px}
  #board .dock{display:contents}
@@ -1346,7 +1348,7 @@ details summary{cursor:pointer;min-height:44px}
  #board{grid-template-rows:19% 13% 27% 41%}
  #board .handarea{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:3px;padding:4px 0}
  #board .hand{container-type:size;height:100%}
- #board .rivals .rival{height:96%;gap:1px;padding:1px 3px;grid-template-rows:22px minmax(0,1fr) 15px 19px;align-content:center}
+ #board .rivals .rival{height:96%;gap:1px;padding:1px 3px;grid-template-rows:27px minmax(0,1fr) 15px 19px;align-content:center}
  #board .rival .portrait{width:22px}
  #board .rival .suit{height:100%;max-height:40px;aspect-ratio:auto}
  #board .rival .suits{height:100%;min-height:0;align-items:center}
@@ -1403,7 +1405,8 @@ details summary{cursor:pointer;min-height:44px}
  .lobby .choice[data-do^=mode]{height:59px}
  .netbox.lobby>.primary{height:44px}
  .lobby .invite svg{width:100px}
- #board .rival{height:96%;gap:0;grid-template-rows:21px minmax(0,1fr) 15px 19px;align-content:center}
+ #board .rival{height:96%;gap:0;grid-template-rows:27px minmax(0,1fr) 14px 17px;align-content:center}
+ #board .rival .speech.talking{line-height:1}
  #board .rival .portrait{width:20px}
  #board .rival .suit{height:100%;aspect-ratio:auto;max-height:36px}
  #board .rival .suits{height:100%;min-height:0}
@@ -2856,7 +2859,6 @@ function setup(names=drafts){
  <div class="setupSide"><div class="formats">${['ひとりで','みんなで'].map((t,i)=>btn(i?'party':'solo',icon(i?'people':'pad')+'<span>'+t+'<small>'+(i?'1台を回して':'CPUと')+'</small></span>','choice','aria-pressed="'+(party===!!i)+'"')).join('')}</div>
  <div class="seats">${chooseRow(party?'h':'n',party?'人の数':'対戦人数',[2,3,4].map(n=>'<b>'+n+'</b>人'))}
 
- ${party&&humans===4?'<small class="longGame">4人は<wbr>長めだよ</small>':''}
  ${party&&humans<4?btn('cpu',(addCPU?'✓ ':'＋ ')+'CPU 1人','choice','aria-pressed="'+addCPU+'"'):''}</div>
  ${party?'':`<div class="selfRow"><span>あなた</span>${faceButton(4)}</div>`}
  ${party?`<section class="names"><p>本名ではなく、ニックネームでね <small>（6文字まで）</small></p><div class="nicks">${Array.from({length:humans},(_,i)=>`<label>${faceButton(i,names[i]||'')}<input autocomplete="off" spellcheck="false" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}" value="${esc(names[i]||'')}"></label>`).join('')}</div></section>`:''}
@@ -3357,14 +3359,14 @@ function help(){
  <p><b>1</b>山を選んで1枚引く</p>
  <p><b>2</b>21に近いほど強い。超えるとバースト</p>
  <p><b>3</b>いいところで止まる。最後にみんなで公開</p>
- </div><details class="rulesMore"><summary>くわしい遊び方</summary>${helpList('流れ',['最初に LOW と MID を1枚ずつ','自分の番に、1枚引くか止まる','引けるのは1人3回まで','止まっても、また引ける','全員が終わったら公開','21以下で、いちばん高い人が勝ち','勝つとトロフィー（同点はなし）','トロフィー3枚で優勝','2枚の間は、上限が1下がる'])}
+ </div><details class="rulesMore"><summary>くわしい遊び方</summary>${helpList('流れ',['最初に LOW と MID を1枚ずつ','自分の番に、1枚引くか止まる','引けるのは1人3回まで','止まっても、また引ける','全員が終わったら公開','21以下で、いちばん高い人が勝ち','勝つとトロフィー（同点はなし）','トロフィー2枚の人は、上限が1下がる','トロフィー3枚で優勝'])}
  ${helpList('数字カードの山',TYPES.map(k=>'<b>'+labels[k]+'</b>'+ranges[k]))}
  ${helpList('失格と役',['<b>BURST</b>上限を超えた','<b>BAN</b>まずい組み合わせ','どちらも失格。トロフィー1枚を失う','公開までは、まだ取り返せる','<b>BUZZ</b>いい組み合わせ。＋6点'])}
  ${btn('book',icon('book')+'役の図鑑','sub')}
  ${helpList('ルールカード','毎ラウンド1枚めくる',RULES.map(r=>'<b>'+r.name+'</b>'+(r.delta?'上限が'+(21+r.delta)+'に'+(r.delta<0?'下がる':'上がる'):r.draws>3?r.draws+'回まで引ける':'変化なし')))}
  ${helpList('イベントカード','引く代わりに使う。1ラウンドに1人1回',[['delete','手札を1枚捨てる'],['rt','次の1枚が2倍（みんなに見せる）'],['influencer','1位の人から、ランダムに1枚もらう'],['reply','全員が1枚ずつ引く']].map(([k,s])=>'<b class="line">'+events[k][0]+'</b>'+s))}
  ${helpList('相手を読む',['裏の色で、引いた山が分かる','相手を押すと、引いた順番が見える'])}
- ${helpList('画面の見方',['<b class="line">危険 ◯%</b>次の1枚で失格になる割合','<b class="line">取り返せる ◯%</b>次の1枚で失格から戻れる割合'])}
+ ${helpList('画面の見方',['<b class="line">危険 ◯%</b>次の1枚で失格になる割合','<b class="line">取り返せる ◯%</b>次の1枚で失格から戻れる割合','<b class="line">BUZZ ◯%</b>次の1枚で BUZZ になる割合'])}
  ${helpList('1台を回す時',['自分の番だけ「見る」を押す','終わったら「ふせて、つぎの人へ」'])}
  <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）</small></p></details>${btn('close','閉じる','sub cancel')}`);
 }
@@ -3436,7 +3438,7 @@ function flipScene(card,title,text,back='rule',riskValue=0){
  $('fx').style.background='rgba(2,5,21,'+(.87+.12*riskValue)+')';sfx('draw');
 }
 function turnCard(title,text){
- const f=$('fx');f.querySelector('.flip').classList.add('open');f.querySelector('h2').textContent=title;f.querySelector('p').textContent=text;tell(title+'、'+text);sfx('flip');
+ const f=$('fx');f.querySelector('.flip').classList.add('open');f.querySelector('h2').textContent=title;f.querySelector('p').innerHTML=phrases(esc(text));tell(title+'、'+text);sfx('flip');
 }
 function* specialCard(k,i=0){
  const g=state.g,rule=!k;
@@ -3519,19 +3521,142 @@ function explainRow(i){
  ${reasons}<h3>このラウンドの行動</h3>${trail(g.log,i)}</div>`;
  dialog(esc(p.name)+'の手札',content);
 }
-function recordDetails(g,i){
- const rounds=(g.past||[]).slice(0,g.round-1).concat([{log:g.log,seats:g.players}]);
- const s={stops:rounds.filter(r=>r.log?.some(x=>x.i===i&&x.a==='pass')).length,
-   fires:rounds.filter(r=>r.seats[i]?.out).length};
- const title=titleFor(s);
- const reason=s.fires>=3?'失格が3回以上。何度も挑戦したね！':s.stops>=3?'止まったラウンドが3回以上。引き際を考えて遊んだね。':!s.fires?'失格は一度もなし。最後まで上限と BAN をかわしたね。':'失格は1〜2回、止まったのは2ラウンド以下。いろんな投稿に挑戦したね。';
- return {title,reason,counts:`止まったラウンド ${s.stops}回　失格 ${s.fires}回`};
+// Everything here is read from the finished rounds, so every phone in a network match gives the same titles.
+function titleFacts(g,i){
+ const now={rule:{delta:g.rule.delta,draws:g.rule.draws},log:g.log||[],seats:g.players.map((p,k)=>({hand:p.hand,out:p.out,limit:p.limit,score:g.result?.rows[k]?.score??0,change:g.result?.rows[k]?.change??0,trophies:p.trophies}))};
+ const rounds=(g.past||[]).slice(0,g.round-1).concat([now]).filter(r=>r.seats?.[i]);
+ const f={n:rounds.length,win:g.winner===i,wins:0,fires:0,bursts:0,over:0,overOne:0,bans:{},buzz:{},stops:0,draws:0,L:0,M:0,H:0,idle:0,again:0,lost:0,lostFrom2:0,
+  exact:0,near:0,oneShort:0,ties:0,alone:0,low:null,top:0,topAll:0,hand:0,events:{},saved:'',small:'',big:'',hot:'',hit:'',took:0,empty:0,given:0,cards:{},behind:false,had2:null,best:0};
+ rounds.forEach((r,k)=>{
+  const s=r.seats[i],raw=s.hand.reduce((a,c)=>a+value(c),0),e=evaluate(s.hand,s.limit),own=r.log.filter(x=>x.i===i),scores=r.seats.map(x=>x.out?-1:x.score),top=Math.max(...scores);
+  const drew=own.filter(x=>TYPES.includes(x.a)),first=own.findIndex(x=>x.a==='pass');
+  f.draws+=drew.length;for(const t of TYPES)f[t]+=drew.filter(x=>x.a===t).length;
+  if(first>=0)f.stops++;
+  if(!drew.length&&!own.some(x=>x.event))f.idle++;
+  if(first>=0&&own.slice(first).some(x=>TYPES.includes(x.a)&&!x.forced))f.again++;
+  f.hand=Math.max(f.hand,s.hand.length);
+  for(const c of s.hand)f.cards[base(c)]=(f.cards[base(c)]||0)+1;
+  f.topAll=Math.max(f.topAll,top);
+  if(s.out){
+   f.fires++;if(e.burst){f.bursts++;f.over=Math.max(f.over,raw-s.limit);f.overOne+=raw-s.limit===1}
+   for(const b of e.bans)f.bans[b.name]=(f.bans[b.name]||0)+1;
+  }else{
+   f.top=Math.max(f.top,s.score);for(const b of e.buzz)f.buzz[b.name]=(f.buzz[b.name]||0)+1;
+   f.exact+=raw===s.limit;f.near+=s.limit-raw===1;
+   if(s.score===top&&scores.filter(x=>x===top).length>1)f.ties++;
+   if(top-s.score===1)f.oneShort++;
+  }
+  if(s.change>0){f.wins++;if(r.seats.every((x,j)=>j===i||x.out))f.alone++;if(f.low===null||s.score<f.low)f.low=s.score}
+  if(s.change<0)f.lost++;
+  f.best=Math.max(f.best,s.trophies);
+  if(s.trophies===2&&f.had2===null)f.had2=k;
+  if(s.trophies===0&&r.seats.some((x,j)=>j!==i&&x.trophies===2))f.behind=true;
+  for(const x of own){
+   if(x.event)f.events[x.event]=(f.events[x.event]||0)+1;
+   if(x.event==='influencer'){const t=(x.taken||[]).length;f.took+=t;if(!t&&s.trophies-s.change>0)f.empty++}
+   if(x.removed){
+    const c=x.removed,v=value(c);if(v<=1)f.small=c;if(v>=7)f.big=c;
+    if(!s.out&&evaluate([...s.hand,c],s.limit).disqualified)f.saved=c;
+   }
+   if(x.card&&value(x.card)>=8){if(s.out)f.hot=x.card;else if(s.change>0)f.hit=x.card}
+  }
+  for(const x of r.log)f.given+=(x.taken||[]).filter(y=>y.j===i).length;
+ });
+ return f;
+}
+// Lines break between phrases, never inside a word.
+const phrases=s=>s.replace(/「[^」\n]*」[をが]?|[^。、！？／「\n]+[。、！？／]*/g,'<span class="phrase">$&</span>');
+const cardName=c=>'「'+META[base(c)][0].replace(/（.*）/,'')+'」';
+const portion=(f,t)=>f.draws>=5?f[t]/f.draws:0;
+const often=(c,name,line)=>[name,12,f=>f.cards[c]>=3&&f.cards[c]===Math.max(...Object.values(f.cards)),f=>cardName(c)+'が'+f.cards[c]+'回。'+line];
+// [title, weight, does it fit, why]. A rare deed weighs more. Each title goes to one player a game.
+const TITLES=[
+ ['奇跡の大逆転王',900,f=>f.win&&f.behind,f=>'相手はあと1枚、自分は0枚。そこから、まさかの優勝！'],
+ ['イベント皆勤賞',150,f=>Object.keys(f.events).length===4,f=>'4種類のイベントを、ぜんぶ使った。'],
+ ['燃えても立つ不死鳥',400,f=>f.win&&f.fires>=3&&f.fires,f=>'失格'+f.fires+'回。それでも優勝したのは、この人。'],
+ ['最速バズり王',300,f=>f.win&&f.n===3,f=>'3ラウンド続けて勝って、そのまま優勝。だれも追いつけない。'],
+ ['手札であおげる人',40,f=>f.hand>=7&&f.hand,f=>'手札が'+f.hand+'枚。うちわにすると、すずしい。'],
+ ['炎上フルコース',10,f=>f.bursts&&Object.keys(f.bans).length&&f.fires>=3&&f.fires,f=>'BURST も BAN も、ひととおり味わった。おなかいっぱい。'],
+ ['2倍で大やけど',12,f=>f.hot&&1,f=>'リツイートで'+cardName(f.hot)+'が2倍の'+value(f.hot)+'バズに。そして失格。'],
+ ['拡散のヒーロー',16,f=>f.hit&&1,f=>'リツイートで'+cardName(f.hit)+'が2倍の'+value(f.hit)+'バズに。そのまま勝った。'],
+ ['口がすべる名人',12,f=>f.bans['名誉毀損BAN'],f=>'強い不満と、だれかの名前。まぜたら BAN。'],
+ ['火に油をそそぐ係',12,f=>f.bans['炎上連鎖BAN'],f=>'不満を書いて、炎上も狙って BAN。よく燃えた。'],
+ ['身バレ寸前アカウント',5,f=>f.bans['個人特定BAN'],f=>'名前と、制服や自撮り。いっしょに見せたら BAN。'],
+ ['自慢しても好かれる人',10,f=>f.buzz['ポジティブ発信者'],f=>'おすすめ、テスト、部活。自慢なのに、なぜか BUZZ！'],
+ ['推し活の星',9,f=>f.buzz['趣味コミュニティ'],f=>'曲と趣味とおすすめ。好きなものを並べたら BUZZ！'],
+ ['鉄壁のアカウント',8,f=>f.buzz['安全投稿マスター'],f=>'匿名で、鍵もかけて、LOW でかためて BUZZ！'],
+ ['BUZZ の常連',8,f=>{const n=Object.values(f.buzz).reduce((a,b)=>a+b,0);return n>=2&&n},(f,n)=>'いい組み合わせを'+n+'回。もう、ねらってやっている。'],
+ ['スクープもみ消し係',16,f=>f.big&&1,f=>cardName(f.big)+'を消した。でも、見た人はおぼえている。'],
+ ['おそうじ当番',9,f=>f.small&&1,f=>'たった'+value(f.small).toString().replace('-','−')+'バズの'+cardName(f.small)+'を、わざわざ消した。'],
+ ['すべりこみセーフ',12,f=>f.saved&&1,f=>cardName(f.saved)+'を消していなければ、失格だった。'],
+ ['大気圏突破',40,f=>f.over>=8&&f.over,f=>'上限を'+f.over+'もオーバー。もう、地球からは見えない。'],
+ ['数字クラッシャー',30,f=>f.top>=28&&f.top===f.topAll&&f.top,f=>'1ラウンドで'+f.top+'点。この試合の最高点。'],
+ ['省エネの勝者',40,f=>f.low!==null&&f.low<=12&&20-f.low,f=>'たった'+f.low+'点で勝った。がんばりすぎない。'],
+ ['最後の生き残り',5,f=>f.alone,f=>'ほかの全員が失格して、勝ち。気づいたら、ひとりだった。'],
+ ['おこぼれ名人',16,f=>f.took>=2&&f.took,f=>'インフルエンサー紹介で、札を'+f.took+'枚もらった。'],
+ ['人気者はつらいよ',16,f=>f.given>=2&&f.given,f=>'インフルエンサー紹介で、札を'+f.given+'枚持っていかれた。'],
+ ['自分が有名人だった',9,f=>f.empty,f=>'インフルエンサーを探したら、自分だった。'],
+ ['お祭り番長',12,f=>f.events.reply>=2&&f.events.reply,f=>'リプライ祭りを'+f.events.reply+'回。みんなを、まきこんだ。'],
+ ['返却ボックスの常連',8,f=>f.lost>=2&&f.lost,f=>'せっかくのトロフィーを、'+f.lost+'枚も返した。'],
+ ['あと1枚の呪い',9,f=>!f.win&&f.had2!==null&&f.n-1-f.had2>=3&&f.n-1-f.had2,(f,n)=>'トロフィー2枚から、'+n+'ラウンド。最後の1枚が来なかった。'],
+ ['1点に笑われた人',7,f=>f.oneShort>=2&&f.oneShort,f=>'1点差で負けた。'+f.oneShort+'回も。'],
+ ['1バズに泣いた人',4,f=>f.overOne,f=>'たった1オーバーで BURST。'+(f.overOne>1?f.overOne+'回も。':'おしい。')],
+ ['なかよし引き分け',8,f=>f.ties>=2&&f.ties,f=>'同点でトップに並んだ。'+f.ties+'回。トロフィーは、だれにも来ない。'],
+ ['ぴったりハンター',5,f=>f.exact>=2&&f.exact,f=>'上限ちょうどで止めた。'+f.exact+'回。'],
+ ['寸止めの芸術家',4,f=>f.near>=2&&f.near,f=>'上限の1つ手前で止めた。'+f.near+'回。'],
+ often('L-1','なぞの人物X','名前を聞いても、教えてくれない。'),
+ often('L0','カギの番人','家のカギも、たぶん2回たしかめる。'),
+ often('L1','朝ごはん博士','昼ごはんは、だれも知らない。'),
+ often('L2','うちの子じまん','かわいいから、しかたない。'),
+ often('L3','空カメラマン','写真フォルダが、ほとんど空。'),
+ often('L4','無限リピーター','まだリピートしている。'),
+ often('M2','推しの伝道師','尊い。とにかく尊い。'),
+ often('M3','歩くおすすめ欄','このゲームも、すすめてほしい。'),
+ often('M4','宿題からの逃亡者','投稿する時間で、1ページ終わる。'),
+ often('M5','永遠の90点','10点ぶんは、聞かないであげよう。'),
+ often('M6','部活のエース','また勝ったらしい。'),
+ often('M7','制服モデル','学校がバレないか、そこだけ心配。'),
+ often('H5','授業のまぼろし','先生も、たぶん見ている。'),
+ often('H6','借り物コレクター','作った人は、別にいる。'),
+ often('H7','加工の魔術師','もう、本人が分からない。'),
+ often('H8','とげとげハリネズミ','送る前に、ひと呼吸。'),
+ often('H9','ひとこと多い人','正直に言うと、言わなくてよかった。'),
+ often('H10','歩く名簿','それ、言っていい名前？'),
+ ['HIGH しか勝たん',4,f=>portion(f,'H')>=.7&&portion(f,'H'),f=>'引いた札の'+percent(portion(f,'H'))+'が HIGH。こわいものなし。'],
+ ['LOW カロリー生活',60,f=>portion(f,'L')>=.45&&portion(f,'L'),f=>'引いた札の'+percent(portion(f,'L'))+'が LOW。体にやさしい。'],
+ ['まんなか大好き',12,f=>portion(f,'M')>=.5&&portion(f,'M'),f=>'引いた札の'+percent(portion(f,'M'))+'が MID。はしっこには、すわらない。'],
+ ['やっぱりもう1枚',9,f=>f.again>=2&&f.again,f=>'止まったのに、また引いた。'+f.again+'回。'],
+ ['止まらない右手',4,f=>f.draws/f.n>=2.8&&f.draws/f.n,f=>'1ラウンドに平均'+(f.draws/f.n).toFixed(1)+'枚。手が、勝手に動く。'],
+ ['石橋をたたいて帰る人',20,f=>f.draws/f.n<=1.5&&2-f.draws/f.n,f=>'1ラウンドに平均'+(f.draws/f.n).toFixed(1)+'枚。たたいて、渡らない。'],
+ ['開店そうそう閉店',40,f=>f.idle,f=>'1枚も引かずに止まった。'+f.idle+'回。'],
+ ['長期連載、ついに完結',12,f=>f.win&&f.n>=8&&f.n,f=>'全'+f.n+'ラウンド。長かった。最終回は、優勝。'],
+ ['全身ファイヤー',9,f=>f.fires>=4&&f.fires,f=>'失格'+f.fires+'回。この部屋で、いちばん熱い人。'],
+ ['ノーミスの王者',7,f=>f.win&&!f.fires,f=>'一度も失格しないで優勝。スキがない。'],
+ ['見る専のプロ',30,f=>!f.best&&!f.fires,f=>'トロフィー0枚、失格0回。しずかに見守っていた。'],
+ ['のびしろしかない人',6,f=>!f.best,f=>'トロフィーは0枚。ここからは、上がるだけ。'],
+ ['無傷の下書き職人',3,f=>!f.fires,f=>'失格は0回。投稿の前に、ちゃんと読み返すタイプ。'],
+ ['引き際の達人',3,f=>f.n>=3&&f.stops===f.n,f=>'全'+f.n+'ラウンド、自分で止まった。やめどきを知っている。'],
+ ['平和な投稿者',.0001,()=>1,f=>'とくに事件はなし。それが、いちばんむずかしい。']
+];
+// A draw among the titles that fit, made from the cards themselves: the same match gives the same titles everywhere.
+function titlesOf(g){
+ const facts=g.players.map((_,i)=>titleFacts(g,i)),won=g.players.map(()=>null),all=[];
+ const seed=JSON.stringify([(g.past||[]).slice(0,g.round-1).map(r=>r.seats.map(s=>s.hand)),g.players.map(p=>p.hand)]);
+ const draw=s=>{let h=2166136261;for(let k=0;k<s.length;k++)h=Math.imul(h^s.charCodeAt(k),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
+ facts.forEach((f,i)=>{for(const [title,weight,test,line] of TITLES){const n=test(f);if(n)all.push({i,title,line,n,key:Math.log(draw(seed+title+i)+1e-9)/weight})}});
+ all.sort((a,b)=>b.key-a.key);
+ const used=new Set();
+ for(const x of all)if(!won[x.i]&&!used.has(x.title)){won[x.i]=x;used.add(x.title)}
+ won.forEach((w,i)=>{won[i]=w||all.find(x=>x.i===i)});
+ return won.map((w,i)=>({title:w.title,reason:w.line(facts[i],w.n),more:all.filter(x=>x.i===i&&!used.has(x.title)&&x.title!=='平和な投稿者').slice(0,3).map(x=>x.title)}));
 }
 function honorsFor(g){
  if(!state.preview)save('finished'+g.mode,true);
- const rows=g.players.map((p,i)=>{
-   const s=recordDetails(g,i);
-   return `<div>${btn('honor'+i,portrait(p,i===g.winner?4:0)+'<span>'+esc(p.name)+'</span><strong>'+s.title+'　›</strong>','')}</div>`;
+ // By trophies, from the top. Equal trophies share a place.
+ const given=titlesOf(g),place=i=>1+g.players.filter(q=>q.trophies>g.players[i].trophies).length;
+ const rows=g.players.map((_,i)=>i).sort((a,b)=>place(a)-place(b)||a-b).map(i=>{
+   const p=g.players[i];
+   return `<div class="${i===g.winner?'first':''}">${btn('honor'+i,'<b class="place">'+place(i)+'位</b>'+portrait(p,i===g.winner?4:0)+'<span class="who">'+esc(p.name)+cups(p.trophies)+'</span><strong>'+given[i].title+'　›</strong>','')}</div>`;
  });
  return '<div class="honors">'+rows.join('')+'</div>';
 }
@@ -3564,9 +3689,6 @@ function results(g,upTo,final=false){
  }
  if(final)tell(title+' '+praise+(wp?'フォロワー'+followers[n]:encore));
 }
-function titleFor(s){
- return s.fires>=3?'逆転チャレンジャー':s.stops>=3?'引き際の達人':s.fires===0?'冷静な投稿職人':'バズの探検家';
-}
 const canStepUp=g=>g.players.slice(g.people).some(p=>p.level<2);
 function cleanExitLabel(){
  const b=document.querySelector('[data-do=quit]');
@@ -3578,7 +3700,7 @@ function levelText(g){
 function champion(){
  cleanExitLabel();
  const g=state.g,w=g.players[g.winner],s=state.stats,mine=g.winner===0,human=g.winner<(g.people||1);
- state.title=titleFor(s);
+ state.title=titlesOf(g)[0].title;
  recordWin(g,g.winner);
  const up=!g.party&&mine&&canStepUp(g);
  const honors=honorsFor(g);
@@ -3607,12 +3729,15 @@ function* reading(ms){
 }
 // Protected waits use real, visible time even when the speed button is on.
 const hold=(ms,min=800)=>({ms,min});
-// Every draw gets at least two heartbeats. More danger adds beats and a bigger thump.
+// The wait is what thrills, not the card: it lies still. A safe draw turns at once.
+const beatsFor=r=>r?2+Math.round(r*3):0;
+const drawTitle=r=>r?'ドキドキ'+'<i class="beatDot">・</i>'.repeat(beatsFor(r)):'投稿中…';
 function* suspense(r){
- const card=$('fx').querySelector('.flip'),beats=2+Math.round(r*3);
- card.style.setProperty('--thump',1.05+.07*r);card.classList.add('tense');
- let played=1;sfx('beat');
- state.tick=f=>{if(f<1&&f*beats>=played){sfx('beat');played++}};
+ const beats=beatsFor(r),dots=$('fx').querySelectorAll('.beatDot');
+ if(!beats){yield 560;return}
+ const beat=n=>{sfx('beat');dots[n]?.classList.add('on')};
+ let played=1;beat(0);
+ state.tick=f=>{if(f<1&&f*beats>=played)beat(played++)};
  yield beats*560;
 }
 function* transfer(g,move){
@@ -3645,7 +3770,7 @@ function* meter(before,after,p){
  }else yield 320;
 }
 function rollPoints(e,i){
- if(e.disqualified)return;
+ if(state.g.players[i].out)return;
  const node=$('points'+i),num=document.createElement('span');
  node.firstChild.textContent='';node.prepend(num);roll(num,0,e.score);
 }
@@ -3747,7 +3872,7 @@ function* match(g){
        scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
      }else if(move.card&&(human||move.card.endsWith('*'))){
        const c=move.card,d=META[base(c)];
-       flipScene(c,!human?esc(q.name)+'が公開！':!g.party&&r>.4?'ドキドキ…':'投稿中…',!human?'数字が2倍！':!g.party&&risk&&chance&&!before.disqualified?odds(chance):'どうなる…？',a,g.party?0:r);
+       flipScene(c,!human?esc(q.name)+'が公開！':drawTitle(g.party?0:r),!human?'数字が2倍！':!g.party&&risk&&chance&&!before.disqualified?odds(chance):'どうなる…？',a,g.party?0:r);
        yield* suspense(g.party?0:r);
        turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(1250,1000);clearFx();
      }
@@ -3960,8 +4085,8 @@ function act(a){hideTip();
    const el=document.querySelector('[data-do="'+a+'"] img');$('casePost').textContent=META[el.dataset.card].slice(0,2).join(' ');return
  }
  if(/^honor[0-3]$/.test(a)&&document.querySelector('.champ')){
-   const i=+a.at(-1),g=state.g,s=recordDetails(g,i);
-   dialog(esc(g.players[i].name)+'の称号','<h3>'+s.title+'</h3><p>'+s.counts+'</p><p>'+s.reason+'</p>');return
+   const i=+a.at(-1),g=state.g,s=titlesOf(g)[i];
+   dialog(esc(g.players[i].name)+'の称号','<h3>'+s.title+'</h3><p>'+phrases(s.reason)+'</p>'+(s.more.length?'<p><small>'+phrases('ほかにも：'+s.more.join('／'))+'</small></p>':''));return
  }
  if(/^avatar[0-4]$/.test(a)){nickValues();picker(+a.at(-1));return}
  if(/^badge[0-4]-\d+$/.test(a)){
@@ -4118,7 +4243,7 @@ function netExit(local=false){
  party=local;home();
 }
 function netPanel(html,cls=''){
- net.ruleRound=null;net.eventHint=null;
+ net.eventHint=null;
  reset();party=false;net.active=true;state.phase='network';
  $('app').className='';$('brand').innerHTML=icon('bolt')+'ネット対戦';
  $('nav').innerHTML=btn('netBack',net.seat?'部屋を出る':'タイトルへ','txt');
@@ -4321,7 +4446,7 @@ function* netScenes(v,old,acted){
    sfx('stop');scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
  }else if(own&&TYPES.includes(m.a)){
    const c=p.hand.at(-1),info=META[base(c)],chance=riskFor(q.hand,m.a,q.limit,q.rt,state.g?.players[me].known||[]),r=chance.risk||0;
-   flipScene(c,r>.4?'ドキドキ…':'投稿中…',risk&&!before.disqualified?odds(chance):'どうなる…？',m.a,r);
+   flipScene(c,drawTitle(r),risk&&!before.disqualified?odds(chance):'どうなる…？',m.a,r);
    yield* suspense(r);
    turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',info[0]+' '+info[1]);yield hold(1250,1000);clearFx();
  }else if(acted&&events[m?.a]){
@@ -4388,8 +4513,7 @@ function netClock(){
  }
  if(net.view?.phase==='lobby')lobbyTime();
  if($('ruleClock')){
-   const s=Math.ceil((net.ruleUntil-now)/1000);
-   if(s>0)$('ruleClock').textContent='あと'+s+'秒';else netAct('gotRule');
+   $('ruleClock').textContent='あと'+Math.max(0,Math.ceil((net.until-now)/1000))+'秒';
  }
  const c=$('netClock');
  if(!c)return;
@@ -4509,7 +4633,7 @@ function netRender(v,old){
  const g=state.g={...d,past:net.past||[],party:true,people:seats.length,rule:RULES[d.rule],passed:new Set(d.passed),
    done:phase!=='play',decks:Object.fromEntries(TYPES.map((t,i)=>[t,{length:d.piles[i]}])),
    pending:d.pending?{kind:d.pending}:null,events:{length:d.events}};
- const p=g.players[me],m=g.move,playing=phase==='play',mine=playing&&me===g.turn;
+ const p=g.players[me],m=g.move,playing=phase==='play',mine=playing&&!v.rule&&me===g.turn;
  // Same-turn presence updates must not restart the guard or undo the selected card.
  const prev=old?.game;
  const newInput=mine&&(state.phase!=='input'||old?.phase!=='play'||prev?.turn!==me||
@@ -4573,12 +4697,13 @@ function netRender(v,old){
    }
    if(playing&&net.eventHint?.until>performance.now()&&!$('board').querySelector('.eventNotice'))$('board').append(net.eventHint.toast);
    const newRule=!prev||prev.round!==d.round;
-   if(newRule&&g.mode){net.ruleUntil=Date.now()+8000;net.ruleTurn=fresh?performance.now()+450:0;if(fresh)setTimeout(sfx,450,'flip')}
-   if(playing&&g.mode&&(newRule||net.ruleRound===d.round)){
-     net.ruleRound=d.round;
+   if(newRule&&g.mode){net.ruleTurn=fresh?performance.now()+450:0;if(fresh)setTimeout(sfx,450,'flip')}
+   // The server starts the first turn once everyone here has read the card, or after 8 seconds.
+   if(v.rule){
+     const read=v.rule.includes(me);
      for(const el of $('board').children)el.inert=true;
-     $('board').insertAdjacentHTML('beforeend','<div class="ruleWait"><div class="ruleCard"><div class="flip open" style="--wait:'+Math.round(net.ruleTurn-performance.now())+'ms">'+pic('back-rule')+rulePic(g)+'</div></div><h2>'+g.rule.name+'</h2><p>'+ruleText(g)+'</p>'+btn('gotRule','わかった<span id="ruleClock" class="clock"></span>','primary')+'</div>');
-   }else net.ruleRound=null;
+     $('board').insertAdjacentHTML('beforeend','<div class="ruleWait"><div class="ruleCard"><div class="flip open" style="--wait:'+Math.round(net.ruleTurn-performance.now())+'ms">'+pic('back-rule')+rulePic(g)+'</div></div><h2>'+g.rule.name+'</h2><p>'+ruleText(g)+'</p>'+btn('gotRule',(read?'みんなを待っているよ':'わかった')+'<span id="ruleClock" class="clock"></span>','primary',read?'disabled':'')+'</div>');
+   }
    if(fresh)tell(news.textContent+' '+(events[m?.a]?events[m.a][1]+' ':'')+prompt.textContent+' '+overBy(evaluate(p.hand,p.limit).raw,p.limit));
  }else{
    nav(g);
@@ -4622,7 +4747,7 @@ function netAct(a){
  if(!net.active)return false;
  if(['sound','help','book','close','rule','risk'].includes(a)||/^(read|view)\d+$/.test(a))return false;
  const v=net.view;
- if(a==='gotRule'){net.ruleRound=null;document.querySelector('.ruleWait')?.remove();for(const el of $('board')?.children||[])el.inert=false;return true}
+ if(a==='gotRule'){if(v?.rule)netSend({t:'got',n:v.n});return true}
  else if(a==='netLeave'||a==='localGame'){netExit(a==='localGame');return true}
  if(a==='quit'||a==='netBack'){
    if(!net.seat)netExit();

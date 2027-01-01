@@ -48,7 +48,12 @@ test('金とルールカードの合成、学校行事週4回',()=>{
  assert.equal(R.RULES[2].draws,4);
 });
 function controlled(n=2,rule=0){const g=R.createGame(n,seedRand(9));R.startRound(g,rule);for(const p of g.players)p.hand=['L0','M2'];return g}
-test('連続パス、同点なら両者トロフィーなし',()=>{const g=controlled();R.advance(g,'pass');assert.equal(g.done,false);R.advance(g,'pass');assert.equal(g.done,true);assert.equal(g.result.roundWinner,null);assert.equal(g.players[0].trophies,0)});
+test('連続パス、同点なら両者に1枚ずつ',()=>{const g=controlled();R.advance(g,'pass');assert.equal(g.done,false);R.advance(g,'pass');assert.equal(g.done,true);assert.equal(g.result.roundWinner,null);assert.equal(g.players.map(p=>p.trophies).join(),'1,1');assert.equal(g.result.rows.map(r=>r.change).join(),'1,1');assert.equal(g.winner,null);assert.equal(g.winners.join(),'')});
+test('同点は1位の全員だけ。同時に3枚なら全員優勝、2枚目の人は優勝しない',()=>{
+ const g=controlled(4);[2,2,1,2].forEach((n,i)=>g.players[i].trophies=n);g.players[3].hand=['L-1','M2'];R.roundEnd(g);
+ assert.equal(g.players.map(p=>p.trophies).join(),'3,3,2,2');assert.equal(g.winners.join(),'0,1');assert.equal(g.winner,0);assert.equal(g.result.leaders.join(),'0,1,2');assert.throws(()=>R.startRound(g));
+ const h=controlled(3);h.players[0].hand=['H8','H9'];h.players[0].trophies=1;h.players[2].trophies=2;R.roundEnd(h);assert.equal(h.players.map(p=>p.trophies).join(),'0,1,3');assert.equal(h.winners.join(),'2');assert.equal(h.winner,2);
+});
 test('パス後も誰かが引けば再度引ける、全員3回で終了',()=>{
  const g=controlled();g.decks.L=Array(16).fill('L0');R.advance(g,'pass');R.advance(g,'L');assert.equal(g.turn,0);assert.equal(g.done,false);
  R.advance(g,'L');R.advance(g,'L');R.advance(g,'L');R.advance(g,'L');assert.equal(g.turn,0);assert.equal(g.done,false);R.advance(g,'L');assert.equal(g.done,true);
@@ -63,9 +68,14 @@ test('全員が止まるまでBANは未確定。公開で金→銀、勝者だ�
  g.players[1].hand=['L4','M5'];g.players[2].hand=['L1','M2'];R.advance(g,'pass');R.advance(g,'pass');
  assert.equal(g.turn,0);assert.ok(R.legalActions(g).includes('L'));R.advance(g,'pass');assert.equal(g.players[0].out,true);assert.equal(g.done,true);assert.equal(g.players[0].trophies,1);assert.equal(g.players[1].trophies,1);assert.equal(g.players[2].trophies,0);
 });
-test('全員失格でも優勝者を作らない、ダイヤは1人だけ',()=>{
+test('全員失格でも優勝者を作らない',()=>{
  const g=controlled();for(const p of g.players){p.hand=['H8','H9'];p.trophies=1}R.roundEnd(g);assert.equal(g.winner,null);assert.equal(g.result.leaders.length,0);assert.equal(g.players[0].trophies,0);
  const w=controlled();w.players[0].trophies=2;w.players[0].hand=['L4','M6'];R.roundEnd(w);assert.equal(w.winner,0);assert.equal(w.players[0].trophies,3);assert.equal(w.players[1].trophies,0);
+});
+test('ソラ：優勝目前の相手が低い時は、ほかの人との同点で止まる。その相手も並びそうな時は追う',()=>{
+ const stop=backs=>{let n=0;const rng=seedRand(4);for(let k=0;k<400;k++){const g=R.createGame(3,rng,1,[1,1,1],0);R.startRound(g,0);g.players.forEach((q,i)=>{q.trophies=[1,2,0][i];q.limit=21});
+  g.players[0].hand=['L3','M7','H8'];g.players[0].draws=1;g.players[1].hand=backs;g.players[1].draws=backs.length-2;g.players[2].hand=['L2','M4','M5','H7'];g.players[2].draws=2;g.passed.add(1);g.passed.add(2);g.turn=0;n+=R.cpuChoose(R.cpuView(g,0),rng)==='pass'}return n/400};
+ assert.equal(stop(['L1','M4','H7']),1);assert.ok(stop(['L1','M4','M5','H7'])<.4);
 });
 // 相手の札は「どの山の札か」と「公開された2倍札か」だけ読める。数字を読むと落ちる。
 const faceDown=c=>new Proxy({},{get(t,k){if(k==='0')return c[0];if(k==='endsWith')return x=>c.endsWith(x);throw Error('face-down card '+String(k))}});
@@ -88,11 +98,11 @@ test('HIGH失格確率：同種残数を引き、見えない相手のカード�
  const r=R.riskFor(['L0','M2','H8'],'H',21);assert.equal(r.total,17);assert.equal(r.bad,6);assert.equal(r.risk,6/17);
  assert.equal(R.riskFor(['L0','M7'],'H',21).bad,3);
 });
-test('1000試合 CPUのみ・決着と各試合一意の優勝者',()=>{
+test('1000試合 CPUのみ・決着と、3枚の人だけが優勝',()=>{
  const rng=seedRand(20261229),groups={2:[],3:[],4:[]},all=[];
  for(let i=0;i<1000;i++){
   const n=2+i%3,g=R.simulateMatch(n,rng);
-  assert.ok(g.rounds>0);assert.equal(g.trophies.filter(x=>x===3).length,1);assert.equal(g.trophies[g.winner],3);
+  assert.ok(g.rounds>0);assert.ok(g.trophies.every(x=>x<=3));assert.equal(g.trophies[g.winner],3);
   groups[n].push(g.rounds);all.push(g.rounds);
  }
  const mean=a=>a.reduce((s,n)=>s+n,0)/a.length;

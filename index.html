@@ -5,7 +5,7 @@
 <title>BUZZ or BURST 21（体験版）</title>
 <meta name="description" content="SNSの「バズ」と「炎上」をカードにしたゲームの体験版。登録なし・広告なし・無料。">
 <meta property="og:type" content="website"><meta property="og:title" content="BUZZ or BURST 21（体験版）"><meta property="og:description" content="選べ。バズるか、燃えるか。登録なし・広告なし・無料で遊べます。"><meta property="og:url" content="https://imaeakira.github.io/buzz-or-burst-21/"><meta property="og:image" content="https://imaeakira.github.io/buzz-or-burst-21/img/ogp.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="theme-color" content="#090e28">
 <style>
 @font-face{font-family:d;src:url(fonts/dela.woff2);font-display:swap}
@@ -878,7 +878,8 @@ details summary{cursor:pointer;min-height:44px}
 @media(max-height:480px) and (orientation:landscape){
  .castPicker .choices .castCard.choice{height:80px}.castPicker .castCard .face{width:22px}
 }
-.rival .speech.talking{color:#fff187;background:#142453;border-radius:7px;line-height:1.1;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+.rival .speech:empty{visibility:hidden}
+.rival .speech.talking{color:#fff187;background:#142453;border-radius:7px;line-height:1.1;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .tableTalk{color:var(--cyan);font:clamp(12px,1.8dvh,18px) z}
 .actions .event small{display:block;white-space:nowrap;color:#8affd9;font:clamp(13px,1.7dvh,17px)/1.15 r}
 .actions .event:has(small){line-height:1.05;gap:3px}
@@ -1165,7 +1166,7 @@ details summary{cursor:pointer;min-height:44px}
  /* Opponents sit across the table; prompt, piles and stop share the bottom row. */
  #board{width:min(95vw,1440px);height:100%;grid-template-columns:clamp(165px,17vw,260px) minmax(0,1fr) clamp(165px,17vw,260px);column-gap:clamp(12px,1.55vw,30px);grid-template-rows:18% 13% 35% 34%}
  #board .rivals{grid-area:1/1/2/4;max-width:none;justify-content:center;align-items:end;gap:clamp(10px,1.4vw,24px)}
- #board .rivals .rival,#board .rivals .rival:only-child{width:min(32%,420px);max-width:none;height:calc(100% - 10px);grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr 1fr 24px;gap:2px 10px;padding:5px 12px;align-content:center;align-items:center}
+ #board .rivals .rival,#board .rivals .rival:only-child{width:min(32%,460px);max-width:none;height:calc(100% - 10px);grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr 1fr 24px;gap:2px 10px;padding:5px 12px;align-content:center;align-items:center}
  #board .rivals .rival .portrait{grid-area:1/1/3/2;justify-self:center;width:auto}
  #board .rival .face{width:clamp(44px,7.6dvh,84px)}
  #board .rival .suits{grid-area:1/3/3/4;gap:4px}
@@ -1225,6 +1226,10 @@ details summary{cursor:pointer;min-height:44px}
  .settings .modes .choice:last-child .pic{display:none}
  .settings .modes .choice{flex-direction:row}
  .champ .links [data-do=home],.champ [data-do=netLeave]{border:2px solid var(--cyan);border-radius:12px;font:17px r;min-height:46px;padding:0 18px;background:#0b173a}
+}
+@media(max-width:700px) and (orientation:landscape) and (max-height:540px){#board .rivals .rival .speech.talking{letter-spacing:-.06em;padding-inline:0}}
+@media(min-width:1000px) and (min-height:600px) and (max-height:720px) and (pointer:fine){
+ #board .rivals .rival,#board .rivals .rival:only-child{grid-template-rows:auto minmax(0,1fr) 24px}
 }
 @media(min-width:1000px) and (pointer:fine) and (max-height:720px){
  .home .settings{gap:6px}
@@ -1717,21 +1722,50 @@ const base=c=>c.replace('*',''), value=c=>Number(base(c).slice(1))*(c.endsWith('
 // Only level and taste cross into cpuView. The rest belongs to the table display.
 const CAST=[
  {name:'レオ',avatar:3,color:'#ffa444',tag:'すぐバズりたい',strength:'よわい',taste:{L:0,M:0,H:2,E:3,pass:-1},lines:{
-  high:['いいぞ、もっと！','攻めるね！'],low:['低めで来たか！','じわじわ行くね'],again:['また引くの!?','もう一回だ！'],
-  event:['ここでイベント！','何が出るかな！'],big:['でっかいの消した！','大胆だなあ！'],small:['小さいの消した！','ちょい消しだ！'],
-  gone:['もう削除は出たぞ','削除は使ったね'],stop:['そろそろ公開？','止まる人が多いね'],reach:['あと1枚だ！','リーチだ、すごい！'],
-  retry:['また攻めてる！','逆転ねらいかな？'],push:['連勝ねらいかな？','勢いあるね！'],lead:['先頭だぜ！','このまま行くぞ！'],last:['追いつくぞ！','逆転だ！']}},
+  start:['よーし、|バズるぞ！','通知、|オンにした！','カメラ|回ってる？','今日こそ|1位！','手首、|あっためた！'],
+  night:['夜は強いぜ…|ねむい','夜ふかし|最高！','ねむくても|攻める！'],school:['文化祭だー！','校長も|見てる？','焼きそば|食べたい！'],max:['いいね、|くれー！','もっと|ほめて！','めざせ|100万|いいね！'],
+  reach:['やばい、|止めろ！','あと|1枚だと!?','ちょっと|待った！'],lead:['オレの時代、|きた！','サイン|練習しとこ！','先頭、|気持ちいい！'],last:['主役は遅れて|来る！','ここから|伝説だ！','まだ本気|出してない'],
+  sorry:['さっきのは|忘れて！','炎上？|知らないな','あれは|事故だ！'],won:['見た？|今の見た？','オレ、|天才かも！','今、バズり|中です！'],
+  myHigh:['いけー！|バズれ！','止まったら|負け！','ドカンと|こい！','こわく|ないもん！','H しか|勝たん！','映えろー！'],myHigh2:['指が|止まらない！','まだまだ|いくぜ！','もう1発！'],
+  myMid:['今日は|ひかえめ！','助走だ、|助走！','ふつうも|大事！','様子見|ってやつ！'],myLow:['じ、|実は慎重派','小さく|ジャンプ！','朝ごはんは|大事！','足元から|攻める！'],
+  myStop:['大人だな、|オレ','これ以上は|危険！','動画の|編集してくる','今日は|このへんで！'],myAgain:['やっぱ、|もう1枚！','止まるの|苦手！','さっきのは|フリ！'],
+  myEvent:['切り札、|いくぜ！','ここで必殺！','演出、|入ります！'],myDel:['証拠は|消した！','見なかった|ことに！','今の、|なしで！'],myDouble:['2倍だー！','拡散希望！'],
+  chat:['充電、|あと3％！','宿題？|なにそれ','母ちゃんが|呼んでる','くつ下、|左右ちがう','寝ぐせ、|映ってる？','腹へったなー','フォロワー、|まだ12人'],
+  high:['勇者|あらわる！','いいぞ、|もっと！','攻めるねえ！','そうこなく|ちゃ！'],mid:['地味に|うまい…','ふつうだな！','それ、|正解かも'],low:['カロリー|ひかえめ！','静かだね？','低めで|来たか！'],
+  again:['また|引くの!?','止まった|はずだろ!?'],stop:['え、|もう止まる？','にげ足、|はやっ！','もっと|遊ぼうぜ！'],end:['そろそろ|公開？','早く|見せてー！'],
+  event:['何が|出るかな！','いいなー、|それ！','まぶしいっ！'],big:['でっかいの|消した！','大胆だなあ！'],small:['それ、|消すの？','ちょい消し！'],
+  retry:['また|攻めてる！','こりない人、|好き！'],push:['連勝|ねらいかな？','乗ってるね！']}},
  {name:'ソラ',avatar:2,color:'#ff85b6',tag:'かけひき好き',strength:'ふつう',taste:{L:0,M:0,H:0,E:1,pass:0,repeat:-2,fresh:1},lines:{
-  high:['けっこう攻めてるね','高めが続くね'],low:['低めが続くね','コツコツだね'],again:['また引くんだ！','もう一枚いくの？'],
-  event:['そこでイベント？','流れが変わるかな'],big:['消したの、大きいね','大きく減らしたね'],small:['小さい札なんだね','少しだけ消したね'],
-  gone:['もう削除は出たよ','削除は出たね'],stop:['みんな止まるかな','そろそろ公開かな'],reach:['あと1枚だね','リーチだね！'],
-  retry:['今度はどうかな？','また攻めるんだね'],push:['連勝なるかな？','勢いが続くね'],lead:['先頭だね','この調子！'],last:['追いつこう！','ここからだね']}},
+  start:['だまし合い、|開始！','いい顔|してるね？','今日は|読まれないよ','よーい、|どん！','手かげん、|いる？'],
+  night:['夜は|口がすべるよ','深夜の投稿は|危険！','ねむそう|だね？'],school:['みんな|浮かれてるね','お祭りは|稼ぎどき！','写真、|撮りすぎ注意'],max:['ほめ合い|大会だね','いいね返し、|してね','目立ちたがり|集合！'],
+  reach:['みんなで|止めよ？','止めるなら|今だよ','あと1枚の|人がいる…'],lead:['追われるの、|好き！','ついて|これる？','トップって|肩こるね'],last:['負けたふり、|上手？','油断した|でしょ？','ここからが|本番！'],
+  sorry:['今のは|作戦だよ？','わざとだよ、|わざと','記憶に|ないなあ'],won:['読みどおり！','ごちそう|さまでした','顔に|出てたよ？'],
+  myHigh:['止めなくて|いいの？','ちょっと|冒険！','いい風、|ふいてる','ドキドキ|してきた！','攻めるふり、|かもね'],myHigh2:['無理して|ないよ？','顔に|出てない？','まだ|いけるよ？'],
+  myMid:['これは|読めないよね','まんなかが|好き','ふつうが|一番こわい','いい感じ、|かもね'],myLow:['油断させる|作戦！','力を|ためてるの','小さくても|武器だよ','安全運転|でーす'],
+  myStop:['あとは|待つだけ！','もう十分、|かも？','引かないのも|手だよ','ここで|やめとくね'],myAgain:['さっきのは|演技！','気が|変わったの','止まると|思った？'],
+  myEvent:['流れ、|変えちゃお！','ちょっと|失礼！','お楽しみの|時間だよ'],myDel:['今の、|見てない？','なかった|ことに！','はい、|証拠なし！'],myDouble:['みんな、|見ててね！','これが|2倍かあ'],
+  chat:['今、|目が合った？','うちの猫も|見てるよ','通知が|鳴りやまない','おやつ、|持ってくる','アイコン、|変えよかな','内緒の話、|聞く？','髪切った。|分かる？'],
+  high:['えっ、|H いくの？','強気だね、|こわい！','目が本気だ…','それ、|平気なの？'],mid:['なるほどねー','無難にきたね','全部、|読めてるよ？'],low:['何か|隠してる？','慎重だね？','ためてる、|ためてる'],
+  again:['やっぱり|引くんだ！','止まるって|言ったのに'],stop:['その余裕、|あやしい','自信|あるんだ？','もういいの？'],end:['そろそろ|公開かな？','答え合わせ|だね！'],
+  event:['そこで|使うんだ！','いやな予感…','空気が|変わった…'],big:['大きいの、|消したね','大胆な|ことするね'],small:['小さいの|消すんだ？','それ、|わな？'],
+  retry:['今度は|どうかな？','また|攻めるんだね'],push:['連勝|なるかな？','止めに|いこうか？']}},
  {name:'ナギ',avatar:1,color:'#50e5ff',tag:'じっくり読む',strength:'つよい',taste:{L:2,M:1,H:0,E:0,pass:3},lines:{
-  high:['…上がってきたね','高めが続くね…'],low:['低めを重ねたね','…少しずつだね'],again:['ここで再開…','もう一枚か…'],
-  event:['ここで使うんだ…','さて、どうなる？'],big:['大きな札だね…','思い切ったね'],small:['小さい札か…','少し減らしたね'],
-  gone:['削除はもう出たね','…削除は残ってない'],stop:['そろそろかな…','静かになったね'],reach:['あと1枚か…','リーチだね…'],
-  retry:['今度は高めか…','また攻めるんだ…'],push:['連勝もあるかな…','勢いがあるね…'],lead:['守りたいな','先頭でも焦らずに'],last:['あわてずに…','少しずつ追おう']}}
+  start:['…よろしく','メガネ、|ふいた','…静かに勝つ','本、|閉じた','…準備は|できてる'],
+  night:['…もう|寝る時間','夜の投稿、|朝に後悔','夜は|判断がにぶる'],school:['人混み、|苦手…','図書室に|いるね','…屋台は好き'],max:['いいね、|1つでいい','…静かに|したい','…目が|回りそう'],
+  reach:['あと1枚、|止めよう','…まずい|流れだ','全員で|止めたい'],lead:['…目立って|しまった','高い所、|苦手','守りに入るよ'],last:['…想定内です','あわてない…','計算の範囲内'],
+  sorry:['…計算|ミスした','反省文、|書いた','…忘れて|ほしい'],won:['…少し|うれしい','検算もした','…予定どおり'],
+  myHigh:['…ふるえる','勇気、|使いきった','…目を|つぶった','確率は、|味方','一度だけ、|冒険'],myHigh2:['手汗がすごい','…もう|戻れない','計算、|合ってる？'],
+  myMid:['…バランス|だよ','教科書どおり','まんなかが|正解','落ちついて|いこう'],myLow:['石橋、|確認よし','…一歩ずつ','安全第一です','小さい数も|大事'],
+  myStop:['お茶にしよう','…ここまで','引かない勇気','答え合わせ、|待つ'],myAgain:['…計算|しなおした','予定を|変更します','やっぱり、|1枚'],
+  myEvent:['…とっておき','説明書、|読んだ','…えいっ'],myDel:['…書き|なおした','消しゴム、|出動','下書きに|戻した'],myDouble:['…2倍は重い','見られてる…'],
+  chat:['お茶、|こぼした…','本、|あと3ページ','…消しゴム、|どこ？','ねこ舌なんだ','…ひとりごと','静電気、|こわい','今、いい所|なのに'],
+  high:['…無茶するね','その勇気、|ほしい','見てる方が|こわい'],mid:['…手がたいね','いい選択…','メモしておく'],low:['…堅実だね','気が合うかも','ゆっくり|派なんだ'],
+  again:['ここで|再開…？','…もう一枚か'],stop:['…賢い','引き際、|きれい','…先に|休むの？'],end:['そろそろ|かな…','静かに|なったね'],
+  event:['さて、|どうなる？','…やな予感','使い時、|うまい…'],big:['…大きな札だ','思い切ったね'],small:['小さい札か…','…意味が|あるはず'],
+  retry:['…また|攻めるんだ','折れない心…'],push:['連勝も|あるかな…','…勢いがある']}}
 ];
+// | marks where a narrow bubble may break the line: a zero-width space on the screen.
+for(const c of CAST)for(const k in c.lines)c.lines[k]=c.lines[k].map(s=>s.replaceAll('|','\u200b'));
 const LEVELS=CAST.map(c=>c.strength);
 const validLevel=n=>Number.isInteger(n)&&n>=0&&n<CAST.length;
 function castSeat(level,copy){
@@ -1755,7 +1789,7 @@ function startRound(g,ruleIndex=null){
  g.pending=null;g.passed=new Set();g.done=false;g.result=null;g.log=[];
  for(const p of g.players)Object.assign(p,{known:[],hand:[g.decks.L.pop(),g.decks.M.pop()],draws:0,out:false,loss:null,limit:limitFor(p.trophies,g.rule),used:false,rt:false,last:''});
  g.turn=(g.round-1)%g.players.length;
- g.talk=null;g.chat={count:0,used:[],last:g.chat?.last||''};updateTalk(g);
+ g.talk=null;if(!g.chat?.said)g.chat={seed:g.people<g.players.length?Math.floor(g.rng()*1000):0,said:{}};updateTalk(g);
  return g;
 }
 // A bust or BAN stays hidden until the final reveal, so everyone keeps their turns.
@@ -1846,50 +1880,62 @@ function advance(g,action){
 // Only these public fields reach the dialogue picker. No current scores or hands.
 function talkFacts(g){
  const prev=g.past?.[g.round-2]?.seats;
- return {round:g.round,people:g.people,
+ return {round:g.round,people:g.people,rule:RULES.indexOf(g.rule),
    seats:g.players.map((p,i)=>({level:p.level,cups:p.trophies,free:eligible(g,i)&&!g.passed.has(i),
      previous:prev?.[i]?.out?'out':prev?.[i]?.change===1?'win':''})),
-   log:g.log.map(({i,a,forced,removed})=>({i,a,forced:!!forced,...(removed?{size:value(removed)}:{})}))};
+   log:g.log.map(({i,a,forced,removed,card})=>({i,a,forced:!!forced,...(removed?{size:value(removed)}:{}),...(card?{double:true}:{})}))};
 }
-function pickTalk({round,people,seats,log},{count,used,last}){
- if(count>=3||people>=seats.length)return;
- const cpus=seats.map((_,i)=>i).slice(people),x=log.at(-1);
- const options=[];
+// A CPU speaks on every move of its own, and one of them answers every move of a person.
+// What happened is on the table already: the line is about the character.
+function pickTalk({round,people,seats,rule,log},{seed,said}){
+ if(people>=seats.length)return;
+ const cpus=seats.map((_,i)=>i).slice(people),x=log.at(-1),turn=log.length,cups=seats.map(s=>s.cups),top=Math.max(...cups),low=Math.min(...cups);
+ const times=(i,key)=>said[seats[i].level+key]||0,keys=[];
+ let i;
  if(!x){
-   const cups=seats.map(s=>s.cups),top=Math.max(...cups),low=Math.min(...cups);
-   if(top===2)options.push(['reach',cpus.filter(i=>cups.some((n,j)=>i!==j&&n===2))]);
-   if(top>low){
-     const ranks=[['lead',cpus.filter(i=>cups[i]===top)],['last',cpus.filter(i=>cups[i]===low)]];
-     options.push(...(round%2?ranks:ranks.reverse()));
-   }
+   i=cpus[(seed+round)%cpus.length];
+   const s=seats[i];
+   if(cups.some((n,j)=>j!==i&&n===2))keys.push('reach');
+   if(s.previous)keys.push(s.previous==='out'?'sorry':'won');
+   if(top>low&&s.cups===top)keys.push('lead');
+   if(top>low&&s.cups===low)keys.push('last');
+   if(rule>0)keys.push(['','night','school','max'][rule]);
+   keys.push('start');
+   keys.sort((a,b)=>times(i,a)-times(i,b));
  }else{
-   const others=cpus.filter(i=>i!==x.i),prior=log.slice(0,-1).filter(r=>r.i===x.i&&!r.forced&&r.a!=='del');
-   const draw=TYPES.includes(x.a)&&!x.forced;
-   if(x.a==='del'&&(x.size>=7||x.size<=2))options.push([x.size>=7?'big':'small',others]);
-   if(draw&&prior.at(-1)?.a==='pass')options.push(['again',others]);
-   if(draw&&x.a==='H'&&prior.at(-1)?.a==='H')options.push(['high',others]);
-   if(draw&&x.a==='L'&&prior.length&&prior.every(r=>r.a==='L'))options.push(['low',others]);
-   if(draw&&x.a==='H'&&seats[x.i].previous)options.push([seats[x.i].previous==='out'?'retry':'push',others]);
-   if(x.a==='E')options.push(['event',others]);
-   if(x.a==='pass'&&seats.filter(s=>s.free).length===1)options.push(['stop',cpus]);
-   if(x.a!=='del'&&log.some(r=>r.a==='del'))options.push(['gone',cpus]);
+   const prior=log.slice(0,-1).filter(r=>r.i===x.i&&!r.forced&&r.a!=='del'),draw=TYPES.includes(x.a),again=draw&&!x.forced&&prior.at(-1)?.a==='pass',high2=x.a==='H'&&prior.at(-1)?.a==='H';
+   if(x.i>=people){
+     i=x.i;
+     if(x.a==='del')keys.push('myDel');
+     else if(x.a==='E')keys.push('myEvent');
+     else if(x.double)keys.push('myDouble');
+     else if(again)keys.push('myAgain');
+     // Now and then, something that has nothing to do with the game.
+     else if((seed+i+round+prior.length)%4===0)keys.push('chat');
+     else keys.push(x.a==='pass'?'myStop':high2?'myHigh2':{L:'myLow',M:'myMid',H:'myHigh'}[x.a]);
+   }else{
+     i=cpus[(seed+round+turn)%cpus.length];
+     if(x.a==='del')keys.push(x.size>=7?'big':'small');
+     else if(x.a==='E')keys.push('event');
+     else if(again)keys.push('again');
+     else if(x.a==='pass')keys.push(seats.filter(s=>s.free).length<=1?'end':'stop');
+     else{
+       if(x.a==='H'&&!x.forced&&seats[x.i].previous&&!prior.length)keys.push(seats[x.i].previous==='out'?'retry':'push');
+       keys.push({L:'low',M:'mid',H:'high'}[x.a]);
+     }
+   }
  }
- for(const [key,choices] of options){
-   if(!choices.length||used.includes(key))continue;
-   const i=choices[(round+count)%choices.length],lines=CAST[seats[i].level].lines[key];
-   const line=lines[(round+log.length+i)%lines.length];
-   return {i,key,text:line===last?lines.find(t=>t!==last):line};
- }
+ const key=keys[0],lines=CAST[seats[i].level].lines[key];
+ return {i,key:seats[i].level+key,text:lines[(seed+times(i,key))%lines.length]};
 }
 function updateTalk(g){
  const c=g.chat;
- if(!c||g.done||g.people===g.players.length)return;
- const n=g.log.length;
- if(g.talk&&n-g.talk.at>=2)g.talk=null;
+ // A room saved by an earlier version carries on, and speaks again from its next round.
+ if(!c?.said||g.done||g.people===g.players.length)return;
  const msg=pickTalk(talkFacts(g),c);
  if(!msg)return;
- c.count++;c.used.push(msg.key);c.last=msg.text;
- g.talk={i:msg.i,text:msg.text,at:n};
+ c.said[msg.key]=(c.said[msg.key]||0)+1;
+ g.talk={i:msg.i,text:msg.text};
 }
 function cpuView(g,i){
  const p=g.players[i];
@@ -3302,8 +3348,8 @@ function board(deal=false,move=null){
  const rivals=g.players.map((q,i)=>{
    if(i===j)return '';
    const m=q.last==='pass'?2:q.last?1:0;
-   const line=g.talk?.i===i?g.talk.text:q.last==='pass'?'止まった':q.rt?'次は2倍':q.hand.length+'枚';
-   return btn('read'+i,`<div class="portrait">${portrait(q,m)}</div><div class="speech${g.talk?.i===i?' talking':''}">${esc(line)}</div>
+   const words=wordsOf(g,i),line=words||(q.rt?'次は2倍':'');
+   return btn('read'+i,`<div class="portrait">${portrait(q,m)}</div><div class="speech${words?' talking':''}">${esc(line)}</div>
    ${backs(q,deal?'deal':move?.i===i&&move.card?'new':'')}<div class="who"><span class="${q.name.length>=6?'long':''}">${esc(q.name)}</span>${cups(owned(i))}</div>${trail(g.log,i,true)}`,'rival '+(g.turn===i?'active ':''),'aria-label="'+esc(q.name)+'の札を読む"');
  }).join('');
  const prompt=can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):(g.players[g.turn]?.name||p.name)+'の番';
@@ -3456,6 +3502,15 @@ function* specialCard(k,i=0){
    $('fx').querySelector('small').outerHTML=btn('ok','わかった','primary');yield* reading(1450);
  }else yield hold(rule?1250:1750,1000);
  clearFx();
+}
+// Each rival keeps its last words until the turn has gone round once.
+let lastWords={};
+function wordsOf(g,i){
+ const n=g.log.length,s=lastWords,last=g.talk;
+ if(s.past!==g.past||s.round!==g.round||n<s.n)lastWords={past:g.past,round:g.round,by:{}};
+ const by=lastWords.by;lastWords.n=n;
+ if(last&&by[last.i]?.text!==last.text)by[last.i]={text:last.text,n};
+ return by[i]&&n-by[i].n<g.players.length?by[i].text:'';
 }
 // Use the logo lettering with a single, width-constrained SVG line.
 function impact(word){
@@ -4666,7 +4721,7 @@ function netRender(v,old){
      const el=document.querySelector(`[data-do="read${i}"]`),line=el.querySelector('.speech');
      const off=seats[i]?.off;
      el.classList.toggle('off',!!off);
-     line.textContent=line.dataset.line=seats[i]?.sleep?'おやすみ中':g.talk?.i===i?g.talk.text:off?seats[i].left?'CPU代行':'切断中':q.last==='pass'?'止まった':q.rt?'次は2倍':TYPES.includes(q.last)?q.last+'を引いた':events[q.last]?'イベント':q.hand.length+'枚';
+     line.textContent=line.dataset.line=seats[i]?.sleep?'おやすみ中':wordsOf(g,i)||(off?seats[i].left?'CPU代行':'切断中':q.rt?'次は2倍':'');
      if(q.name.length>=4)el.querySelector('.who span').classList.add('long');
      const stamp=net.stamps.get(i);
      if(stamp?.end>Date.now()){

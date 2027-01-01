@@ -383,7 +383,22 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 .card[data-do^=del][aria-pressed=true]:after{content:'×';position:absolute;left:-4px;top:-5px;border-radius:50%;background:#ca1438;color:white;font:18px/22px d;width:23px;height:23px;border:2px solid white}
 .pile:disabled,.actions button:disabled{pointer-events:none}
 .total{position:relative}
-.formula{position:absolute;bottom:98%;left:50%;transform:translateX(-50%);font:clamp(13px,2dvh,20px)/1.1 r;color:#ffed6e}
+.formula{align-self:center;flex:none;padding:.16em .5em;border-radius:9px;background:linear-gradient(#fff07a,#ffc928);color:#141033;font:clamp(15px,2.3dvh,24px)/1.1 d;text-shadow:none;box-shadow:0 2px 0 #a8560a,0 0 12px #ffd83a99}
+.formula i{font-style:normal}
+.side{display:contents}
+@media(max-width:700px),(max-height:540px) and (orientation:landscape){
+ .total .side:has(.formula){display:flex;flex-direction:column;align-items:center;align-self:center;gap:3px;line-height:1}
+ .side .formula{font-size:13px;padding:.14em .45em .16em;border-radius:7px}
+ .playing .side:has(.formula) .taglimit{line-height:1}
+}
+.gauge .scores>div:first-child{flex:1 1 0;min-width:0}
+.gauge .scores .mineName{overflow:hidden;white-space:nowrap}
+.gauge .scores .mineName>*{flex:none}
+@media(max-width:359px),(max-width:600px) and (max-height:540px) and (orientation:landscape){
+ .side .formula{font-size:12px;letter-spacing:-.03em;padding-inline:.3em}
+ .gauge .scores,.gauge .scores .total{gap:3px}
+ .gauge .scores>div:last-child{line-height:1.05}
+}
 .track:before{content:'';position:absolute;top:0;bottom:0;left:var(--line);width:3px;background:#fff;box-shadow:0 0 3px #090820;z-index:1}
 .track.over i{background:linear-gradient(90deg,#ff843a,#ff1539 78%,#ff5986)}
 .track.over{box-shadow:0 0 0 2px #ff657a,0 0 22px #ff003b}
@@ -423,8 +438,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  
  .rival{gap:2px}
  .card .rank{min-height:25%;min-width:38%}
- .gauge:has(.formula){transform:translateY(5px)}
- .formula{bottom:96%}
  .rival .portrait{width:clamp(38px,6.4dvh,60px)}
 }
 @media(max-height:540px) and (orientation:landscape){
@@ -437,8 +450,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
  #board .hand.big .card{margin:0;width:44px;height:min(46%,58px);min-height:44px}
  .handnote{font-size:12px;line-height:1.1;height:auto;white-space:normal}
  .scores .total{gap:3px}
- .gauge:has(.formula){transform:translateY(5px)}
- .formula{font-size:12px}
  .row .face{width:22px}
  .row .name{font-size:12px}
  .row .points{font-size:16px}
@@ -890,6 +901,7 @@ details summary{cursor:pointer;min-height:44px}
 .scene .impact.ban{width:min(75%,43dvh,435px)}
 .scene .impact.buzz{width:min(90%,53dvh,520px)}
 .scene:has(.impact) .win{width:100%;display:flex;flex-direction:column;align-items:center}
+@media(orientation:landscape) and (max-height:540px){#fx .scene:has(.win .plusSix){gap:3px}#fx .scene:has(.primary) .win .combo img{height:min(19dvh,86px)}#fx .scene:has(.primary) .win .impact{width:min(30vw,42dvh)}#fx .win~p{line-height:1.2}#fx .scene:has(.win .plusSix) .primary{height:44px}}
 .scene:has(.impact) .combo{margin-top:8px}
 .scene .plusSix{font:min(16vw,9dvh,91px)/1.1 d;color:#fff561;-webkit-text-stroke:.095em #040823;paint-order:stroke fill;filter:drop-shadow(0 3px #ff9a00);transform:rotate(-5deg)}
 .scene:has(.impact) .advice{font:clamp(13px,4vw,20px)/1.45 r;text-wrap:balance;color:#fffacd}
@@ -1188,7 +1200,6 @@ details summary{cursor:pointer;min-height:44px}
  #board .gauge{grid-area:2/1/3/4;justify-self:center;width:min(100%,960px)}
  #board .scores{font-size:clamp(16px,2.25dvh,24px)}
  #board .scores .mineName{font-size:18px}
- #board .formula{bottom:93%;font-size:14px}
  #board .handarea{grid-area:3/1/4/4;width:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px;padding:6px 0}
  #board .handarea .hand{width:100%;height:100%;container-type:size;gap:clamp(6px,.75vw,14px)}
  #board .handarea .hand:not(.big) .card,#board .handarea:has(.warningHand) .hand:not(.big) .card{width:min(max(120px,18dvh),67cqh,calc(92cqw / var(--n)));max-width:none;margin:0;transform:rotate(calc(var(--tilt)*.45))}
@@ -1346,9 +1357,12 @@ details summary{cursor:pointer;min-height:44px}
  .home .settings .note{margin-top:5px}
  .home .settings .label{display:none}
  .home .hero{max-height:none;display:flex}
- .home .art{aspect-ratio:2;width:min(97%,182cqh)}
- .home .art .logo{width:65%;top:16%;left:0}
- .home .art .fan{inset:8% 0 0 62%}
+ .home .hero .art{aspect-ratio:auto;width:100%;height:100%}
+ .home .hero .art .logo{width:min(82%,146cqh);left:50%;top:auto;bottom:9%;transform:translateX(-50%) rotate(-5deg)}
+ .home .hero .art .fan{inset:2% 0 auto;align-items:start}
+ .home .hero .art .fan img{width:min(25%,45cqh);transform:rotate(-15deg) translate(16%,8%)}
+ .home .hero .art .fan img:nth-child(2){transform:none}
+ .home .hero .art .fan img:last-child{transform:rotate(15deg) translate(-16%,8%)}
  .home .deco,.home .tag{display:none}
  #board{grid-template-rows:19% 13% 27% 41%}
  #board .handarea{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:3px;padding:4px 0}
@@ -1543,6 +1557,11 @@ details summary{cursor:pointer;min-height:44px}
  #board .prompt button{flex:none}
 }
 @media(orientation:portrait) and (max-width:700px){.playing header #nav .txt{height:48px}}
+@media(orientation:portrait) and (max-width:359px){
+ .playing header .brand{display:none}
+ .playing header #nav .txt small{letter-spacing:-.05em;white-space:nowrap}
+ .playing header #nav .barName{display:block}
+}
 @media(orientation:portrait) and (max-width:410px){
  .playing header .brand:has(.discard)+#nav .txt>span{width:100%}
  .playing header .brand:has(.discard)+#nav .txt small{white-space:nowrap;line-height:1.05;letter-spacing:-.06em}
@@ -1559,6 +1578,7 @@ details summary{cursor:pointer;min-height:44px}
 .result .points small,.result .points .banname{font-size:clamp(13px,1.9dvh,19px)}
 .result .verdict{font-size:clamp(13px,1.9dvh,20px);line-height:1.17}
 .result .verdict span{color:var(--cyan)}
+.verdict .role{display:inline-block}
 @media(min-width:950px),(orientation:landscape){
  .result .row[role=button] .cards{padding:0 45% 0 0}
  .result .row .verdict{left:auto;right:0;width:53%;bottom:50%;transform:translateY(50%);text-align:left}
@@ -1570,9 +1590,8 @@ details summary{cursor:pointer;min-height:44px}
  .result h2{font-size:clamp(20px,4dvh,30px)}
  .result .row .cards{height:100%}
  .resultRows .row:not([role=button]){height:16.6dvh}
- .result .row[role=button] .cards{padding-bottom:33px}
- .result .row[role=button]:has(.verdict br){height:max(100px,16dvh)}
- .result .row[role=button] .cards:has(.verdict br){padding-bottom:63px}
+ .result .row[role=button] .cards{padding-bottom:calc(var(--v,30px) + 3px)}
+ .result .row[role=button]{min-height:calc(var(--v,30px) + 53px)}
  .result .verdict{letter-spacing:-.05em}
  .result .points .banname{line-height:1.1}
  .result .primary{height:45px}
@@ -1586,7 +1605,7 @@ details summary{cursor:pointer;min-height:44px}
  .result .primary{height:44px;width:100%;max-width:none;grid-area:3/2}
  .result:not(:has(.award)) .primary{grid-column:1/-1;width:70%;justify-self:center}
  .resultRows .row{height:clamp(44px,calc((100dvh - 144px)/var(--rows) - 2px),80px)}
- .resultRows .row:has(.verdict br){min-height:48px}
+ .resultRows .row:has(.verdict br){min-height:max(48px,calc(var(--v,0px) + 4px))}
  .resultRows .row:has(.verdict br~br){height:max(64px,calc((100dvh - 144px)/var(--rows) - 2px))}
  .resultRows .row .cards{padding-right:45%}
  .result .row .verdict{width:55%;font-size:13px}
@@ -3020,10 +3039,10 @@ function portrait(p,m=0){
 function face(i,m=0,color){
  if(i>=4||i===0)return mascot(i?i-4:badges[4],m);
  const bg=color||'#ffeb55',hair=['#402d6d','#183975','#792354','#c63919'][i];
- const cuts=['M9 33Q10 1 36 9L54 6 48 14Q70 19 62 39L48 25 29 32 34 24Z','M9 41Q0 7 34 6Q68 2 62 43L51 26 47 32 40 23 34 30 23 24Z','M6 51Q-2 9 31 8Q69 1 66 51L54 56 52 26 42 32 43 22Q31 33 18 32L16 58Z','M8 43 2 23 13 24 9 10 27 16 40 3 44 15 63 9 57 24 68 24 61 44 50 29 40 35 32 27 18 34Z'];
+ const cuts=['M9 33Q10 1 36 9L54 6 48 14Q70 19 62 39L48 25 29 32 34 24Z','M9 41Q0 7 34 6Q68 2 62 43L51 26 47 32 40 23 34 30 23 24Z','M6 51Q1 6 36 6Q71 6 66 51L55 57 54 27 44 33 45 22Q32 33 18 32L17 57Z','M8 43 2 23 13 24 9 10 27 16 40 3 44 15 63 9 57 24 68 24 61 44 50 29 40 35 32 27 18 34Z'];
  const eyes=m===3?'M20 36l7 4-7 4m31-8-7 4 7 4':m===4||m===2?'M19 41q5-8 10 0m13 0q5-8 10 0':m===1?'M20 36l8 3m15 0 8-3M25 40v3m21-3v3':'M25 38v5m21-5v5';
  const mouth=['M30 50q6 5 12 0','M30 49q6 8 13-1Z','M31 51h10','M29 54q7-14 14 0Z','M26 48h20q-9 18-20 0Z'][m];
- return svg(`<g stroke="#070b25" stroke-width="2.6"><circle cx="36" cy="36" r="34" fill="${bg}"/><path d="M15 61q20-19 42 0-18 17-42 0Z" fill="${hair}"/><ellipse cx="36" cy="36" rx="25" ry="26" fill="#ffd2ab"/><path fill="${hair}" d="${cuts[i]}"/><path stroke-width="3.3" d="${eyes}"/><path fill="#ff5162" d="${mouth}"/>${i===1?'<circle cx="25" cy="40" r="9"/><circle cx="46" cy="40" r="9"/><path d="M34 39h3"/>':i===2?'<path fill="#ffdf45" d="m52 13 4 4 6-1-3 6 3 5-7-1-4 4v-6l-6-4 6-1Z"/>':''}</g>`,'face','0 0 72 72');
+ return svg(`<g stroke="#070b25" stroke-width="2.6"><circle cx="36" cy="36" r="34" fill="${bg}"/><path d="M15 61q20-19 42 0-18 17-42 0Z" fill="${hair}"/><ellipse cx="36" cy="36" rx="25" ry="26" fill="#ffd2ab"/><path fill="${hair}" d="${cuts[i]}"/><path stroke-width="3.3"${i===2?' transform="translate(.5)"':''} d="${eyes}"/><path fill="#ff5162" d="${mouth}"/>${i===1?'<circle cx="25" cy="40" r="9"/><circle cx="46" cy="40" r="9"/><path d="M34 39h3"/>':i===2?'<path fill="#ffdf45" d="m52 13 4 4 6-1-3 6 3 5-7-1-4 4v-6l-6-4 6-1Z"/>':''}</g>`,'face','0 0 72 72');
 }
 const cups=n=>'<span class="cups" aria-label="トロフィー'+n+'枚">'+[1,2,3].map(k=>k<=n?'<i>'+icon('cup')+'</i>':icon('cup')).join('')+'</span>';
 const spoken=t=>t.replaceAll('BURST','バースト').replaceAll('BUZZ','バズ').replaceAll('BAN','バン');
@@ -3046,7 +3065,7 @@ function scrub(){
  state.tableFocus=null;
  hideTip();state.ruleGate=false;
  if(modal.open)modal.close();
- clearDialog();clearFx();$('main').replaceChildren();tell('');
+ clearDialog();clearFx();$('main').removeAttribute('class');$('main').replaceChildren();tell('');
  parts=[];ctx.clearRect(0,0,canvas.width,canvas.height);
  state.message='';state.breaking=false;
  $('app').style.setProperty('--heat','#1a53b5');$('app').style.setProperty('--hot','#4be9ff');
@@ -3411,8 +3430,8 @@ function board(deal=false,move=null){
  const picking=del&&state.phase==='input'&&g.turn===j&&!g.done;
  const can=g.turn===j&&!g.done&&state.phase==='input';
  nav(g);
- $('app').style.setProperty('--heat',g.party?'#1a53b5':a>.85?'#b21940':a>.6?'#bc5214':'#1a53b5');
- $('app').style.setProperty('--hot',g.party?'#4be9ff':a>.85?'#ff6b72':a>.6?'#ffb936':'#4be9ff');
+ $('app').style.setProperty('--heat',net.active?'#1a53b5':a>.85?'#b21940':a>.6?'#bc5214':'#1a53b5');
+ $('app').style.setProperty('--hot',net.active?'#4be9ff':a>.85?'#ff6b72':a>.6?'#ffb936':'#4be9ff');
  // Keep the award hidden until every hand has been revealed.
  const owned=i=>g.players[i].trophies-(g.result?.rows[i].change||0);
  const rivals=g.players.map((q,i)=>{
@@ -3424,11 +3443,11 @@ function board(deal=false,move=null){
  }).join('');
  const prompt=can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):(g.players[g.turn]?.name||p.name)+'の番';
  const stat=state.breaking?'計測中…':e.burst?overBy(e.raw,p.limit):'';
- const formula=e.bonus&&!e.disqualified?`<small tabindex="0" class="formula" data-tip="${e.buzz.map(x=>x.name+'　'+x.reason).join(' ')}">${e.raw}＋役${e.bonus}＝${e.score}点</small>`:'';
+ const formula=e.bonus&&!e.disqualified?`<small tabindex="0" class="formula" aria-label="BUZZで プラス${e.bonus}点" data-tip="${e.buzz.map(x=>x.name+'　'+x.reason).join(' ')}"><i>BUZZ </i>＋${e.bonus}</small>`:'';
  
  $('main').innerHTML=`<div id="board" class="${can?'':'waiting'}"><div class="rivals">${rivals}</div>
  <div class="gauge"><div class="scores"><div><span class="mineName">${portrait(p)+esc(p.name)}</span>${cups(owned(j))}</div>
- <div class="total">${formula}<b id="sum">${e.raw}</b> バズ <span class="taglimit">上限 ${p.limit}</span></div><div><span id="marginText">${stat}</span>残り ${g.rule.draws-p.draws} 回</div></div>
+ <div class="total"><b id="sum">${e.raw}</b> バズ <span class="side">${formula}<span class="taglimit">上限 ${p.limit}</span></span></div><div><span id="marginText">${stat}</span>残り ${g.rule.draws-p.draws} 回</div></div>
  <div class="track" role="meter" aria-label="バズ" aria-valuenow="${Math.max(0,e.raw)}" aria-valuemax="${Math.max(p.limit,e.raw)}" style="--line:${100/meterScale}%"><i style="transform:scaleX(${Math.max(0,Math.min(1,a/meterScale))})"></i></div></div>
  <div class="handarea"><div class="hand ${p.hand.length>=7?'big':''}" style="--n:${p.hand.length};--cols:${Math.ceil(p.hand.length/2)}">${p.hand.map((c,i)=>btn((can&&del?'del':'view')+i,pic(c)+'<span class="rank">'+value(c)+'</span>'+caption(c),'card '+(deal?'deal':move?.i===j&&move.card&&i===p.hand.length-1?'incoming':''),`style="--tilt:${(i-(p.hand.length-1)/2)*2}deg;animation-delay:${deal?i*.14:0}s" aria-label="${base(c)} ${META[base(c)][0]} ${value(c)}"`)).join('')}</div>
  <div class="handnote${e.disqualified?' warningHand':''}">${handNote(g,j,e)}</div></div>
@@ -3511,7 +3530,10 @@ function note(f,len=.1,type='sine',amp=.16,delay=0,end=f){
  v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(amp,t+.009);v.gain.exponentialRampToValueAtTime(.001,t+len);
  o.connect(v);v.connect(master);o.start(t);o.stop(t+len+.01);
 }
+// Passing one phone round: the others can hear it, so sounds that tell what the hand holds stay silent.
+const secretTurn=()=>!net.active&&!!state.g?.party&&state.viewer!==null;
 function sfx(k){
+ if(secretTurn()&&['beat','stamp','fire','win'].includes(k))return;
  if(k==='draw')note(240,.21,'triangle',.25,0,920);
  if(k==='flip'){note(1500,.07,'triangle',.24,0,380);note(750,.16,'sine',.18,.045)}
  if(k==='beat'){note(105,.16,'sine',.65,0,42);note(90,.13,'sine',.4,.13,39)}
@@ -3620,14 +3642,14 @@ function danger(loss,limit){
 function celebrate(role){
  const g=state.g,h=g.players[state.viewer].hand.map(base);
  const cards=role===BUZZ[0][0]?['L4','M2','M3']:role===BUZZ[1][0]?['M3','M5','M6']:['L-1','L0',h.filter((c,i)=>c[0]==='L'&&i!==h.indexOf('L-1')&&i!==h.indexOf('L0'))[0]];
- scene(`<div class="win">${impact('BUZZ')}<div class="plusSix" aria-label="プラス6点">+6</div><div class="combo">${cards.map(c=>pic(c)).join('')}</div></div><h2 tabindex="0" data-tip="${BUZZ.find(x=>x[0]===role)[1]}">${role}</h2><p>${role===BUZZ[2][0]?'見せる相手を考えた投稿！<br>でも、だれかが広めることもあるよ。':'上限はそのまま'}</p>`,'タップで早送り','バズ！ プラス6点。'+role+'。上限はそのまま');scatter('confetti');sfx('win');
+ scene(`<div class="win">${impact('BUZZ')}<div class="plusSix" aria-label="プラス6点">+6</div><div class="combo">${cards.map(c=>pic(c)).join('')}</div></div><h2 tabindex="0" data-tip="${BUZZ.find(x=>x[0]===role)[1]}">${role}</h2><p>${role===BUZZ[2][0]?'見せる相手を考えた投稿！<br>でも、だれかが広めることもあるよ。':'上限はそのまま'}</p>${net.active?'':btn('ok','わかった','primary')}`,net.active?'タップで早送り':'','バズ！ プラス6点。'+role+'。上限はそのまま');scatter('confetti');sfx('win');
 }
 function roll(node,from,to){
  if(!node)return;
  let last=from;node.textContent=from;
  state.tick=f=>{
    let v=Math.round(from+(to-from)*f);node.textContent=v;
-   if(v!==last){last=v;note(450+v*22,.063,'triangle',.13)}
+   if(v!==last){last=v;if(!secretTurn())note(450+v*22,.063,'triangle',.13)}
  };
 }
 // Only final rows get a detail action. The deal and partial reveal never build it.
@@ -3636,9 +3658,11 @@ function verdict(e,p){
  const reasons=e.bans.map(b=>['実名＋'+(p.hand.some(c=>base(c)==='M7')?'制服':'自撮り'),'実名＋不満','不満＋炎上狙い'][BAN.findIndex(r=>r[0]===b.name)]+' → '+b.name);
  if(e.bans.length&&!e.burst)reasons.unshift(terms+'＝'+e.raw+'（上限'+p.limit+'）');
  if(e.burst)reasons.unshift(terms+'＝'+e.raw+' → 上限'+p.limit+'を超えて BURST!');
- if(!e.disqualified)reasons.push((e.bonus?e.raw+'＋役'+e.bonus:terms)+'＝'+e.score+'点');
+ if(!e.disqualified)reasons.push(...e.buzz.map(b=>['曲＋趣味＋おすすめ','おすすめ＋テスト＋部活','匿名＋鍵垢＋LOW'][BUZZ.findIndex(r=>r[0]===b.name)]+' → <i class="role">'+b.name+'</i>'),(e.bonus?e.raw+'＋役'+e.bonus:terms)+'＝'+e.score+'点');
  return reasons.join('<br>');
 }
+const verdictSize=new ResizeObserver(a=>a.forEach(x=>fitVerdict(x.target)));
+function fitVerdict(v){v.closest('.row')?.style.setProperty('--v',v.offsetHeight+'px')}
 function explainRow(i){
  if(!document.querySelector('.result [data-do=next]'))return;
  const g=state.g,p=g.players[i],e=g.result.rows[i],h=p.hand;
@@ -3817,6 +3841,8 @@ function results(g,upTo,final=false){
  }).join('')}</div>
  <div class="award">${!final?revealText(g,upTo):tie?[...new Set(leaders.map(i=>g.players[i].trophies))].sort().map(n=>pic('trophy-'+tiers[n],'deal')).join('')+'<span>'+encore+(gold&&'<br>'+gold)+'</span>':!wp?'<div class="encore">'+icon('cup')+encore+(leaders.length?'':'<small>次は上限を守って再挑戦！</small>')+'</div>':pic('trophy-'+tiers[n],'deal')+'<span>'+praise+'フォロワー'+followers[n]+'！<br>'+['','銀を獲得','金を獲得！ 次は上限−1','ダイヤを獲得'][n]+'</span>'}</div>
  ${final?btn('next',g.winner===null?'次のラウンド':'優勝を見る','primary'):''}</div>`;
+ verdictSize.disconnect();
+ document.querySelectorAll('.result .verdict').forEach(v=>{fitVerdict(v);verdictSize.observe(v)});
  if(!final){
    const open=document.querySelector('.resultRows .opening');
    if(open)open.parentNode.scrollTop=open.offsetTop-open.parentNode.offsetTop+open.offsetHeight-open.parentNode.clientHeight;
@@ -4013,29 +4039,29 @@ function* match(g){
        scene('<div class="bigword stamp" style="color:var(--cyan)">STOP</div><h2>'+before.raw+' バズで止まる！</h2>','');yield 500;clearFx();
      }else if(move.card&&(human||move.card.endsWith('*'))){
        const c=move.card,d=META[base(c)];
-       flipScene(c,!human?esc(q.name)+'が公開！':drawTitle(g.party?0:r),!human?'数字が2倍！':!g.party&&risk&&chance&&!before.disqualified?odds(chance):'どうなる…？',a,g.party?0:r);
-       yield* suspense(g.party?0:r);
+       flipScene(c,!human?esc(q.name)+'が公開！':drawTitle(r),!human?'数字が2倍！':risk&&chance&&!before.disqualified?odds(chance):'どうなる…？',a,r);
+       yield* suspense(r);
        turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(1250,1000);clearFx();
      }
      const after=evaluate(me.hand,me.limit);
      state.message=!human?q.name+(move.removed?'が投稿削除':a==='pass'?'はストップ':move.event?'がイベント':('が'+({L:'LOW',M:'MID',H:'HIGH'})[a]+'を投稿')):a==='pass'?'ストップ！':move.removed?'削除したよ！':'投稿完了！';
-     state.breaking=!g.party&&privateTurn&&!before.burst&&after.burst;
+     state.breaking=privateTurn&&!before.burst&&after.burst;
      if(state.breaking)state.message='バズを集計中…';
      board(false,move);
      if(!human){
        tell(state.message);sfx(a==='pass'?'stop':'draw');
        if(!privateTurn||after.raw===before.raw)yield watch?145:430;
      }
-     if(privateTurn&&!g.party&&after.raw!==before.raw)yield* meter(before,after,me);
+     if(privateTurn&&after.raw!==before.raw)yield* meter(before,after,me);
      state.breaking=false;
      if(privateTurn){
        const fresh=after.buzz.filter(x=>!before.buzz.some(y=>x.name===y.name));
        if(!g.party)for(const x of [...fresh,...after.bans])book.add(x.name);
        if(!g.party&&(fresh.length||after.bans.length))save('book',[...book]);
-       if(!g.party&&after.disqualified&&!before.disqualified){
+       if(after.disqualified&&!before.disqualified){
          danger({...after,hand:me.hand},me.limit);if(after.bans.length)yield* reading(2400);else yield hold(1450);clearFx();
-       }else if(!g.party&&!after.disqualified){
-         for(const x of fresh){celebrate(x.name);yield x.name===BUZZ[2][0]?2600:1530;clearFx()}
+       }else if(!after.disqualified){
+         for(const x of fresh){celebrate(x.name);yield* reading(x.name===BUZZ[2][0]?2600:1530);clearFx()}
          if(after.raw===me.limit&&before.raw!==me.limit){
            scene('<div class="win"><div class="bigword">'+me.limit+'</div></div><h2>ぴったり！</h2>');sfx('win');scatter('confetti',56);yield 1330;clearFx();
          }
@@ -4615,7 +4641,7 @@ function* netScenes(v,old,acted){
    if(after.disqualified&&!before.disqualified){
      danger({...after,hand:p.hand},p.limit);yield hold(after.bans.length?2600:1450,900);clearFx();
    }else if(!after.disqualified){
-     for(const x of fresh){celebrate(x.name);yield x.name===BUZZ[2][0]?2600:1530;clearFx()}
+     for(const x of fresh){celebrate(x.name);yield hold(2600,900);clearFx()}
      if(after.raw===p.limit&&before.raw!==p.limit){
        scene('<div class="win"><div class="bigword">'+p.limit+'</div></div><h2>ぴったり！</h2>');sfx('win');scatter('confetti',56);yield 1330;clearFx();
      }

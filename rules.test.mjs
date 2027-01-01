@@ -146,6 +146,13 @@ test('紹介は同率トップ全員から。合計が上限以内でもBANに�
  const m=R.advance(g,'E');assert.equal(m.taken.length,2);assert.equal(g.players[0].out,false);R.roundEnd(g);assert.equal(g.players[0].loss.bans[0].name,'炎上連鎖BAN');
  assert.ok(g.players.slice(1).every(p=>p.hand.length===0));
 });
+test('紹介で1人から動くのは、1ラウンドに1枚まで（同点の1位が何人いても1人1枚）',()=>{
+ for(const n of [2,3,4])for(let k=0;k<400;k++){
+  const g=R.createGame(n,Math.random,2,1,0);g.players.forEach(p=>p.trophies=Math.floor(Math.random()*3));R.startRound(g);const lost=Array(n).fill(0);
+  while(!g.done){const acts=R.legalActions(g),m=R.advance(g,acts[Math.floor(Math.random()*acts.length)]);for(const x of m.taken)lost[x.j]++}
+  assert.ok(Math.max(...lost)<=1,String(lost));
+ }
+});
 test('紹介は全員ゼロ・自分もトップなら移動なし。BANの組から1枚取られると復帰',()=>{
  for(const t of [0,1]){const g=eventGame('influencer');g.players[0].trophies=g.players[1].trophies=t;
  assert.equal(R.advance(g,'E').taken.length,0)}

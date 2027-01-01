@@ -1648,6 +1648,42 @@ dialog .entry b,dialog .fieldInfo :is(h3,.chip){font-size:clamp(14px,2dvh,19px)}
  .dialogContent:has(>.detail) :is(p,h3),.fieldInfo :is(p,h3){margin:5px 0;font-size:15px;line-height:1.36}
  .fieldInfo .stock{justify-content:flex-start}
 }
+/* On a big desktop window the title art and the setup panel stop growing at a comfortable size. */
+@media(min-width:1400px) and (min-height:720px) and (pointer:fine){
+ .home{padding-bottom:3dvh;width:min(94vw,1210px);grid-template-columns:570px 570px;justify-content:space-between}
+ .home .art{width:min(100%,79dvh)}
+ .settings{--row:50px;gap:9px}
+ .home .settings .modes .choice{height:60px}
+ .home .settings .formats .choice{height:54px;font-size:18px}
+ .home .settings .castPicker.one .castCard{height:112px}
+ .home .settings .primary{height:56px;font-size:25px}
+ .home .settings .label{font-size:17px;margin-bottom:6px}
+}
+@media(min-width:1400px) and (min-height:820px) and (pointer:fine){
+ .home{padding-bottom:8dvh}
+ .settings{--row:54px;gap:12px}
+ .home .settings .modes .choice{height:64px}
+ .home .settings .formats .choice{height:58px}
+ .home .settings .primary{height:62px;font-size:26px}
+}
+@media(min-width:1900px) and (min-height:1000px) and (pointer:fine){
+ .home{width:1340px;grid-template-columns:630px 620px}
+ .settings{--row:58px;gap:14px}
+ .home .settings .modes .choice{height:70px}
+ .home .settings .formats .choice{height:64px;font-size:20px}
+ .home .settings .primary{height:68px;font-size:28px}
+}
+.transfer small{display:flex;align-items:center;justify-content:center;gap:2px 6px;font-size:max(14px,1em);line-height:1.15;overflow-wrap:anywhere}
+.transfer small :is(.cpuFace,svg){width:clamp(26px,4.6dvh,42px);height:auto;flex:none}
+.transfer small .cpuFace svg{width:100%}
+@media(orientation:portrait){.transfer small{flex-direction:column}}
+@media(max-height:540px) and (orientation:landscape){
+ .transfer{gap:10px}
+ .transfer>div{width:min(30vw,190px)}
+ .transfer img{width:min(100%,24dvh);margin:5px auto}
+ .transfer small :is(.cpuFace,svg){width:22px}
+ .scene h2:has(+.transfer) br{display:none}
+}
 </style></head><body>
 <div id="app">
 <div id="world"><div class="rays"></div><div class="dots"></div><div class="sky"></div></div>
@@ -1762,7 +1798,7 @@ const CAST=[
   chat:['お茶、|こぼした…','本、|あと3ページ','…消しゴム、|どこ？','ねこ舌なんだ','…ひとりごと','静電気、|こわい','今、いい所|なのに'],
   high:['…無茶するね','その勇気、|ほしい','見てる方が|こわい'],mid:['…手がたいね','いい選択…','メモしておく'],low:['…堅実だね','気が合うかも','ゆっくり|派なんだ'],
   again:['ここで|再開…？','…もう一枚か'],stop:['…賢い','引き際、|きれい','…先に|休むの？'],end:['そろそろ|かな…','静かに|なったね'],
-  event:['さて、|どうなる？','…やな予感','使い時、|うまい…'],big:['…大きな札だ','思い切ったね'],small:['小さい札か…','…意味が|あるはず'],
+  event:['さて、|どうなる？','…やな予感','使い時、|うまい…'],big:['…大きい|カードだ','思い切ったね'],small:['小さい|カードか…','…意味が|あるはず'],
   retry:['…また|攻めるんだ','折れない心…'],push:['連勝も|あるかな…','…勢いがある']}}
 ];
 // | marks where a narrow bubble may break the line: a zero-width space on the screen.
@@ -2962,7 +2998,7 @@ function reset(){
  if(master){master.disconnect();master=ac.createGain();master.gain.value=.48;master.connect(ac.destination)}Object.assign(state,{phase:'home',iter:null,g:null,wait:0,fast:false,ms:0,tick:null,minimum:0,skipAt:-Infinity,guardUntil:0,gateAt:0,lines:new Map(),message:'',held:false,breaking:false});clearFx();parts=[];ctx.clearRect(0,0,canvas.width,canvas.height)}
 
 const events={
- delete:['投稿削除','手札を1枚選んで「この1枚を消す」を押そう。消した札はすぐ場に表で出すよ。'],
+ delete:['投稿削除','手札を1枚選んで「この1枚を消す」を押そう。消したカードは、表にして場に出すよ。'],
  rt:['リツイート爆増','次に引く数字は2倍！ その1枚はみんなに公開。'],
  influencer:['インフルエンサー紹介','トロフィーが最多の人から、ランダムに1枚ずつもらう。自分がトップなら変化なし。'],
  reply:['リプライ祭り','全員が、好きな山からもう1枚！ 残り回数はそのまま。']
@@ -3077,7 +3113,7 @@ function fieldInfo(){
  </div>`);
 }
 function faceUp(g){
- return discards(g).map(c=>`<div class="faceUp">${pic(c)}<span>投稿削除で場に出た札<br><b>${base(c)}${c.endsWith('*')?' ×2':''}　${value(c)} バズ</b><br>${META[base(c)][0]}</span></div>`).join('');
+ return discards(g).map(c=>`<div class="faceUp">${pic(c)}<span>投稿削除で場に出たカード<br><b>${base(c)}${c.endsWith('*')?' ×2':''}　${value(c)} バズ</b><br>${META[base(c)][0]}</span></div>`).join('');
 }
 function playerRecord(i){
  const g=state.g;
@@ -3153,12 +3189,12 @@ function inspectHand(i){
    `<div class="entry ${t}">${pic('back-'+t)}<b>${labels[t]} ×${n}</b>（${ranges[t]}）</div>`).join('');
  const content=`<div class="reading">${lines}
  ${info.shown.map(c=>'<div class="entry">'+pic(c)+'公開中　'+base(c)+' ×2 ＝ '+value(c)+'</div>').join('')}
- ${given.map(c=>'<div class="entry">'+pic(c)+'わたした札　'+base(c)+'</div>').join('')}
+ ${given.map(c=>'<div class="entry">'+pic(c)+'わたしたカード　'+base(c)+'</div>').join('')}
  <h3>手札 ${q.hand.length}枚　上限 ${q.limit}　残り ${g.rule.draws-q.draws}回</h3>
  <div class="guess">合計 ${r.min}〜${r.max}　<b>だいたい${r.about}</b></div>
- <p>見えた札を引いた残りの平均だよ。役の＋6点や、BAN・バーストは考えていないよ。</p></div>
+ <p>見えたカードを除いた残りの平均だよ。役の＋6点や、BAN・バーストは考えていないよ。</p></div>
  <div class="journal"><h3>このラウンドの行動</h3><small>${(g.round-1)%g.players.length===i?'先手　':''}${g.mode===2?(q.used?'イベント使用済み':'イベント未使用'):''}</small>${trail(g.log,i)}${faceUp(g)}${historyHTML(g,i)}</div>`;
- dialog(esc(q.name)+'の札を読む',content+btn('close','もどる','sub cancel'));
+ dialog(esc(q.name)+'の手札を読む',content+btn('close','もどる','sub cancel'));
 }
 function publicBoard(g,kind='cpu',i=g.turn){
  const q=g.players[i],end=kind==='open',ready=kind==='show'||kind==='mail';
@@ -3172,7 +3208,7 @@ function publicBoard(g,kind='cpu',i=g.turn){
    ${backs(p)}<span class="status">${p.hand.length}枚<small>${status}</small></span>${trail(g.log,k,true)}`,'player '+(!end&&i===k?'current ':''));
  }).join('')}</div>
  <div class="news">${esc(state.publicLog||'全員に LOW と MID を1枚ずつ配ったよ')}${g.talk?'<div class="tableTalk">'+esc(g.players[g.talk.i].name)+'「'+esc(g.talk.text)+'」</div>':''}</div>
- ${ready?btn('show',esc(q.name)+'です。'+(kind==='mail'?'お知らせを見る':'手札を見る'),'primary'):'<b class="waitline">'+(end?'みんなで見よう！':'札をタップして、合計を予想！')+'</b>'}</div>`;
+ ${ready?btn('show',esc(q.name)+'です。'+(kind==='mail'?'お知らせを見る':'手札を見る'),'primary'):'<b class="waitline">'+(end?'みんなで見よう！':'カードをタップして、合計を予想！')+'</b>'}</div>`;
  tell($('main').innerText.replace(document.querySelector('.tableTalk')?.innerText||'',''));
 }
 function watching(g){
@@ -3355,7 +3391,7 @@ function markDeletion(){
  }
  const c=p.hand[selected];
  confirm.disabled=!c;
- document.getElementById('deleteChoice').textContent=c?META[base(c)][0]+'　'+value(c)+' バズ':'消したい札を選んでね';
+ document.getElementById('deleteChoice').textContent=c?META[base(c)][0]+'　'+value(c)+' バズ':'消したいカードを選んでね';
 }
 function board(deal=false,move=null){
  const active=document.activeElement;
@@ -3376,7 +3412,7 @@ function board(deal=false,move=null){
    const m=q.last==='pass'?2:q.last?1:0;
    const words=wordsOf(g,i),line=words||(q.rt?'次は2倍':'');
    return btn('read'+i,`<div class="portrait">${portrait(q,m)}</div><div class="speech${words?' talking':''}">${esc(line)}</div>
-   ${backs(q,deal?'deal':move?.i===i&&move.card?'new':'')}<div class="who"><span class="${q.name.length>=6?'long':''}">${esc(q.name)}</span>${cups(owned(i))}</div>${trail(g.log,i,true)}`,'rival '+(g.turn===i?'active ':''),'aria-label="'+esc(q.name)+'の札を読む"');
+   ${backs(q,deal?'deal':move?.i===i&&move.card?'new':'')}<div class="who"><span class="${q.name.length>=6?'long':''}">${esc(q.name)}</span>${cups(owned(i))}</div>${trail(g.log,i,true)}`,'rival '+(g.turn===i?'active ':''),'aria-label="'+esc(q.name)+'の手札を読む"');
  }).join('');
  const prompt=can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):(g.players[g.turn]?.name||p.name)+'の番';
  const stat=state.breaking?'計測中…':e.burst?overBy(e.raw,p.limit):'あと '+(p.limit-e.raw);
@@ -3389,8 +3425,8 @@ function board(deal=false,move=null){
  <div class="handarea"><div class="hand ${p.hand.length>=7?'big':''}" style="--n:${p.hand.length};--cols:${Math.ceil(p.hand.length/2)}">${p.hand.map((c,i)=>btn((can&&del?'del':'view')+i,pic(c)+'<span class="rank">'+value(c)+'</span>'+caption(c),'card '+(deal?'deal':move?.i===j&&move.card&&i===p.hand.length-1?'incoming':''),`style="--tilt:${(i-(p.hand.length-1)/2)*2}deg;animation-delay:${deal?i*.14:0}s" aria-label="${base(c)} ${META[base(c)][0]} ${value(c)}"`)).join('')}</div>
  <div class="handnote${e.disqualified?' warningHand':''}">${handNote(g,j,e)}</div></div>
  <div class="dock"><div class="prompt"><div class="direction"><b><span class="turnName">${can?esc(p.name)+'の番　':''}</span>${esc(prompt)}</b></div>
- ${btn('risk','めやす '+(risk?'ON':'OFF'),'','title="引いた直後の危険のめやす（自分の手札と見えた札から計算）" aria-pressed="'+risk+'"')}</div>
- ${picking?`<div class="deletePick"><strong id="deleteChoice" aria-live="polite"></strong><span>別の札を押すと選び直せるよ</span>
+ ${btn('risk','めやす '+(risk?'ON':'OFF'),'','title="引いた直後の危険のめやす（自分の手札と見えたカードから計算）" aria-pressed="'+risk+'"')}</div>
+ ${picking?`<div class="deletePick"><strong id="deleteChoice" aria-live="polite"></strong><span>別のカードを押すと選び直せるよ</span>
  ${btn('confirmDel','この1枚を消す','primary','disabled')}</div>`:`<div class="piles">${TYPES.map((t,i)=>{
    const info=pileInfo(g,t,legal.includes(t));
    return btn(t,`<div class="deck">${pic('back-'+t)}<b>${['LOW','MID','HIGH'][i]}</b><i>${['−1〜4','2〜7','5〜10'][i]}</i>${buzzTag(g,t,legal.includes(t))}</div><small style="color:${info.color}">${info.text}</small>`,'pile',`style="--tone:${['#53edff','#6bfa99','#ff7988'][i]}" ${legal.includes(t)?'':'disabled'}`);
@@ -3605,7 +3641,7 @@ function explainRow(i){
  }).join('');
  const reasons=[...e.bans,...e.buzz].map(b=>'<p><b>'+b.name+(!e.buzz.includes(b)?'':e.disqualified?'（失格なので加点なし）':' ＋6')+'</b>　'+b.reason+'</p>').join('');
  const content=`<div class="explanation"><div class="caseCards">${cards}</div>
- <p id="casePost">札を押すと投稿を読めるよ</p>
+ <p id="casePost">カードを押すと投稿を読めるよ</p>
  <h3>${h.map(c=>value(c)<0?'(−'+Math.abs(value(c))+')':value(c)).join(' ＋ ')} ＝ <span>${e.raw} バズ</span></h3>
  <p>上限 ${p.limit}　${e.burst?'BURST! '+overBy(e.raw,p.limit):''}　${e.disqualified?'失格':e.raw+' ＋ 役 '+e.bonus+' ＝ '+e.score+'点'}</p>
  ${reasons}<h3>このラウンドの行動</h3>${trail(g.log,i)}</div>`;
@@ -3658,74 +3694,74 @@ function titleFacts(g,i){
 const phrases=s=>s.replace(/「[^」\n]*」[をが]?|[^。、！？／「\n]+[。、！？／]*/g,'<span class="phrase">$&</span>');
 const cardName=c=>'「'+META[base(c)][0].replace(/（.*）/,'')+'」';
 const portion=(f,t)=>f.draws>=5?f[t]/f.draws:0;
-const often=(c,name,line)=>[name,12,f=>f.cards[c]>=3&&f.cards[c]===Math.max(...Object.values(f.cards)),f=>cardName(c)+'が'+f.cards[c]+'回。'+line];
+const often=(c,name,line)=>[name,12,f=>f.cards[c]>=3&&f.cards[c]===Math.max(...Object.values(f.cards)),f=>cardName(c)+'が'+f.cards[c]+'回も来た。'+line];
 // [title, weight, does it fit, why]. A rare deed weighs more. Each title goes to one player a game.
 const TITLES=[
- ['奇跡の大逆転王',900,f=>f.win&&f.behind,f=>'相手はあと1枚、自分は0枚。そこから、まさかの優勝！'],
+ ['奇跡の大逆転王',900,f=>f.win&&f.behind,f=>'相手は優勝まであと1枚、自分は0枚。そこから、まさかの大逆転！'],
  ['イベント皆勤賞',150,f=>Object.keys(f.events).length===4,f=>'4種類のイベントを、ぜんぶ使った。'],
  ['燃えても立つ不死鳥',400,f=>f.win&&f.fires>=3&&f.fires,f=>'失格'+f.fires+'回。それでも優勝したのは、この人。'],
- ['最速バズり王',300,f=>f.win&&f.n===3,f=>'3ラウンド続けて勝って、そのまま優勝。これより早くは終われない。'],
- ['手札であおげる人',40,f=>f.hand>=7&&f.hand,f=>'手札が'+f.hand+'枚。うちわにすると、すずしい。'],
+ ['最速バズり王',300,f=>f.win&&f.n===3,f=>'3ラウンド続けて勝って、そのまま優勝。これより早い優勝はない。'],
+ ['手札であおげる人',40,f=>f.hand>=7&&f.hand,f=>'手札が'+f.hand+'枚。うちわにしたら、すずしそう。'],
  ['炎上フルコース',10,f=>f.bursts&&Object.keys(f.bans).length&&f.fires>=3&&f.fires,f=>'BURST も BAN も、ひととおり味わった。おなかいっぱい。'],
  ['2倍で大やけど',12,f=>f.hot&&1,f=>'リツイートで'+cardName(f.hot)+'が2倍の'+value(f.hot)+'バズに。そして失格。'],
  ['拡散のヒーロー',16,f=>f.hit&&1,f=>'リツイートで'+cardName(f.hit)+'が2倍の'+value(f.hit)+'バズに。そのまま勝った。'],
- ['口がすべる名人',12,f=>f.bans['名誉毀損BAN'],f=>'強い不満と、だれかの名前。まぜたら BAN。'],
+ ['口がすべる名人',12,f=>f.bans['名誉毀損BAN'],f=>'強い不満と、だれかの名前。いっしょに出したら BAN。'],
  ['火に油をそそぐ係',12,f=>f.bans['炎上連鎖BAN'],f=>'不満を書いて、炎上も狙って BAN。よく燃えた。'],
  ['身バレ寸前アカウント',5,f=>f.bans['個人特定BAN'],f=>'名前と、制服や自撮り。いっしょに見せたら BAN。'],
  ['自慢しても好かれる人',10,f=>f.buzz['ポジティブ発信者'],f=>'おすすめ、テスト、部活。自慢なのに、なぜか BUZZ！'],
  ['推し活の星',9,f=>f.buzz['趣味コミュニティ'],f=>'曲と趣味とおすすめ。好きなものを並べたら BUZZ！'],
- ['鉄壁のアカウント',8,f=>f.buzz['安全投稿マスター'],f=>'匿名で、鍵もかけて、LOW でかためて BUZZ！'],
- ['BUZZ の常連',8,f=>{const n=Object.values(f.buzz).reduce((a,b)=>a+b,0);return n>=2&&n},(f,n)=>'いい組み合わせを'+n+'回。もう、ねらってやっている。'],
+ ['鉄壁のアカウント',8,f=>f.buzz['安全投稿マスター'],f=>'匿名で、鍵もかけて、LOW でそろえて BUZZ！'],
+ ['BUZZ の常連',8,f=>{const n=Object.values(f.buzz).reduce((a,b)=>a+b,0);return n>=2&&n},(f,n)=>'いい組み合わせを'+n+'回も作った。これはもう、ねらっている。'],
  ['スクープもみ消し係',16,f=>f.big&&1,f=>cardName(f.big)+'を消した。でも、見た人はおぼえている。'],
  ['おそうじ当番',9,f=>f.small&&1,f=>'たった'+value(f.small).toString().replace('-','−')+'バズの'+cardName(f.small)+'を、わざわざ消した。'],
  ['すべりこみセーフ',12,f=>f.saved&&1,f=>cardName(f.saved)+'を消していなければ、失格だった。'],
  ['大気圏突破',40,f=>f.over>=8&&f.over,f=>'上限を'+f.over+'もオーバー。もう、地球からは見えない。'],
  ['数字クラッシャー',30,f=>f.top>=28&&f.top===f.topAll&&f.top,f=>'1ラウンドで'+f.top+'点。この試合の最高点。'],
  ['省エネの勝者',40,f=>f.low!==null&&f.low<=12&&20-f.low,f=>'たった'+f.low+'点で勝った。がんばりすぎない。'],
- ['最後の生き残り',5,f=>f.alone,f=>'ほかの全員が失格して、勝ち。気づいたら、ひとりだった。'],
- ['おこぼれ名人',16,f=>f.took>=2&&f.took,f=>'インフルエンサー紹介で、札を'+f.took+'枚もらった。'],
- ['人気者はつらいよ',16,f=>f.given>=2&&f.given,f=>'インフルエンサー紹介で、札を'+f.given+'枚持っていかれた。'],
- ['自分が有名人だった',9,f=>f.empty,f=>'インフルエンサーを探したら、自分だった。'],
- ['お祭り番長',12,f=>f.events.reply>=2&&f.events.reply,f=>'リプライ祭りを'+f.events.reply+'回。みんなを、まきこんだ。'],
+ ['最後の生き残り',5,f=>f.alone,f=>'ほかの全員が失格して勝った。気づいたら、ひとりだった。'],
+ ['おこぼれ名人',16,f=>f.took>=2&&f.took,f=>'インフルエンサー紹介で、カードを合計'+f.took+'枚もらった。'],
+ ['人気者はつらいよ',16,f=>f.given>=2&&f.given,f=>'インフルエンサー紹介で、カードを合計'+f.given+'枚取られた。'],
+ ['自分が有名人だった',9,f=>f.empty,f=>'1位の人からもらうはずが、1位は自分だった。'],
+ ['お祭り番長',12,f=>f.events.reply>=2&&f.events.reply,f=>'リプライ祭りを'+f.events.reply+'回も開いて、みんなをまきこんだ。'],
  ['返却ボックスの常連',8,f=>f.lost>=2&&f.lost,f=>'せっかくのトロフィーを、'+f.lost+'枚も返した。'],
- ['あと1枚の呪い',9,f=>!f.win&&f.had2!==null&&f.n-1-f.had2>=3&&f.n-1-f.had2,(f,n)=>'トロフィー2枚から、'+n+'ラウンド。最後の1枚が来なかった。'],
- ['1点に笑われた人',7,f=>f.oneShort>=2&&f.oneShort,f=>'1点差で負けた。'+f.oneShort+'回も。'],
- ['1バズに泣いた人',4,f=>f.overOne,f=>'たった1オーバーで BURST。'+(f.overOne>1?f.overOne+'回も。':'おしい。')],
- ['なかよし同点組',8,f=>f.ties>=2&&f.ties,f=>'同点でトップに並んだ。'+f.ties+'回。トロフィーも、なかよく1枚ずつ。'],
- ['ぴったりハンター',5,f=>f.exact>=2&&f.exact,f=>'上限ちょうどで止めた。'+f.exact+'回。'],
- ['寸止めの芸術家',4,f=>f.near>=2&&f.near,f=>'上限の1つ手前で止めた。'+f.near+'回。'],
+ ['あと1枚の呪い',9,f=>!f.win&&f.had2!==null&&f.n-1-f.had2>=3&&f.n-1-f.had2,(f,n)=>'あと1枚になってから、'+n+'ラウンド。最後のトロフィーが、取れなかった。'],
+ ['1点に笑われた人',7,f=>f.oneShort>=2&&f.oneShort,f=>'たった1点差で、'+f.oneShort+'回も負けた。'],
+ ['1バズに泣いた人',4,f=>f.overOne,f=>'上限を1だけ超えて BURST。'+(f.overOne>1?'それも、'+f.overOne+'回。':'おしい。')],
+ ['なかよし同点組',8,f=>f.ties>=2&&f.ties,f=>'同点でトップに並ぶこと、'+f.ties+'回。トロフィーも、なかよく1枚ずつ。'],
+ ['ぴったりハンター',5,f=>f.exact>=2&&f.exact,f=>'上限ちょうどで、'+f.exact+'回も止めた。'],
+ ['寸止めの芸術家',4,f=>f.near>=2&&f.near,f=>'上限の1つ手前で、'+f.near+'回も止めた。'],
  often('L-1','なぞの人物X','名前を聞いても、教えてくれない。'),
  often('L0','カギの番人','家のカギも、たぶん2回たしかめる。'),
  often('L1','朝ごはん博士','昼ごはんは、だれも知らない。'),
  often('L2','うちの子じまん','かわいいから、しかたない。'),
- often('L3','空カメラマン','写真フォルダが、ほとんど空。'),
- often('L4','無限リピーター','まだリピートしている。'),
+ often('L3','空カメラマン','写真フォルダは、ほとんど青空。'),
+ often('L4','無限リピーター','たぶん、今も同じ曲を聞いている。'),
  often('M2','推しの伝道師','尊い。とにかく尊い。'),
  often('M3','歩くおすすめ欄','このゲームも、すすめてほしい。'),
  often('M4','宿題からの逃亡者','投稿する時間で、1ページ終わる。'),
- often('M5','永遠の90点','10点ぶんは、聞かないであげよう。'),
+ often('M5','永遠の90点','あと10点のことは、聞かないであげよう。'),
  often('M6','部活のエース','また勝ったらしい。'),
  often('M7','制服モデル','学校がバレないか、そこだけ心配。'),
- often('H5','授業のまぼろし','先生も、たぶん見ている。'),
+ often('H5','授業に出ない人','その投稿、先生もたぶん見ている。'),
  often('H6','借り物コレクター','作った人は、別にいる。'),
  often('H7','加工の魔術師','もう、本人が分からない。'),
  often('H8','とげとげハリネズミ','送る前に、ひと呼吸。'),
- often('H9','ひとこと多い人','正直に言うと、言わなくてよかった。'),
+ often('H9','ひとこと多い人','それは、言わなくてもよかった。'),
  often('H10','歩く名簿','それ、言っていい名前？'),
- ['HIGH しか勝たん',4,f=>portion(f,'H')>=.7&&portion(f,'H'),f=>'引いた札の'+percent(portion(f,'H'))+'が HIGH。こわいものなし。'],
- ['LOW カロリー生活',60,f=>portion(f,'L')>=.45&&portion(f,'L'),f=>'引いた札の'+percent(portion(f,'L'))+'が LOW。体にやさしい。'],
- ['まんなか大好き',12,f=>portion(f,'M')>=.5&&portion(f,'M'),f=>'引いた札の'+percent(portion(f,'M'))+'が MID。はしっこには、すわらない。'],
- ['やっぱりもう1枚',9,f=>f.again>=2&&f.again,f=>'止まったのに、また引いた。'+f.again+'回。'],
- ['止まらない右手',4,f=>f.draws/f.n>=2.8&&f.draws/f.n,f=>'1ラウンドに平均'+(f.draws/f.n).toFixed(1)+'枚。手が、勝手に動く。'],
- ['石橋をたたいて帰る人',20,f=>f.draws/f.n<=1.5&&2-f.draws/f.n,f=>'1ラウンドに平均'+(f.draws/f.n).toFixed(1)+'枚。たたいて、渡らない。'],
- ['開店そうそう閉店',40,f=>f.idle,f=>'1枚も引かずに止まった。'+f.idle+'回。'],
- ['長期連載、ついに完結',12,f=>f.win&&f.n>=8&&f.n,f=>'全'+f.n+'ラウンド。長かった。最終回は、優勝。'],
- ['全身ファイヤー',9,f=>f.fires>=4&&f.fires,f=>'失格'+f.fires+'回。この部屋で、いちばん熱い人。'],
- ['ノーミスの王者',7,f=>f.win&&!f.fires,f=>'一度も失格しないで優勝。スキがない。'],
+ ['HIGH しか勝たん',4,f=>portion(f,'H')>=.7&&portion(f,'H'),f=>'引いたカードの'+percent(portion(f,'H'))+'が HIGH。こわいもの知らず。'],
+ ['LOW カロリー生活',60,f=>portion(f,'L')>=.45&&portion(f,'L'),f=>'引いたカードの'+percent(portion(f,'L'))+'が LOW。体にやさしい。'],
+ ['まんなか大好き',12,f=>portion(f,'M')>=.5&&portion(f,'M'),f=>'引いたカードの'+percent(portion(f,'M'))+'が MID。はしっこには、すわらない。'],
+ ['やっぱりもう1枚',9,f=>f.again>=2&&f.again,f=>'止まったのに、また引いた。それも'+f.again+'回。'],
+ ['止まらない右手',4,f=>f.draws/f.n>=2.8&&f.draws/f.n,f=>'1ラウンドに、平均'+(f.draws/f.n).toFixed(1)+'枚も引いた。手が、勝手に動く。'],
+ ['石橋をたたいて帰る人',20,f=>f.draws/f.n<=1.5&&2-f.draws/f.n,f=>'1ラウンドに、平均'+(f.draws/f.n).toFixed(1)+'枚しか引かない。たたくだけで、渡らない。'],
+ ['開店そうそう閉店',40,f=>f.idle,f=>'1枚も引かずに、'+f.idle+'回止まった。'],
+ ['長期連載、ついに完結',12,f=>f.win&&f.n>=8&&f.n,f=>'全'+f.n+'ラウンドの長い戦い。最終回で、ついに優勝。'],
+ ['全身ファイヤー',9,f=>f.fires>=4&&f.fires,f=>'失格'+f.fires+'回。この中で、いちばん熱い人。'],
+ ['ノーミスの王者',7,f=>f.win&&!f.fires,f=>'一度も失格せずに優勝。スキがない。'],
  ['見る専のプロ',30,f=>!f.best&&!f.fires,f=>'トロフィー0枚、失格0回。しずかに見守っていた。'],
- ['のびしろしかない人',6,f=>!f.best,f=>'トロフィーは0枚。ここからは、上がるだけ。'],
+ ['のびしろしかない人',6,f=>!f.best,f=>'トロフィーは0枚。あとは、上がるだけ。'],
  ['無傷の下書き職人',3,f=>!f.fires,f=>'失格は0回。投稿の前に、ちゃんと読み返すタイプ。'],
- ['引き際の達人',3,f=>f.n>=3&&f.stops===f.n,f=>'全'+f.n+'ラウンド、自分で止まった。やめどきを知っている。'],
+ ['引き際の達人',3,f=>f.n>=3&&f.stops===f.n,f=>'全'+f.n+'ラウンド、自分から止まった。やめどきを知っている。'],
  ['平和な投稿者',.0001,()=>1,f=>'とくに事件はなし。それが、いちばんむずかしい。']
 ];
 // A draw among the titles that fit, made from the cards themselves: the same match gives the same titles everywhere.
@@ -3840,9 +3876,10 @@ function* transfer(g,move){
  const q=g.players[move.i];
  const cards=move.taken.map(({j,c})=>{
    const show=move.i===state.viewer||j===state.viewer||c.endsWith('*');
-   return `<div><small>${esc(g.players[j].name)}から</small>${pic(show?c:'back-'+c[0])}${show?META[base(c)][0]+'<br>'+value(c)+' バズ':'1枚'}</div>`;
+   return `<div><small>${portrait(g.players[j])}${esc(g.players[j].name)}から</small>${pic(show?c:'back-'+c[0])}${show?META[base(c)][0]+'<br>'+value(c)+' バズ':'1枚'}</div>`;
  }).join('');
- scene('<h2>'+esc(q.name)+(cards?'がもらった！':'は変化なし')+'</h2><div class="transfer">'+cards+'</div>');
+ const n=move.taken.length;
+ scene('<h2>'+(n>1?n+'人から1枚ずつ<br> ':'')+esc(q.name)+(n?'がもらった！':'は変化なし')+'</h2><div class="transfer">'+cards+'</div>');
  yield hold(950);clearFx();
 }
 function* meter(before,after,p){
@@ -4549,7 +4586,9 @@ function* netScenes(v,old,acted){
    const first=!knownEvents.has(m.a);net.eventShown=v.n;
    if(first){knownEvents.add(m.a);save('events',[...knownEvents])}
    flipScene('event-'+m.a,esc(d.players[m.i].name)+'のイベント','何が起こるかな？','event');yield 420;
-   turnCard(...events[m.a]);yield hold(first?3400:1750,1000);clearFx();
+   const gift=m.a==='influencer';turnCard(events[m.a][0],gift?introduced(d,m):events[m.a][1]);
+   if(gift)$('fx').querySelector('p').innerHTML=introducedParts(d,m).map(x=>'<span class="phrase">'+esc(x)+'</span>').join('');
+   yield hold(first?3400:gift?2600:1750,1000);clearFx();
  }else if(acted&&(m?.a==='pass'||TYPES.includes(m?.a)))sfx(m.a==='pass'?'stop':'draw');
  const last=v.phase==='result'&&old.phase!=='result';
  if(last)for(const [i,e] of d.result.rows.entries())if(e.change<0)yield* loseTrophy(d.players[i]);
@@ -4713,6 +4752,12 @@ function netStamp(m){
  }
  tell(v.game.players[m.i].name+'、'+onlineStamps[m.id]);
 }
+// What the introduction did: who gave a card to whom. One card from each person at the top.
+const introducedParts=(g,m)=>{
+ const from=(g.log.at(-1)?.taken||[]).map(x=>g.players[x.j].name),who=g.players[m.i].name;
+ return from.length?[who+'が、','トロフィー1位の',...from.map((x,k)=>x+(k<from.length-1?'と':'から')),from.length>1?'1枚ずつもらった！':'1枚もらった！']:g.players.every(x=>x.trophies<=g.players[m.i].trophies)?[who+'がトップなので、','変化なし。']:[who+'は変化なし。'];
+};
+const introduced=(g,m)=>introducedParts(g,m).join('');
 function netRender(v,old){
  const {game:d,me,phase,seats}=v;
  if(net.seat&&phase!=='champion'&&!backArmed)armBack();
@@ -4785,7 +4830,7 @@ function netRender(v,old){
    if(fresh&&m?.a==='removed'){
      const toast=document.createElement('div');toast.className='eventNotice';toast.innerHTML=faceUp(g);$('board').append(toast);sfx('flip');setTimeout(()=>toast.remove(),1700);
    }else if(fresh&&m&&events[m.a]&&net.eventShown!==v.n){
-     const [title,desc]=events[m.a],toast=document.createElement('div');
+     const title=events[m.a][0],desc=m.a==='influencer'?introduced(g,m):events[m.a][1],toast=document.createElement('div');
      toast.className='eventNotice';
      toast.innerHTML=pic('event-'+m.a)+'<div><b>'+title+'</b>'+desc+'</div>';
      const first=!knownEvents.has(m.a);
@@ -4801,7 +4846,7 @@ function netRender(v,old){
      for(const el of $('board').children)el.inert=true;
      $('board').insertAdjacentHTML('beforeend','<div class="ruleWait"><div class="ruleCard"><div class="flip open" style="--wait:'+Math.round(net.ruleTurn-performance.now())+'ms">'+pic('back-rule')+rulePic(g)+'</div></div><h2>'+g.rule.name+'</h2><p>'+ruleText(g)+'</p>'+btn('gotRule',(read?'みんなを待っているよ':'わかった')+'<span id="ruleClock" class="clock"></span>','primary',read?'disabled':'')+'</div>');
    }
-   if(fresh)tell(news.textContent+' '+(events[m?.a]?events[m.a][1]+' ':'')+prompt.textContent+' '+overBy(evaluate(p.hand,p.limit).raw,p.limit));
+   if(fresh)tell(news.textContent+' '+(m?.a==='influencer'?introduced(g,m)+' ':events[m?.a]?events[m.a][1]+' ':'')+prompt.textContent+' '+overBy(evaluate(p.hand,p.limit).raw,p.limit));
  }else{
    nav(g);
    if(phase==='champion'){

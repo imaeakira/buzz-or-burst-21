@@ -904,7 +904,7 @@ details summary{cursor:pointer;min-height:44px}
 .netbox .route.sub{background:linear-gradient(150deg,#243a78,#162558);color:#84fbff}
 .route.sub small{color:white}
 .netbox.queue{gap:clamp(12px,3dvh,30px);width:min(96%,520px)}
-.queueTop{display:flex;align-items:center;justify-content:space-between;color:var(--cyan);font:14px r}
+.queueTop{display:flex;flex-wrap:wrap;gap:2px 14px;white-space:nowrap;align-items:center;justify-content:space-between;color:var(--cyan);font:14px r}
 .queueTop p{font:14px z;color:white;font-variant-numeric:tabular-nums}
 .roster{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .roster>div{border:2px solid #4b6eb0;background:linear-gradient(135deg,#162958,#0c173b);border-radius:18px;display:grid;justify-items:center;align-content:center;padding:8px}
@@ -954,6 +954,8 @@ details summary{cursor:pointer;min-height:44px}
 .quickRules p{display:flex;align-items:center;gap:10px;font:clamp(14px,3.8vw,18px)/1.55 r;margin:0}
 .quickRules b{background:var(--cyan);color:var(--ink);font:16px/30px d;border-radius:50%;min-width:30px;text-align:center}
 .rulesMore{margin:16px 0;text-align:left}
+.rulesMore h3{margin:20px 0 6px;color:var(--cyan);font:18px/1.3 r}.rulesMore h3 small{display:block;color:#dce5ff;font:14px/1.5 z}
+.rulesMore ul{margin:0;padding-left:1.3em;font:16px/1.75 z;word-break:auto-phrase;text-wrap:pretty}.rulesMore ul+button{margin:8px 0 4px}.rulesMore li::marker{color:var(--cyan)}.rulesMore li b{color:#ffe481;font-family:r;margin-right:.6em}
 @media(max-width:440px){
  .quickRules p{font-size:clamp(13px,calc(5vw - 5px),16px);gap:5px;text-wrap:balance}
  .quickRules b{font-size:14px;line-height:24px;min-width:24px}
@@ -1246,6 +1248,9 @@ details summary{cursor:pointer;min-height:44px}
 .nicks .chooseFace .face{width:28px}
 .nicks label input{height:44px}
 .castPicker{display:grid;gap:7px}
+.fillPick{--seat:52px;--row:clamp(50px,9dvh,64px);display:grid;gap:clamp(8px,2dvh,16px);width:min(100%,520px);margin:auto}
+@media(max-height:540px) and (orientation:landscape){.fillPick{--row:44px;gap:10px 16px;grid-template:auto 1fr/42% 1fr;width:100%}.fillPick>.castPicker{grid-area:1/2/3/3;gap:5px}.fillPick>.choices{gap:6px}.fillPick>.primary{height:50px;align-self:end}}
+.fillPick .castPicker.one .castRow .choices .castCard.choice{height:var(--row)}.fillPick .castPicker.one .castCard small{display:none}
 .castRow .choices{gap:6px}
 .castPicker .castRow .choices .castCard.choice{height:var(--row);grid-template-columns:auto auto;grid-template-rows:auto auto;gap:0 4px;border-radius:12px;font:clamp(13px,2dvh,19px)/1.14 r;padding:1px;align-items:center;white-space:normal}
 .castRow .castCard .face{grid-row:1/3;width:clamp(25px,4.8dvh,48px)}
@@ -1254,6 +1259,7 @@ details summary{cursor:pointer;min-height:44px}
 .castRow .castCard .check{width:18px;height:18px;font-size:10px;top:-6px;right:0}
 .castPicker.one .castRow .choices .castCard.choice{height:clamp(96px,14dvh,146px);gap:2px 4px}
 .castRow .castCard small{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:560px){.fillPick .castRow .castCard .face{width:27px}.fillPick .castPicker .castRow .choices .castCard.choice{font-size:13px}.fillPick .castRow .castCard b{font-size:12px}}
 .modeArt{display:flex;align-items:center;justify-content:center;height:1.8em;gap:1px;flex:none;font-size:clamp(13px,2.2dvh,19px)}
 .modeArt i{display:grid;place-items:center;width:1.21em;height:1.55em;border:1px solid white;border-radius:3px;box-shadow:0 2px 0 #071439;font:1em/1 d;color:#081439;background:#49edff}
 .modeArt i:first-child{transform:rotate(-9deg)}
@@ -3289,25 +3295,24 @@ const combinations=['L4・M2・M3','M3・M5・M6','L−1・L0・もう1枚のLOW
 function album(found=book){
  dialog('役の図鑑　'+found.size+' / 6',[...BUZZ,...BAN].map(([name,reason],i)=>`${i%3?'':'<h3>'+(i?'BAN　公開で失格':'BUZZ　1役 ＋6点')+'</h3>'}<div class="entry" tabindex="0" data-tip="${found.has(name)?reason:'まだ見つけていない役だよ'}">${found.has(name)?sticker('star','ic'):icon('help')}<div><b>${found.has(name)?name:'？？？'}</b><small>${combinations[i]}</small></div></div>`).join('')+'自分の手札で見つけよう！');
 }
+function helpList(title,note,items){
+ if(!items){items=note;note=''}
+ return '<h3>'+title+(note?'<small>'+note+'</small>':'')+'</h3><ul>'+items.map(s=>'<li>'+s+'</li>').join('')+'</ul>';
+}
 function help(){
  dialog('遊び方',`<div class="quickRules">
  <p><b>1</b>山を選んで1枚引く</p>
  <p><b>2</b>21に近いほど強い。超えるとバースト</p>
  <p><b>3</b>いいところで止まる。最後にみんなで公開</p>
- </div><details class="rulesMore"><summary>くわしい遊び方</summary><h3>山を選んで、投稿しよう！</h3><p>「数字カードだけ」は L・M・H の数字カードで遊ぶよ。最初はLOWとMIDが1枚ずつ。合計が「バズ」だよ。ふつうは21を超えたら BURST（バースト）。そのラウンドの上限を守って最高点をねらおう。失格が決まるのは最後に1人ずつ手札を開く時。途中で超えても、BAN の組ができても、残りの番は自由に遊べるよ。手札が変われば取り返せることもあるよ。</p>
- <h3>投稿する？　ここで止まる？</h3><p>数字カードの山はLOW（−1〜4）、MID（2〜7）、HIGH（5〜10）。各数字が3枚ずつで、毎回ぜんぶ戻して切るよ。1人3回まで引けるよ。全員が続けて止まるか、引ける人がいなくなったら公開。誰かが引けば、止まった人もまた選べるよ。危険のめやすは、その1枚を引いた直後に上限を超えるか BAN の組がある割合。取り返せる ◯% は、次の1枚ですぐ戻れる割合だよ。めやすを OFF にすると割合は隠れるよ。イベントは残った種類から計算。投稿削除は助かる札を消し、祭りはいちばん助かりやすい山を選ぶよ。紹介は相手の裏と表の札から予想。2倍は次の番なので入れないよ。自分の手札と、削除した札・渡した札・公開された2倍札から計算。相手の伏せ札は使わないよ。「BAN」と出たら、合計ではなく、カードの組み合わせだけが危険な割合だよ。手札をタップすると拡大できるよ。</p>
- <h3>場に出す札は表・手札は裏</h3><p>投稿削除で消した札はすぐ表で場に置こう。リツイート爆増で2倍になった札もみんなに見えるよ。「場を見る」で先手や山の残り、みんなの行動がわかるよ。</p>
- <section class="readGuide"><h3>相手を読む</h3><div>${pic('back-L')+pic('back-M')}${trail([{i:0,a:'H'},{i:0,a:'pass'},{i:0,a:'M'},{i:0,a:'E',event:'delete'}],0)}</div>
- <p>最初は L と M。H を引いて止まったのに、また M を引いたね。まだ点がほしいのかな？　裏の色、引いた順番、止まった所、イベントもヒント。相手を押すと前のラウンドの手札や打ち方も見られるよ。はったりかもしれないよ！</p>
- <p>再は止まった後の1枚、祭は祭りで引いた札。＋と−は紹介で受け取った札と渡した札だよ。CPU にも相手のふせた数字は見えないよ。</p></section>
- <h3>みんなで遊ぶとき</h3><p>自分の番にだけ「見る」を押してね。引いたら「ふせて、つぎの人へ」を押そう。「止まってふせる」なら、そのままわたせるよ。名前の横の印も覚えてね。</p>
- <h3>トロフィー3枚で優勝！</h3><p>同点なら誰ももらえないよ。単独トップで1枚。銀で10万人、金で100万人、ダイヤで1000万人のフォロワーを集めよう。金の間は上限−1。失格で1枚失うよ。</p>
- <h3>BUZZ役は＋6点。BAN役は公開で判定！</h3><p>役の加点は上限に数えないよ。最後まで BAN の組が残ると合計に関係なく失格だよ。</p>
+ </div><details class="rulesMore"><summary>くわしい遊び方</summary>${helpList('流れ',['最初に LOW と MID を1枚ずつ配る','自分の番に、1枚引くか、止まる（引けるのは3回まで）','止まっても、だれかが引けば、また引ける','みんなが止まるか、引き終わったら公開','上限（ふつうは21）以下で、いちばん高い人がトロフィーをもらう。同点はなし','トロフィー3枚で優勝。2枚の間は、上限が1下がる'])}
+ ${helpList('数字カードの山',TYPES.map(k=>'<b>'+labels[k]+'</b>'+ranges[k]))}
+ ${helpList('失格と役',['<b>BURST</b>上限を超えた','<b>BAN</b>まずい組み合わせの札がそろった','失格すると、トロフィーを1枚失う','決まるのは公開の時。途中で超えても、まだ取り返せる','<b>BUZZ</b>いい組み合わせなら ＋6点'])}
  ${btn('book',icon('book')+'役の図鑑','sub')}
- <h3>ルールカード</h3><p>「ルールあり」から毎回1枚めくるよ。通常は変化なし。深夜テンションは上限−3、学校行事週は引ける回数＋1、承認欲求MAXは上限＋5。</p>
- <h3>イベントカード</h3><p>「ルール＋イベントあり」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。最後の1回で「リツイート爆増」が出ると、2倍にする札を引けないまま終わることもあるよ。</p>
- ${EVENTS.map(k=>`<div class="entry">${pic('event-'+k)}<div><b>${events[k][0]}</b><small>${events[k][1]}</small></div></div>`).join('')}
- <p>山や札を長押しすると、説明が読めるよ。結果や称号も押してみよう。</p>
+ ${helpList('ルールカード','毎ラウンド1枚めくる',RULES.map(r=>'<b>'+r.name+'</b>'+(r.delta?'上限が'+(21+r.delta)+'に'+(r.delta<0?'下がる':'上がる'):r.draws>3?r.draws+'回まで引ける':'変化なし')))}
+ ${helpList('イベントカード','1枚引く代わりに使える。1ラウンドに1人1回',[['delete','手札を1枚捨てる'],['rt','次に引く1枚の数字が2倍（みんなに見せる）'],['influencer','トロフィーが最多の人から、ランダムに1枚もらう'],['reply','全員が1枚ずつ引く']].map(([k,s])=>'<b>'+events[k][0]+'</b>'+s))}
+ ${helpList('相手を読む',['札の裏の色で、どの山から引いたか分かる','相手か「場を見る」を押すと、引いた順番や前の手札が見られる'])}
+ ${helpList('画面の見方',['<b>危険 ◯%</b>次の1枚で失格の形になる割合','<b>取り返せる ◯%</b>次の1枚で失格の形から戻れる割合'])}
+ ${helpList('1台を回す時',['自分の番だけ「見る」を押す','終わったら「ふせて、つぎの人へ」'])}
  <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）</small></p></details>${btn('close','閉じる','sub cancel')}`);
 }
 
@@ -4080,7 +4085,12 @@ function retrySearch(busy=false){
  netPanel('<h1>'+(busy?'混み合っているよ。空くのを待っているね':'相手をさがしているよ')+'</h1>'+btn('netLeave','やめる','sub'));
  net.retry=setTimeout(resume?netConnect:()=>searchAgain(skip,true),delay);
 }
+function fillDialog(){
+ const n=net.fill??=[1,2,3].includes(read('matchCPU',2))?read('matchCPU',2):2;
+ dialog('CPUを入れて始める',`<div class="fillPick"><div class="choices" role="group" aria-label="CPUの人数" style="--num:3">${[1,2,3].map(i=>btn('fill'+i,'CPU '+i+'人','choice','aria-pressed="'+(n===i)+'"')).join('')}</div>${castPicker(n)}${btn('fillGo','始める','primary')}</div>`);
+}
 function waitingRoom(v){
+ if((v.seats.length>1||v.ms!==null)&&modal.querySelector('.fillPick'))closeDialog();
  const n=v.seats.length,mine=v.seats[v.me],voting=v.ms!==null,yes=v.ready.includes(v.me);
  const asked=voting?onlineNames[v.seats[v.ready[0]].name]:'';
  const offline=v.seats.find(s=>s.off);
@@ -4098,7 +4108,7 @@ function waitingRoom(v){
  ${v.cool?'<p class="minor" id="coolMsg">'+(v.waitName===mine.name?'もう少し待とう':onlineNames[v.waitName]+' は、もう少し待ちたいみたい')+'<br>あと <b id="coolTime"></b> 秒でまた聞けるよ</p>':''}
  ${voting?'<p class="minor">返事はあと <b id="replyTime"></b> 秒'+(yes||v.waiting?'':'。返事がないと別の部屋で待つよ')+'</p>':''}
  ${buttons}
- ${voting?'':'<p class="minor">'+(n===1?'CPUは「ふつう」が2人だよ<br>':'')+'押さなくても、このまま待てるよ'+'</p>'}</div>`,'queue');
+ ${voting?'':'<p class="minor">押さなくても、このまま待てるよ</p>'}</div>`,'queue');
  netClock();
 }
 function friendMenu(){
@@ -4491,7 +4501,10 @@ function netAct(a){
  else if(a==='friends')friendMenu();
  else if(a==='anyone')matchPick();
  else if(/^find\d+$/.test(a)){net.name=+a.slice(4);searchAgain()}
- else if(['accept','wait','fill'].includes(a)&&v?.match&&v.phase==='lobby')netSend({t:a,n:v.n});
+ else if(['accept','wait'].includes(a)&&v?.match&&v.phase==='lobby')netSend({t:a,n:v.n});
+ else if(a==='fill')fillDialog();
+ else if(/^fill[123]$/.test(a)){save('matchCPU',net.fill=+a[4]);fillDialog();modal.querySelector('[data-do='+a+']').focus()}
+ else if(a==='fillGo'){if(v?.match&&v.phase==='lobby'&&v.seats.length===1)netSend({t:'fill',n:v.n,levels:cpuSeats.slice(0,net.fill)});closeDialog()}
  else if(a==='another'&&v?.match&&v.phase==='champion'){
    netSend({t:'leave'});searchAgain(net.code);
  }
@@ -4515,7 +4528,7 @@ function netAct(a){
  else if(a==='resume')netConnect();
  else if(a==='refresh')location.reload();
  else if(a==='invite')sendLink();
- else if(/^seat[01]-[012]$/.test(a))pickCPU(a);
+ else if(/^seat[012]-[012]$/.test(a))pickCPU(a);
  else if(/^(cpu|mode)\d$/.test(a)){
    net[a.slice(0,-1)]=+a.at(-1);if(a.startsWith('mode'))save('friendMode',net.mode);netLobby(v);
    if(a.startsWith('cpu'))document.querySelector('.lobby>.primary')?.scrollIntoView({block:'nearest'});

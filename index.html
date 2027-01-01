@@ -935,7 +935,6 @@ details summary{cursor:pointer;min-height:44px}
 }
 .wakeSeat{position:absolute;z-index:15;left:50%;top:42%;transform:translateX(-50%);background:#ffdf59;color:#071039;border-radius:22px;padding:12px 16px;white-space:nowrap;font:16px r;box-shadow:0 4px 16px #020820}
 [data-do=muteStamps]{margin:0 auto 12px;min-height:44px}
-.netplay .champ [data-do=netLeave].txt{grid-column:2;min-height:38px;color:white;text-decoration:underline}
 @media(max-height:680px){
  .netbox.queue{gap:10px}.roster .face{width:40px}.roster>div{padding:5px}
  .netbox.routes .faces svg{width:13%}
@@ -1225,9 +1224,10 @@ details summary{cursor:pointer;min-height:44px}
  .settings .modes .pic{width:24px}
  .settings .modes .choice:last-child .pic{display:none}
  .settings .modes .choice{flex-direction:row}
- .champ .links [data-do=home],.champ [data-do=netLeave]{border:2px solid var(--cyan);border-radius:12px;font:17px r;min-height:46px;padding:0 18px;background:#0b173a}
+ .champ .links [data-do=home]{border:2px solid var(--cyan);border-radius:12px;font:17px r;min-height:46px;padding:0 18px;background:#0b173a}
 }
-@media(max-width:700px) and (orientation:landscape) and (max-height:540px){#board .rivals .rival .speech.talking{letter-spacing:-.06em;padding-inline:0}}
+@media(max-width:389px) and (orientation:portrait){#main .settings .formats{grid-template-columns:1fr 1fr auto}#main .settings .formats [data-do=online]{padding-inline:6px}}
+@media(max-width:700px) and (orientation:landscape) and (max-height:540px){#main .settings .formats{grid-template-columns:1fr 1fr 1.12fr}#board .rivals .rival .speech.talking{letter-spacing:-.06em;padding-inline:0}}
 @media(min-width:1000px) and (min-height:600px) and (max-height:720px) and (pointer:fine){
  #board .rivals .rival,#board .rivals .rival:only-child{grid-template-rows:auto minmax(0,1fr) 24px}
 }
@@ -1602,7 +1602,7 @@ details summary{cursor:pointer;min-height:44px}
  .scene.champ .combo.win img{height:clamp(76px,calc(40dvh - 181px),205px)}
 }
 .champ .links{display:flex;justify-content:center;gap:9px}
-.champ .links button,.champ [data-do=netLeave]{min-height:44px;border:1px solid var(--cyan);border-radius:10px;background:#0b173a}
+.champ .links button{min-height:44px;border:1px solid var(--cyan);border-radius:10px;background:#0b173a}
 .scene.champ [data-do=up]{font-size:clamp(14px,2dvh,18px);min-height:44px}
 @media(orientation:landscape) and (max-height:540px){
  #main .scene.champ{display:grid;width:97%;max-width:none;grid-template-columns:41% 57%;grid-template-rows:repeat(4,44px) auto 44px;gap:2px 2%;align-content:center;justify-items:center;height:100%;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -3380,6 +3380,15 @@ function board(deal=false,move=null){
  }
 }
 const modal=$('modal');
+// A press that starts and ends outside the box does what the X does. The guard keeps a double tap from closing what it just opened.
+let openedAt=0,pressedOut=false;
+const outside=e=>{const r=modal.getBoundingClientRect();return e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+modal.addEventListener('pointerdown',e=>{pressedOut=outside(e)});
+modal.addEventListener('click',e=>{
+ if(!pressedOut||!outside(e))return;
+ pressedOut=false;e.stopPropagation();
+ if(performance.now()-openedAt>350)act('close');
+});
 function scrollCue(){
  const body=modal.querySelector('.dialogBody');
  body?.classList.toggle('moreBelow',body.scrollHeight-body.clientHeight-body.scrollTop>2);
@@ -3387,7 +3396,7 @@ function scrollCue(){
 const scrollSize=new ResizeObserver(scrollCue);
 function dialog(title,html){hideTip();scrollSize.disconnect();
  modal.innerHTML=`<div class="dialogtop"><h2>${title}</h2>${tool('close','close','閉じる')}</div><div class="dialogBody"><div class="dialogContent">${html}</div></div>`;
- if(!modal.open)modal.showModal();
+ if(!modal.open){openedAt=performance.now();pressedOut=false;modal.showModal()}
  const body=modal.querySelector('.dialogBody');
  body.addEventListener('scroll',scrollCue);scrollSize.observe(body);scrollSize.observe(body.firstElementChild);
  scrollCue();pause();
@@ -4772,7 +4781,7 @@ function netRender(v,old){
      <b>フォロワー1000万人！</b>${honorsFor(g)}${v.match?'':suggest(g)}<p>${modes[g.mode]}　${levelText(g)}　${d.round}ラウンド</p>
      ${btn('again',v.ready.includes(me)?'みんなを待っているよ':v.match?'もう1回（同じ人と）':'もう1回','primary',v.ready.includes(me)?'disabled':'')}
      ${v.match?btn('another','べつの人をさがす','sub'):''}
-     ${btn('netLeave','やめる',v.match?'txt':'sub')}</div>`;
+     ${btn('netLeave','やめる','sub')}</div>`;
      if(fresh){sfx('win');scatter('confetti',60)}
    }else{
      results(g,d.open,phase==='result');

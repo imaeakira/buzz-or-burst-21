@@ -466,7 +466,6 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 
 
 /* Readable counters, and more room for the decks on short phones */
-.aside{color:#ffe98a;font-size:15px}
 .scene .primary{flex:none}
 @media(max-width:700px) and (min-height:640px){.scores,.pile small{font-size:14px}}
 @media(max-height:600px) and (orientation:portrait){.rival .speech{display:none}#board{grid-template-rows:14% 17% 30% 39%}.dock{gap:4px}}
@@ -2747,10 +2746,10 @@ const onlineStamps=['いいね！','ドキドキ','まけない！','ナイス�
 /* ONLINE-DATA-END */
 const META={
  'L-1':['匿名アカウント（裏垢）','「誰にも気づかれない」','実名を隠した投稿でも完全匿名ではない'],
- L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿','見せた相手が画面を撮って広めると、外に出ることもあるよ。'],
+ L0:['鍵垢設定','「友達だけに見せる」','公開範囲を限定した安全な投稿'],
  L1:['朝ごはん投稿','「今日の朝食〜」','日常の何気ない投稿'],
  L2:['ペットの写真','「うちの犬かわいい♡」','動物の写真、個人情報なし'],
- L3:['空の写真','「今日の夕焼けきれい」','風景写真、安全な投稿','景色や時刻から、場所が分かることもあるよ。'],
+ L3:['空の写真','「今日の夕焼けきれい」','風景写真、安全な投稿'],
  L4:['好きな曲紹介','「この曲リピートしてる」','趣味の共有、無難な内容'],
  M2:['趣味の話','「推しが尊い」','好きなものについて語る'],
  M3:['おすすめ紹介','「このゲーム面白い！」','情報共有、ポジティブな内容'],
@@ -4298,7 +4297,7 @@ function act(a){hideTip();
  if(a.startsWith('view')&&state.viewer!==null){
    const c=g.players[state.viewer].hand[+a.slice(4)];if(!c)return;
    const m=META[base(c)];
-   dialog(m[0],pic(c,'detail')+'<h3>'+base(c)+'　'+value(c)+' バズ</h3><p>'+m[1]+'<br>'+m[2]+'</p>'+(m[3]?'<p class="aside">ひとこと：'+m[3]+'</p>':''));return;
+   dialog(m[0],pic(c,'detail')+'<h3>'+base(c)+'　'+value(c)+' バズ</h3><p>'+m[1]+'<br>'+m[2]+'</p>');return;
  }
  if(state.phase==='busy'){skip();return}
  if(state.phase==='input'&&legalActions(g).includes(a))step(a);

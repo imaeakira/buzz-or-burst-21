@@ -5,8 +5,6 @@
 <title>BUZZ or BURST 21（体験版）</title>
 <meta name="description" content="SNSの「バズ」と「炎上」をカードにしたゲームの体験版。登録なし・広告なし・無料。">
 <meta property="og:type" content="website"><meta property="og:title" content="BUZZ or BURST 21（体験版）"><meta property="og:description" content="選べ。バズるか、燃えるか。登録なし・広告なし・無料で遊べます。"><meta property="og:url" content="https://imaeakira.github.io/buzz-or-burst-21/"><meta property="og:image" content="https://imaeakira.github.io/buzz-or-burst-21/img/ogp.png"><meta name="twitter:card" content="summary_large_image">
-
-
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#090e28">
 <style>
@@ -152,12 +150,12 @@ header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);he
 .scene h2,.result h2,dialog h2{color:var(--gold);font:clamp(24px,min(6.2vw,5dvh),61px)/1.25 d;text-shadow:0 4px 0 #080923;transform:rotate(-3deg)}
 .scene p{max-width:32em}.scene small{color:#c6d5ff;font:14px z}
 .jumbo{height:min(47dvh,78vw,550px);aspect-ratio:480/684;perspective:1200px;position:relative}
-.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .26s cubic-bezier(.2,.75,.32,1)}
-.flip.open{transform:rotateY(180deg)}
-.flip>*{position:absolute;inset:0;height:100%;width:100%;backface-visibility:hidden;border-radius:7%;box-shadow:0 0 0 3px white,0 16px 38px #03051d}
+.flip{position:absolute;inset:0;transform-style:preserve-3d}
+.flip.open{transform:rotateY(180deg);animation:turnOver .6s}
+.jumbo~*{position:relative;z-index:1}
+.scene:has(.flip.open)>:is(h2,p){animation:turnText .6s}
+.flip>*{position:absolute;inset:0;height:100%;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:7%;box-shadow:0 0 0 3px white}
 .flip>*:last-child{transform:rotateY(180deg)}
-.special{display:grid;place-items:center;font:clamp(30px,5dvh,62px) d;background:repeating-conic-gradient(#ffffff22 0 10deg,transparent 10deg 23deg),linear-gradient(45deg,#4b0d92,#d33cea);border:6px solid var(--ink);text-shadow:0 4px var(--ink)}
-.special.rule{background-color:#0370bd;background-blend-mode:screen,luminosity}
 .bigword{font:clamp(65px,min(19vw,16dvh),170px)/1.1 d;color:#ff3559;-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 0 2px #fff);transform:rotate(-7deg)}
 .stamp{border:.08em solid;padding:0 .16em .08em;border-radius:.12em;color:#ff3654;line-height:1;-webkit-text-stroke:0}
 .combo{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -216,6 +214,8 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 @keyframes pop{from{transform:scale(.65);opacity:0}}
 @keyframes slide{from{transform:translateX(-100vw)}}
 @keyframes shake{20%,60%{transform:translate(-6px,3px)}40%,80%{transform:translate(5px,-3px)}}
+@keyframes turnOver{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.65)}50%{transform:translateZ(70px) rotateY(90deg);animation-timing-function:cubic-bezier(.2,.35,.45,1)}}
+@keyframes turnText{0%,45%{opacity:0}}
 @keyframes reveal{from{transform:perspective(700px) rotateY(90deg)}}
 @keyframes fall{to{transform:translate(var(--dx),26vh) rotate(var(--spin));opacity:0}}
 .deal,.jumbo{animation:enter .39s cubic-bezier(.2,.85,.38,1.1) backwards}
@@ -333,7 +333,7 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
  .handnote{font-size:12px}
  .hand .card .caption{line-height:1}
 }
-.fast .flip{transition-duration:.08s}
+.fast .flip.open,.fast .scene:has(.flip.open)>:is(h2,p){animation-duration:.2s}
 .fast .deal,.fast .jumbo,.fast .bigword,.fast .comment,.fast .reveal,.fast .broken img{animation-duration:.09s;animation-delay:0s!important}
 .fast .shake{animation:none}
 .ember{position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(0deg,#ffaf18,#ff3b08 39%,#fc003700);z-index:-1;mask-image:linear-gradient(transparent,black);opacity:.83}
@@ -994,7 +994,6 @@ details summary{cursor:pointer;min-height:44px}
  .lobby .pick{grid-template-columns:56px minmax(0,1fr)}
  .lobby .choices{gap:5px}
 }
-.desk{display:none}
 .fieldInfo .currentRule{display:block;margin:auto;width:min(42%,180px)}
 .ruleWait{position:absolute;inset:0;background:#080d28f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2dvh;z-index:8;font:clamp(16px,3dvh,26px) r}
 .ruleWait img{height:44%;width:auto;box-shadow:0 0 30px #4ee5ff64}
@@ -1009,8 +1008,6 @@ details summary{cursor:pointer;min-height:44px}
 #board .piles:has(.event) .pile{width:24%;max-width:none;background:none;border:none}
 #board .piles:has(.event) .deck{height:min(29cqw,calc(100% - 32px))}
 #board .pile small{margin:6px 0 0;line-height:1.12;font-family:r}
-.eventBack{position:absolute;inset:0;display:grid;place-items:center;background:repeating-conic-gradient(#993dde 0 8deg,#6c28be 8deg 16deg);border-radius:7%;color:#ffea52}
-.eventBack .ic{width:74%;height:72%;filter:drop-shadow(2px 3px #241144);transform:rotate(8deg)}
 #board .deck b{white-space:nowrap}
 #board .event .deck b{font-family:r}
 #board .pile:disabled{pointer-events:auto}
@@ -1065,8 +1062,6 @@ details summary{cursor:pointer;min-height:44px}
  header:has([data-do=netBack]) .brand{margin-left:178px}
  #app.playing #nav .txt{max-width:none;font:16px r}
  #nav .txt small{font-size:16px}
- #board{width:min(96vw,1720px);grid-template-columns:minmax(0,1fr) minmax(280px,24%);column-gap:2%;grid-template-rows:23% 13% 29% 35%}
- #board .rivals,#board .gauge,#board .handarea,#board .dock{grid-column:1}
  #board .rivals{justify-content:center;gap:2%}
  #board .rival{width:32%;max-width:385px;gap:3px 9px}
  #board .rival .face{width:clamp(45px,6.6dvh,84px)}
@@ -1075,16 +1070,10 @@ details summary{cursor:pointer;min-height:44px}
  #board .total b{font-size:clamp(40px,6dvh,74px)}
  #board .scores{font-size:clamp(17px,2.25dvh,26px)}
  #board .dock{width:94%;gap:6px}
- #board .dock .actions{width:64%;justify-self:center}
  #board .pile .deck,#board .piles:has(.event) .deck{height:calc(100% - 36px)}
  #board .pile small,#board .pile b,#board .deck i{font-size:clamp(16px,2dvh,22px)}
  #board .event .deck b{letter-spacing:-.06em}
  #board .caption span{font-size:clamp(16px,1.85dvh,21px)}
- .desk{grid-area:1/2/5/3;width:100%;height:95%;display:flex;flex-direction:column;gap:2dvh;font:clamp(16px,1.92dvh,23px)/1.4 r;text-align:left}
- .deskRule{border:1px solid #6cb7ed77;border-radius:20px;background:linear-gradient(135deg,#192d61ed,#080f2ded);box-shadow:0 5px 0 #080b22;padding:clamp(12px,1.9dvh,23px)}
- .deskRule{width:100%;gap:1vw;text-align:left;font:inherit}
- .deskRule .currentRule{width:30%;transform:rotate(-5deg)}
- .deskRule strong{display:block;margin:4px 0;color:var(--gold);font-size:1.17em}
  .result,.table{width:min(85vw,1360px)}
  .row .name,.result .points small,.result .banname,.row .points .fireLabel{font-size:clamp(16px,1.95dvh,22px)}
  .caseCards .explainCard{font-size:16px}
@@ -1154,44 +1143,38 @@ details summary{cursor:pointer;min-height:44px}
  .settings .note{letter-spacing:-.035em}
 }
 @media(min-width:1000px) and (min-height:600px) and (pointer:fine){
- /* The board reserves the middle column for decisions. */
- #board{width:min(96vw,1600px);height:100%;grid-template-columns:clamp(210px,19vw,285px) minmax(0,1fr) clamp(255px,23vw,355px);column-gap:clamp(12px,1.55vw,30px);grid-template-rows:10% 13% 35% 42%}
- #board .rivals{grid-area:1/1/5/2;flex-direction:column;justify-content:center;padding:20px 0;gap:clamp(6px,1dvh,12px)}
- #board .rivals .rival{width:100%;max-width:none;min-height:0;flex:1;max-height:22dvh;grid-template-columns:31% minmax(0,1fr);grid-template-rows:1fr auto auto;gap:2px 6px;padding:5px 7px;align-content:center}
- #board .rival .portrait{grid-area:1/1;justify-self:center;width:auto}
- #board .rival .face{width:clamp(42px,6.9dvh,70px)}
- #board .rival .suits{grid-area:1/2;gap:4px}
- #board .rival .suit{width:clamp(29px,4.75dvh,43px)}
+ /* Opponents sit across the table; prompt, piles and stop share the bottom row. */
+ #board{width:min(95vw,1440px);height:100%;grid-template-columns:clamp(165px,17vw,260px) minmax(0,1fr) clamp(165px,17vw,260px);column-gap:clamp(12px,1.55vw,30px);grid-template-rows:18% 13% 35% 34%}
+ #board .rivals{grid-area:1/1/2/4;max-width:none;justify-content:center;align-items:end;gap:clamp(10px,1.4vw,24px)}
+ #board .rivals .rival,#board .rivals .rival:only-child{width:min(32%,420px);max-width:none;height:calc(100% - 10px);grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr 1fr 24px;gap:2px 10px;padding:5px 12px;align-content:center;align-items:center}
+ #board .rivals .rival .portrait{grid-area:1/1/3/2;justify-self:center;width:auto}
+ #board .rival .face{width:clamp(44px,7.6dvh,84px)}
+ #board .rival .suits{grid-area:1/3/3/4;gap:4px}
+ #board .rival .suit{width:clamp(29px,4.75dvh,48px)}
  #board .rival .suit b{font-size:14px}
  #board .rival .suit.double{min-width:38px}
- #board .rival .who{grid-area:2/1/3/2;max-width:100%;font:18px/1.1 r;white-space:nowrap}
+ #board .rival .who{grid-area:1/2;justify-self:start;align-self:end;max-width:100%;font:18px/1.1 r;white-space:nowrap}
  #board .rival .who span.long,#board .rival .who span{font-size:18px;white-space:nowrap}
- #board .rival .who .cups{position:absolute;top:5px;left:6px;font-size:11px;transform:translateY(-4px)}
- #board .rival:has(.who .long) .who,#board .rival:has(.who span:not(.long)) .who{grid-column:1/3;justify-self:start}
- #board .rival .who .cups{position:static;transform:none;display:inline-flex}
- #board .rival .speech{grid-area:2/2;justify-self:end;max-width:72%;text-align:right;white-space:normal;background:none;border:none;padding:0;color:#b1faff;font:14px/1.15 r}
+ #board .rival .who .cups{position:absolute;left:12px;bottom:9px;display:inline-flex}
+ #board .rivals .rival .speech{grid-area:2/2;justify-self:start;align-self:start;max-width:100%;padding:0;text-align:left;white-space:normal;background:none;border:none;color:#b1faff;font:16px/1.15 r}
  #board .rival .speech:before{display:none}
- #board .rival .speech.talking,#board .rival .speech.stamped{position:absolute;top:0;right:0;transform:translateY(-100%);max-width:100%;border-radius:10px;padding:5px;background:#131c46;color:#fff485}
- #board .rival .mini{grid-area:3/1/4/3;height:24px}
+ #board .rivals .rival .speech:is(.talking,.stamped){grid-area:2/2/4/4;position:absolute;z-index:2;left:0;bottom:0;border-radius:10px;padding:5px 9px;background:#131c46;color:#fff485}
+ #board .rival .mini{grid-area:3/2/4/4;height:24px;justify-content:flex-start}
  #board .mini .chip{font-size:15px}
- #board .desk{grid-area:1/3/5/4;justify-content:center;align-items:center}
- .deskRule{flex-direction:column;gap:18px;font:18px/1.4 r;text-align:center;padding:24px 10px}
- .deskRule .currentRule{width:min(80%,35dvh);transform:none;border-radius:10px}
- .deskRule strong{font-size:22px}
- #board:not(:has(.desk)){grid-template-columns:clamp(225px,21vw,305px) minmax(0,1fr);width:min(95vw,1340px)}
  #board .dock{display:contents}
- #board .prompt{grid-area:1/2;width:100%;padding:0 5px}
+ #board .prompt{grid-area:4/1;width:100%;height:100%;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
  #board .prompt b{display:block;font:22px/1.15 r;color:var(--gold)}
- #board .turnName{display:inline;color:white}
+ #board .turnName{display:block;color:white}
+ #board .prompt .clock{display:block;width:fit-content;margin:5px auto 0}
  #board .prompt button{min-height:44px;font-size:16px;white-space:nowrap}
- #board .gauge{grid-area:2/2;width:98%}
+ #board .gauge{grid-area:2/1/3/4;justify-self:center;width:min(100%,960px)}
  #board .scores{font-size:clamp(16px,2.25dvh,24px)}
  #board .scores .mineName{font-size:18px}
  #board .formula{bottom:93%;font-size:14px}
- #board .handarea{grid-area:3/2;width:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px;padding:6px 0}
+ #board .handarea{grid-area:3/1/4/4;width:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px;padding:6px 0}
  #board .handarea .hand{width:100%;height:100%;container-type:size;gap:clamp(6px,.75vw,14px)}
- #board .handarea .hand:not(.big) .card,#board .handarea:has(.warningHand) .hand:not(.big) .card{width:min(120px,67cqh,calc(92cqw / var(--n)));max-width:none;margin:0;transform:rotate(calc(var(--tilt)*.45))}
- #board .handarea .hand:has(.card:nth-child(6)):not(.big) .card{width:min(102px,63cqh,15cqw)}
+ #board .handarea .hand:not(.big) .card,#board .handarea:has(.warningHand) .hand:not(.big) .card{width:min(max(120px,18dvh),67cqh,calc(92cqw / var(--n)));max-width:none;margin:0;transform:rotate(calc(var(--tilt)*.45))}
+ #board .handarea .hand:has(.card:nth-child(6)):not(.big) .card{width:min(max(102px,16dvh),63cqh,15cqw)}
  #board .handarea .hand.big{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(2,45%);gap:10px 12px;align-content:center;padding:0 3%}
  #board .handarea .hand.big .card,#board .handarea:has(.warningHand) .hand.big .card{width:100%;height:100%;margin:0;transform:none;display:flex;align-items:center;background:#09152f;border-radius:9px;aspect-ratio:auto}
  #board .hand.big .card img{width:42%;height:100%;object-fit:cover;object-position:center 30%;border-radius:8px 0 0 8px}
@@ -1201,14 +1184,15 @@ details summary{cursor:pointer;min-height:44px}
  #board .handnote,#board .handnote.warningHand{line-height:1.25;height:auto;text-align:center;padding:2px 6px;font-size:16px}
  #board .handnote br{display:none}
  #board .handnote b{margin-right:8px}
- #board .piles{grid-area:4/2;width:100%;height:calc(100% - clamp(68px,9.8dvh,92px));align-self:start;gap:10px;justify-content:space-evenly}
+ #board .piles{grid-area:4/2;width:100%;height:calc(100% - 14px);align-self:start;gap:10px;justify-content:space-evenly}
  #board .pile,#board .piles:has(.event) .pile{height:100%;width:24%;gap:5px}
- #board .pile .deck,#board .piles:has(.event) .deck{height:min(157px,calc(100cqh - 37px),30cqw);width:auto}
+ #board .pile .deck,#board .piles:has(.event) .deck{height:min(max(157px,20dvh),calc(100cqh - 37px),30cqw);width:auto}
  #board .pile .deck b,#board .pile .deck i,#board .pile small{font-size:clamp(16px,2dvh,19px)}
  #board .pile small{letter-spacing:-.03em}
- #board .actions{grid-area:4/2;width:70%;align-self:end;margin-bottom:max(10px,env(safe-area-inset-bottom))}
- #board .actions button{height:clamp(44px,6.7dvh,64px)}
+ #board .actions{grid-area:4/3;width:100%;align-self:center}
+ #board .actions button{width:100%;height:clamp(64px,11dvh,104px);white-space:nowrap;letter-spacing:0;font-size:clamp(17px,2.4dvh,26px)}
  #board :is(.deletePick,.handoff){grid-area:4/2}
+ #board .deletePick{align-self:center}
  .netbox .nameset,.badgeGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
  .badgeGrid .choice,.netbox .nameset .choice{font-size:16px}
  .netbox:has(.nameset){width:min(92vw,710px)}
@@ -2667,7 +2651,7 @@ const icon=k=>svg(`<path d="${icons[k]}" fill="${['play','bolt','speed','stop','
 function pic(c,cls=''){
  const id=base(c),name=META[id]?.[0],kind=id.split('-')[1];
  const alt=name?id+(c.endsWith('*')?' ×2':'')+' '+name:
-   id.startsWith('back-')?({L:'LOW',M:'MID',H:'HIGH'})[kind]:
+   id.startsWith('back-')?({L:'LOW',M:'MID',H:'HIGH',event:'イベントカードの裏',rule:'ルールカードの裏'})[kind]:
    events[kind]?.[0]||({'rule-normal':'通常','rule-night':'深夜テンション','rule-school':'学校行事週','rule-max':'承認欲求MAX','trophy-silver':'銀','trophy-gold':'金','trophy-diamond':'ダイヤ'})[id]||id;
  return `<img class="${cls}" src="img/${id}.webp" alt="${alt}" data-card="${id}">`;
 }
@@ -2874,7 +2858,7 @@ function reset(){
 const events={
  delete:['投稿削除','手札を1枚選んで「この1枚を消す」を押そう。消した札はすぐ場に表で出すよ。'],
  rt:['リツイート爆増','次に引く数字は2倍！ その1枚はみんなに公開。'],
- influencer:['インフルエンサー紹介','トロフィーが最多の人から、1枚ずつもらう。自分がトップなら変化なし。'],
+ influencer:['インフルエンサー紹介','トロフィーが最多の人から、ランダムに1枚ずつもらう。自分がトップなら変化なし。'],
  reply:['リプライ祭り','全員が、好きな山からもう1枚！ 残り回数はそのまま。']
 };
 const tiers=['','silver','gold','diamond'],followers=['','10万人','100万人','1000万人'];
@@ -3136,9 +3120,6 @@ function ruleEffect(g){
  return '上限'+(21+g.rule.delta)+'・'+g.rule.draws+'回';
 }
 const rulePic=g=>pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'currentRule');
-function desk(g){
- return g.mode?'<aside class="desk">'+btn('rule',rulePic(g)+'<span>今のルール<strong>'+g.rule.name+'</strong>'+ruleEffect(g)+'</span>','deskRule')+'</aside>':'';
-}
 function bonusCause(e,c){
  if(e.disqualified)return false;
  const id=base(c);
@@ -3167,7 +3148,7 @@ function eventLabel(g,canUse){
  const p=g.players[state.viewer],bad=assess(p).disqualified;
  const v=canUse&&risk?cpuView(g,state.viewer):null;
  const label=p.used?'使用済み':!g.events.length?'山が空':!canUse?'今は引けない':!v?'1回だけ':bad?'取り返せる '+percent(eventChance(v)):'危険 '+percent(eventRisk(v));
- return `<div class="deck"><div class="eventBack">${icon('bolt')}</div><b>イベント</b><i>残り${g.events.length}枚</i></div><small style="color:${bad?'#8affd9':'white'}">${label}</small>`;
+ return `<div class="deck">${pic('back-event')}<b>イベント</b><i>残り${g.events.length}枚</i></div><small style="color:${bad?'#8affd9':'white'}">${label}</small>`;
 }
 function nameParts(c){
  const id=base(c),name=META[id][0];
@@ -3281,7 +3262,7 @@ function board(deal=false,move=null){
    const info=pileInfo(g,t,legal.includes(t));
    return btn(t,`<div class="deck">${pic('back-'+t)}<b>${['LOW','MID','HIGH'][i]}</b><i>${['−1〜4','2〜7','5〜10'][i]}</i></div><small style="color:${info.color}">${info.text}</small>`,'pile',`style="--tone:${['#53edff','#6bfa99','#ff7988'][i]}" ${legal.includes(t)?'':'disabled'}`);
  }).join('')}${g.mode===2?btn('E',eventLabel(g,legal.includes('E')),'pile event','style="--tone:#e1a1ff" '+(legal.includes('E')?'':'disabled')):''}</div><div class="actions">
- ${btn('pass',icon('stop')+(g.party?'止まってふせる':'ここで止まる'),'sub',legal.includes('pass')?'':'disabled')}</div>`}</div>${desk(g)}</div>`;
+ ${btn('pass',icon('stop')+(g.party?'止まってふせる':'ここで止まる'),'sub',legal.includes('pass')?'':'disabled')}</div>`}</div></div>`;
  if(picking)markDeletion();
  if(state.tableFocus&&state.phase==='input'&&!modal.open&&!$('coverHand')&&!$('backQuestion')){
    const target=document.querySelector('#board [data-do="'+state.tableFocus+'"]:enabled');
@@ -3327,7 +3308,7 @@ function help(){
  <h3>イベントカード</h3><p>「ルール＋イベントあり」なら各ラウンド1人1回、投稿の代わりに引けるよ。2倍のカードも役は元の数字で見るよ。最後の1回で「リツイート爆増」が出ると、2倍にする札を引けないまま終わることもあるよ。</p>
  ${EVENTS.map(k=>`<div class="entry">${pic('event-'+k)}<div><b>${events[k][0]}</b><small>${events[k][1]}</small></div></div>`).join('')}
  <p>山や札を長押しすると、説明が読めるよ。結果や称号も押してみよう。</p>
- <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）<br>絵には画像生成AI（Google Gemini など）を使いました。</small></p></details>${btn('close','閉じる','sub cancel')}`);
+ <p><small>原作・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）</small></p></details>${btn('close','閉じる','sub cancel')}`);
 }
 
 let ac,master;
@@ -3393,8 +3374,7 @@ function scene(html,hint='タップで早送り',speech=''){
  tell(speech||$('fx').innerText);
 }
 function flipScene(card,title,text,back='rule',riskValue=0){
- const special=back==='rule'||back==='event';
- scene(`<h2>${title}</h2><div class="jumbo"><div class="flip">${special?'<div class="special '+back+'">'+back.toUpperCase()+'</div>':pic('back-'+back)}${pic(card)}</div></div><p>${text}</p>`);
+ scene(`<h2>${title}</h2><div class="jumbo"><div class="flip">${pic('back-'+back)}${pic(card)}</div></div><p>${text}</p>`);
  $('fx').style.background='rgba(2,5,21,'+(.87+.12*riskValue)+')';sfx('draw');
 }
 function turnCard(title,text){
@@ -3404,7 +3384,7 @@ function* specialCard(k,i=0){
  const g=state.g,rule=!k;
  const [title,desc]=rule?[g.rule.name,ruleEffect(g)]:events[k];
  flipScene(rule?'rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)]:'event-'+k,rule?'ROUND '+g.round:esc(g.players[i].name)+'のイベント',rule?'今回のルールは…':'何が起こるかな？',rule?'rule':'event');
- yield 360;turnCard(title,desc);
+ yield 420;turnCard(title,desc);
  const seen=g.party&&i<g.people?state.records[i].events:knownEvents;
  const firstRule=rule&&!(state.seenRules??=new Set()).has(g.rule);
  if(rule&&(!state.fast||firstRule)&&!state.auto&&!state.preview){
@@ -3414,7 +3394,7 @@ function* specialCard(k,i=0){
  }else if(k&&!seen.has(k)){
    if(!state.preview){seen.add(k);if(seen===knownEvents)save('events',[...seen])}
    $('fx').querySelector('small').outerHTML=btn('ok','わかった','primary');yield* reading(1450);
- }else yield hold(rule?950:1450,900);
+ }else yield hold(rule?1250:1750,1000);
  clearFx();
 }
 // Use the logo lettering with a single, width-constrained SVG line.
@@ -3697,7 +3677,7 @@ function* match(g){
        const c=move.card,d=META[base(c)];
        flipScene(c,!human?esc(q.name)+'が公開！':!g.party&&r>.4?'ドキドキ…':'投稿中…',!human?'数字が2倍！':!g.party&&risk&&chance&&!before.disqualified?odds(chance):'どうなる…？',a,g.party?0:r);
        yield* suspense(g.party?0:r);
-       turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(940,900);clearFx();
+       turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',d[0]+' '+d[1]);yield hold(1250,1000);clearFx();
      }
      const after=evaluate(me.hand,me.limit);
      state.message=!human?q.name+(move.removed?'が投稿削除':a==='pass'?'はストップ':move.event?'がイベント':('が'+({L:'LOW',M:'MID',H:'HIGH'})[a]+'を投稿')):a==='pass'?'ストップ！':move.removed?'削除したよ！':'投稿完了！';
@@ -3785,7 +3765,7 @@ function skip(){
 let preloaded=false;
 function preload(){
  if(preloaded)return;preloaded=true;
- const ids=[...Object.keys(META),...TYPES.map(k=>'back-'+k),...EVENTS.map(k=>'event-'+k),...['normal','night','school','max'].map(k=>'rule-'+k),...['silver','gold','diamond'].map(k=>'trophy-'+k)];
+ const ids=[...Object.keys(META),...[...TYPES,'event','rule'].map(k=>'back-'+k),...EVENTS.map(k=>'event-'+k),...['normal','night','school','max'].map(k=>'rule-'+k),...['silver','gold','diamond'].map(k=>'trophy-'+k)];
  for(const id of ids)new Image().src='img/'+id+'.webp';
 }
 function start(names=[],levels=cpuSeats,previous=[]){
@@ -4439,8 +4419,8 @@ function netRender(v,old){
      const c=p.hand.at(-1),e=evaluate(p.hand,p.limit);
      flipScene(c,'ドキドキ…','引いた札は…',m.a);
      const f=$('fx').firstElementChild;f.querySelector('small').textContent='タップで閉じる';
-     setTimeout(()=>{if(f.isConnected)turnCard(META[base(c)][0],value(c)+' バズ')},170);
-     setTimeout(()=>{if(f.isConnected)clearFx()},1050);
+     setTimeout(()=>{if(f.isConnected)turnCard(META[base(c)][0],value(c)+' バズ')},400);
+     setTimeout(()=>{if(f.isConnected)clearFx()},1650);
    }else if(fresh&&m?.a==='removed'){
      const toast=document.createElement('div');toast.className='eventNotice';toast.innerHTML=faceUp(g);$('board').append(toast);sfx('flip');setTimeout(()=>toast.remove(),1700);
    }else if(fresh&&m&&events[m.a]){

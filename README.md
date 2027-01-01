@@ -37,7 +37,7 @@ SNS の「バズ」と「炎上」をカードにした、2〜4人用のカー�
 - 21を超えても、BAN の組がそろっても、途中では自分にしか分かりません。失格は、最後に全員の手札を開いたときに決まります。−1 や投稿削除で取り返すことも、平気な顔をすることもできます。
 - 紙のルールに書かれていない所は、次のように決めました。同点はトロフィーなし。場に出す札は表、手札は裏（投稿削除で消した札は、全員に見えます）。
 
-カードの絵には画像生成 AI（Google Gemini など）を、体験版づくりには Anthropic Claude・OpenAI ChatGPT・Google Gemini の支援を使いました。
+体験版づくりには Anthropic Claude・OpenAI ChatGPT・Google Gemini の支援を使いました。
 
 書体は Dela Gothic One・RocknRoll One・Zen Maru Gothic（SIL Open Font License 1.1）を、使う文字だけに絞って同梱しています。ライセンスの文は `fonts/` にあります。
 

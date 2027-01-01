@@ -30,7 +30,7 @@ A4 の紙8枚に両面で印刷して切ると、72枚のカードになりま�
 
 <a href="print/cards.jpg"><img src="print/cards.jpg" width="360" alt="カード一覧"></a>
 
-- [カードの印刷用 PDF](https://imaeakira.github.io/buzz-or-burst-21/print/buzz-or-burst-21_cards_A4.pdf)（19MB・印刷のしかたつき）
+- [カードの印刷用 PDF](https://imaeakira.github.io/buzz-or-burst-21/print/buzz-or-burst-21_cards_A4.pdf)（19MB・全部のページをそのまま両面で印刷できます。1枚目は印刷のしかた）
 - [ルール説明 PDF](https://imaeakira.github.io/buzz-or-burst-21/print/buzz-or-burst-21_rules.pdf)
 - [カードの画像](https://github.com/imaeakira/buzz-or-burst-21/releases/latest)（PNG・600dpi・68MB の ZIP）
 - [数字カードの一覧](print/cards.csv)（CSV）
@@ -64,4 +64,4 @@ A4 の紙8枚に両面で印刷して切ると、72枚のカードになりま�
 
 ---
 
-原作・制作：今江暁。体験版づくりには Anthropic Claude・OpenAI ChatGPT・Google Gemini の支援を使いました。個人の取り組みで、特定の団体の公式のものではありません。
+原作・制作：今江暁。個人の取り組みで、特定の団体の公式のものではありません。

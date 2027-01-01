@@ -158,6 +158,7 @@ header{display:flex;align-items:center;gap:8px;padding:0 clamp(12px,3vw,54px);he
 .flip.tense:not(.open){animation:thump .56s ease-out infinite}
 @keyframes thump{16%{scale:var(--thump)}34%{scale:.99}48%{scale:calc(var(--thump) - .02)}70%{scale:1}}
 .jumbo~*{position:relative;z-index:1}
+.jumbo~p,.ruleWait p{white-space:pre-line;text-align:center}
 .scene:has(.flip.open)>:is(h2,p){animation:turnText .6s}
 .flip>*{position:absolute;inset:0;height:100%;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:7%;box-shadow:0 0 0 3px white}
 .flip>*:last-child{transform:rotateY(180deg)}
@@ -231,7 +232,14 @@ dialog .entry{display:flex;align-items:center;text-align:left;gap:9px;margin:7px
 .broken img{position:absolute;width:100%;clip-path:polygon(0 0,50% 0,37% 43%,55% 54%,42% 100%,0 100%);animation:fall .74s .2s both;--dx:-65px;--spin:-32deg}
 .broken img+img{clip-path:polygon(50% 0,100% 0,100% 100%,42% 100%,55% 54%,37% 43%);--dx:60px;--spin:32deg}
 .paused *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
+ /* Turning a card over is the game itself. Keep it, without the lunge, when the system asks for less motion. */
+ .flip.open{animation:turnFlat .6s var(--wait,0s) backwards!important}
+ .flip.tense:not(.open){animation:thump .56s ease-out infinite!important}
+ .scene:has(.flip.open)>:is(h2,p){animation:turnText .6s!important}
+ .reveal{animation:reveal .4s backwards!important}
+ .fast :is(.flip.open,.scene:has(.flip.open)>:is(h2,p),.reveal){animation-duration:.2s!important}}
+@keyframes turnFlat{from{transform:none}}
 
 
 /* Compact portrait hands and avatars */
@@ -919,7 +927,6 @@ details summary{cursor:pointer;min-height:44px}
 .roster small{min-height:1.45em;color:var(--cyan);font:14px/1.45 r}
 .queueAction{display:grid;gap:clamp(7px,1.6dvh,16px);justify-items:stretch}
 .queueAction h1{font-size:clamp(18px,4.75vw,25px);text-wrap:balance}
-.queueAction .renamed{font:14px r;color:#99ffd8}
 .queueAction .sub{height:50px;font-size:17px}
 .pickMatch .parents{font:14px/1.5 z;text-align:left;padding:10px 12px;background:#101d42;border-radius:12px;color:#d4eaff}
 .queueAction #coolMsg{color:#ffeb89;font:14px/1.45 r}
@@ -1004,6 +1011,9 @@ details summary{cursor:pointer;min-height:44px}
 .fieldInfo .currentRule{display:block;margin:auto;width:min(42%,180px)}
 .ruleWait{position:absolute;inset:0;background:#080d28f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2dvh;z-index:8;font:clamp(16px,3dvh,26px) r}
 .ruleWait img{height:44%;width:auto;box-shadow:0 0 30px #4ee5ff64}
+.ruleWait .ruleCard{height:44%;aspect-ratio:480/684;position:relative;perspective:1200px}
+.ruleWait .flip img{height:100%;width:100%;box-shadow:0 0 30px #4ee5ff64}
+.ruleCard .flip.open{animation:turnOver .6s var(--wait) backwards}
 .ruleWait h2{color:var(--gold)}
 .ruleWait .primary{max-width:360px}.ruleWait .clock{margin-left:.7em;font-size:.72em;white-space:nowrap}
 #touchTip{position:fixed;max-width:min(360px,92vw);background:#081332;border:2px solid var(--cyan);border-radius:12px;box-shadow:0 6px 14px #0008;padding:10px 13px;color:white;font:clamp(14px,2dvh,18px)/1.5 r;z-index:90;pointer-events:none;text-align:left}
@@ -2885,7 +2895,7 @@ const events={
 };
 const tiers=['','silver','gold','diamond'],followers=['','10万人','100万人','1000万人'];
 function portrait(p,m=0){
- if(!p.copy)return mascot(net.active?Math.max(0,onlineNames.indexOf(p.name)):p.avatar>=4?p.avatar-4:badges[4],m);
+ if(!p.copy)return mascot(net.active?Math.max(0,onlineNames.indexOf(p.name.replace(/\d号$/,''))):p.avatar>=4?p.avatar-4:badges[4],m);
  const c=CAST[p.level];
  return `<span class="cpuFace" style="--ring:${[c.color,'#ffed60','#a3ffbd'][p.copy-1]}">${face(c.avatar,m,c.color)}</span>`;
 }
@@ -2908,7 +2918,7 @@ function nav(g){hideTip();
  $('app').className='playing'+(state.fast?' fast':'');
  const c=discards(g).at(-1);
  $('brand').innerHTML='R '+g.round+(c?btn('rule',pic(c)+'<span>削除<br>'+base(c)+'</span>','discard'):'');
- $('nav').innerHTML=btn('rule','<span>場を見る<small><span class="barName">'+g.rule.name+'</span><wbr> '+ruleEffect(g)+'</small></span>','txt')+tool('help','help','遊び方')+tool('fast','speed','早送り')+tool('quit','exit',(net.active?'部屋を出る':'タイトルへ')+'（やめる）');
+ $('nav').innerHTML=btn('rule','<span>場を見る<small><span class="barName">'+g.rule.name+'</span><wbr> '+ruleEffect(g,g.players[state.viewer])+'</small></span>','txt')+tool('help','help','遊び方')+tool('fast','speed','早送り')+tool('quit','exit',(net.active?'部屋を出る':'タイトルへ')+'（やめる）');
  document.querySelector('[data-do=fast]').style.color=state.fast?'#ffdf37':'';
  if(focus)document.querySelector('#nav [data-do="'+focus+'"]')?.focus({preventScroll:true});
 }
@@ -2984,7 +2994,7 @@ function fieldInfo(){
    return `<li>${esc(g.players[x.i].name)}　${action}${(x.taken||[]).map(y=>'　'+esc(g.players[y.j].name)+'から '+y.t).join('')}</li>`;
  }).join('');
  dialog('場を見る',`<div class="fieldInfo">${rulePic(g)}<h3>${g.rule.name}　${g.rule.text===ruleEffect(g)?'':g.rule.text+'　'}${ruleEffect(g)}</h3>
- <p>先手　<b>${esc(g.players[first].name)}</b>${p?'　自分の上限 '+p.limit:''}</p>
+ <p>先手　<b>${esc(g.players[first].name)}</b>${p?'　自分の上限 '+p.limit+(limitNote(g,p)?'<br>'+limitNote(g,p):''):''}</p>
  <div class="stock">${TYPES.map(t=>pileToken(t,t+' 残り'+g.decks[t].length+'枚')).join('')}</div>
  ${g.mode===2?`<h3>まだ出ていないイベント</h3><p class="eventsLeft">${remaining.map(k=>'<span>'+events[k][0]+'</span>').join(' ・ ')||'全部出たよ'}</p>`:''}
  ${faceUp(g)}
@@ -3159,8 +3169,15 @@ function handNote(g,i,e){
  }
  return latest?'<b>'+META[base(latest)][0]+'</b> '+META[base(latest)][1]:'';
 }
-function ruleEffect(g){
- return '上限'+(21+g.rule.delta)+'・'+g.rule.draws+'回';
+// Two trophies lower that player's own limit, so the card, the bar and the meter must say the same.
+function ruleEffect(g,p){return '上限'+(p?.limit??21+g.rule.delta)+'・'+g.rule.draws+'回'}
+function limitNote(g,p){
+ const low=x=>x.limit<21+g.rule.delta;
+ return p?low(p)?'トロフィー2枚で −1':'':g.players.some(low)?'トロフィー2枚の人は −1':'';
+}
+function ruleText(g){
+ const p=net.active||!g.party?g.players[net.active?state.viewer:0]:null,note=limitNote(g,p);
+ return ruleEffect(g,p)+(note?'\n'+note:'');
 }
 const rulePic=g=>pic('rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)],'currentRule');
 function bonusCause(e,c){
@@ -3423,7 +3440,7 @@ function turnCard(title,text){
 }
 function* specialCard(k,i=0){
  const g=state.g,rule=!k;
- const [title,desc]=rule?[g.rule.name,ruleEffect(g)]:events[k];
+ const [title,desc]=rule?[g.rule.name,ruleText(g)]:events[k];
  flipScene(rule?'rule-'+['normal','night','school','max'][RULES.indexOf(g.rule)]:'event-'+k,rule?'ROUND '+g.round:esc(g.players[i].name)+'のイベント',rule?'今回のルールは…':'何が起こるかな？',rule?'rule':'event');
  yield 420;turnCard(title,desc);
  const seen=g.party&&i<g.people?state.records[i].events:knownEvents;
@@ -4054,10 +4071,14 @@ const onlineServer=(()=>{
  }catch{return ''}
 })();
 const net={active:false,seat:null,view:null,ws:null,code:'',name:0,cpu:0,mode:within('friendMode',mode,0,2),attempts:0,stamps:new Map(),line:[]};
+// Two people may bring the same animal. The later one is 2号, as with the CPUs.
+function seatName(v,i){
+ const s=v.seats[i],copy=v.seats.slice(0,i+1).filter(x=>x.name===s.name).length;
+ return onlineNames[s.name]+(copy>1?copy+'号':'');
+}
 const netErrors={
  missing:'部屋が見つからないよ。6けたの番号を確かめてね。',
  expired:'この部屋は終わったよ。新しい部屋を作ってね。',
- name:'その名前は使われているよ。別の名前を選んでね。',
  key:'この席には戻れないよ。部屋を作った人に聞いてね。',
  started:'もう始まっているよ。次の試合で新しい部屋に入ってね。',
  full:'4人そろったよ。別の部屋を作ろう。',
@@ -4115,7 +4136,6 @@ function matchPick(){
  net.match=true;
  netPanel(`<h1>だれかと</h1><p class="minor">「ルール＋イベントあり」で2〜4人。<br>好きな名前を押すと、相手をさがすよ。</p>
  <div class="choices nameset">${availableFaces.map(i=>btn('find'+i,mascot(i)+onlineNames[i],'choice')).join('')}</div>
- <p class="minor">同じ名前の人がいたら、別の名前に変わるよ。</p>
  <p class="parents">おうちの方へ：名前もスタンプも、決まった物から選ぶだけです。文字や写真は送れません。</p>`,'pickMatch');
 }
 function searchAgain(skip='',keep=false){
@@ -4144,7 +4164,7 @@ function fillDialog(){
 function waitingRoom(v){
  if((v.seats.length!==net.fillFor||v.ms!==null)&&modal.querySelector('.fillPick'))closeDialog();
  const n=v.seats.length,mine=v.seats[v.me],voting=v.ms!==null,yes=v.ready.includes(v.me);
- const asked=voting?onlineNames[v.seats[v.ready[0]].name]:'';
+ const asked=voting?seatName(v,v.ready[0]):'';
  const offline=v.seats.find(s=>s.off);
  net.coolUntil=Date.now()+(v.cool||0);
  const headline=v.waiting?'このまま待っていてね':!voting?'相手を待っているよ':yes?'みんなの返事を待っているよ':asked+' が始めたがっているよ';
@@ -4154,12 +4174,12 @@ function waitingRoom(v){
    (n>1&&n<4&&!v.cool&&!offline?btn('fill','CPUも入れて始める','sub'):'');
  netPanel(`<div class="queueTop"><b>だれかと　／　ルール＋イベントあり</b>
  <p>待った時間　<span id="elapsed"></span></p></div>
- <div class="roster">${v.seats.map((s,i)=>`<div class="${i===v.me?'self':''}">${mascot(s.name)}<b>${onlineNames[s.name]}</b><small>${i===v.me?'自分 ':''}${s.off?'切断中':v.ready.includes(i)?'OK！':''}</small></div>`).join('')}</div>
- <div class="queueAction">${mine.name!==net.name?'<p class="renamed">同じ名前がいたので「'+onlineNames[mine.name]+'」になったよ</p>':''}
+ <div class="roster">${v.seats.map((s,i)=>`<div class="${i===v.me?'self':''}">${mascot(s.name)}<b>${seatName(v,i)}</b><small>${i===v.me?'自分 ':''}${s.off?'切断中':v.ready.includes(i)?'OK！':''}</small></div>`).join('')}</div>
+ <div class="queueAction">
  <h1 aria-live="polite">${headline}</h1>
  ${voting&&v.cpu?'<p class="minor withCPU">CPUも '+v.cpu.length+'人入るよ（'+v.cpu.map(l=>CAST[l].name+'・'+CAST[l].strength).join('、')+'）</p>':''}
- ${offline?'<p class="minor">'+onlineNames[offline.name]+' の電波が切れたみたい</p>':''}
- ${v.cool?'<p class="minor" id="coolMsg">'+(v.waitName===mine.name?'もう少し待とう':onlineNames[v.waitName]+' は、もう少し待ちたいみたい')+'<br>あと <b id="coolTime"></b> 秒でまた聞けるよ</p>':''}
+ ${offline?'<p class="minor">'+seatName(v,v.seats.indexOf(offline))+' の電波が切れたみたい</p>':''}
+ ${v.cool?'<p class="minor" id="coolMsg">'+(v.waitSeat===v.me?'もう少し待とう':(v.seats[v.waitSeat]?seatName(v,v.waitSeat):onlineNames[v.waitName])+' は、もう少し待ちたいみたい')+'<br>あと <b id="coolTime"></b> 秒でまた聞けるよ</p>':''}
  ${voting?'<p class="minor">返事はあと <b id="replyTime"></b> 秒'+(yes||v.waiting?'':'。返事がないと別の部屋で待つよ')+'</p>':''}
  ${buttons}
  ${voting?'':'<p class="minor">押さなくても、このまま待てるよ</p>'}</div>`,'queue');
@@ -4185,7 +4205,7 @@ function netPick(make,error=''){
 function netFailure(code){
  netStop();
  if(!['busy','lost'].includes(code))remember(null);
- if(code==='name'||code==='missing')return netPick(false,netErrors[code]);
+ if(code==='missing')return netPick(false,netErrors[code]);
  netPanel(`<h1>ネット対戦</h1><p class="warning">${netErrors[code]||netErrors.lost}</p>
  ${btn(code==='version'?'refresh':net.seat?'resume':'netMenu',code==='version'?'読み込み直す':net.seat?'つなぎ直す':'部屋を選び直す','primary')}
  ${btn('localGame','1台を回して遊ぶ','sub')}`);
@@ -4212,7 +4232,7 @@ function netLobby(v){
  <div class="minor lobbyInfo"><p id="inviteStatus">${v.locked?'部屋をしめたよ': '番号やリンクは知っている人だけに渡そう'}</p>
  ${v.locked&&host?btn('unlock','また入れるようにする','reopenRoom'):''}
  <b id="lobbyTime" role="status"></b></div>
- <div class="friendList">${v.seats.map((s,i)=>`<div>${mascot(s.name)}${onlineNames[s.name]}${s.off?'<small>切断中</small>':i===v.me?'<small>自分</small>':i===v.host?'<small>親</small>':''}${host&&i!==v.me?btn('kick'+i,'外す'):''}</div>`).join('')}</div>
+ <div class="friendList">${v.seats.map((s,i)=>`<div>${mascot(s.name)}${seatName(v,i)}${s.off?'<small>切断中</small>':i===v.me?'<small>自分</small>':i===v.host?'<small>親</small>':''}${host&&i!==v.me?btn('kick'+i,'外す'):''}</div>`).join('')}</div>
  ${host?`<div class="picks">${pick('mode','あそび方',modes.map((s,i)=>modeLabel(i)))}<small class="modeNote">${notes[net.mode]}</small>
  ${n<4?pick('cpu','CPU',['なし','＋1人','＋2人'].slice(0,Math.min(2,4-n)+1)):''}
  ${net.cpu?castPicker(net.cpu):''}</div>
@@ -4266,6 +4286,7 @@ function netConnect(){
    }
    if(m.t==='stamp')return netStamp(m);
    if(m.t!=='state')return;
+   if(m.game)m.seats.forEach((s,i)=>{m.game.players[i].name=seatName(m,i)});
    m.at=Date.now();net.line.push(m);netNext();
  };
 }
@@ -4303,6 +4324,11 @@ function* netScenes(v,old,acted){
    flipScene(c,r>.4?'ドキドキ…':'投稿中…',risk&&!before.disqualified?odds(chance):'どうなる…？',m.a,r);
    yield* suspense(r);
    turnCard((c.endsWith('*')?'×2 → ':'')+value(c)+' バズ',info[0]+' '+info[1]);yield hold(1250,1000);clearFx();
+ }else if(acted&&events[m?.a]){
+   const first=!knownEvents.has(m.a);net.eventShown=v.n;
+   if(first){knownEvents.add(m.a);save('events',[...knownEvents])}
+   flipScene('event-'+m.a,esc(d.players[m.i].name)+'のイベント','何が起こるかな？','event');yield 420;
+   turnCard(...events[m.a]);yield hold(first?3400:1750,1000);clearFx();
  }else if(acted&&(m?.a==='pass'||TYPES.includes(m?.a)))sfx(m.a==='pass'?'stop':'draw');
  const last=v.phase==='result'&&old.phase!=='result';
  if(last)for(const [i,e] of d.result.rows.entries())if(e.change<0)yield* loseTrophy(d.players[i]);
@@ -4530,14 +4556,14 @@ function netRender(v,old){
      const wake=document.createElement('button');wake.className='wakeSeat';wake.dataset.do='wake';wake.textContent='おやすみ中　タップで戻る';
      $('board').append(wake);
    }
-   if(off)news.textContent=onlineNames[off.name]+'は通信が切れています';
+   if(off)news.textContent=seatName(v,seats.indexOf(off))+'は通信が切れています';
    else if(m){
      const who=g.players[m.i],label=m.a==='pass'?'止まった':m.a==='removed'?'1枚消した':TYPES.includes(m.a)?m.a+'を引いた':events[m.a][0];
      news.textContent=who.name+(m.auto?'（自動）':'')+'　'+label;
    }
    if(fresh&&m?.a==='removed'){
      const toast=document.createElement('div');toast.className='eventNotice';toast.innerHTML=faceUp(g);$('board').append(toast);sfx('flip');setTimeout(()=>toast.remove(),1700);
-   }else if(fresh&&m&&events[m.a]){
+   }else if(fresh&&m&&events[m.a]&&net.eventShown!==v.n){
      const [title,desc]=events[m.a],toast=document.createElement('div');
      toast.className='eventNotice';
      toast.innerHTML=pic('event-'+m.a)+'<div><b>'+title+'</b>'+desc+'</div>';
@@ -4547,11 +4573,11 @@ function netRender(v,old){
    }
    if(playing&&net.eventHint?.until>performance.now()&&!$('board').querySelector('.eventNotice'))$('board').append(net.eventHint.toast);
    const newRule=!prev||prev.round!==d.round;
-   if(newRule&&g.mode){net.ruleUntil=Date.now()+8000;if(fresh)sfx('flip')}
+   if(newRule&&g.mode){net.ruleUntil=Date.now()+8000;net.ruleTurn=fresh?performance.now()+450:0;if(fresh)setTimeout(sfx,450,'flip')}
    if(playing&&g.mode&&(newRule||net.ruleRound===d.round)){
      net.ruleRound=d.round;
      for(const el of $('board').children)el.inert=true;
-     $('board').insertAdjacentHTML('beforeend','<div class="ruleWait">'+rulePic(g)+'<h2>'+g.rule.name+'</h2><p>'+ruleEffect(g)+'</p>'+btn('gotRule','わかった<span id="ruleClock" class="clock"></span>','primary')+'</div>');
+     $('board').insertAdjacentHTML('beforeend','<div class="ruleWait"><div class="ruleCard"><div class="flip open" style="--wait:'+Math.round(net.ruleTurn-performance.now())+'ms">'+pic('back-rule')+rulePic(g)+'</div></div><h2>'+g.rule.name+'</h2><p>'+ruleText(g)+'</p>'+btn('gotRule','わかった<span id="ruleClock" class="clock"></span>','primary')+'</div>');
    }else net.ruleRound=null;
    if(fresh)tell(news.textContent+' '+(events[m?.a]?events[m.a][1]+' ':'')+prompt.textContent+' '+overBy(evaluate(p.hand,p.limit).raw,p.limit));
  }else{
@@ -4588,7 +4614,7 @@ function netRender(v,old){
  if(alone&&!net.solo&&phase!=='champion'){
    net.solo=true;
    const away=seats.find(s=>s.off&&!s.left);
-   dialog('ひとりになったよ','<p>'+(away?onlineNames[away.name]+'は通信が切れています。しばらくすると':'ほかの人が部屋を出たよ。')+' CPU が代わるよ。</p>'+btn('close','続ける','sub cancel')+btn('netLeave','やめる','sub cancel'));
+   dialog('ひとりになったよ','<p>'+(away?seatName(v,v.seats.indexOf(away))+'は通信が切れています。しばらくすると':'ほかの人が部屋を出たよ。')+' CPU が代わるよ。</p>'+btn('close','続ける','sub cancel')+btn('netLeave','やめる','sub cancel'));
  }else if(!alone&&net.solo){net.solo=false;if(modal.querySelector('[data-do=netLeave]'))closeDialog()}
 }
 function netAct(a){

@@ -692,7 +692,7 @@ img.missing{outline:2px solid #ffe974;outline-offset:-2px;background:#101935;col
 .lobby .picks{display:grid;gap:10px}
 .netplay .prompt b{line-height:1.25;font-size:clamp(13px,3.6vw,18px);text-wrap:balance}
 .netplay #nav{gap:3px}
-.netplay #nav .txt{max-width:79px;font-size:12px;line-height:1.15}
+.netplay #nav .txt{max-width:79px;font-size:12px;line-height:1.15}@media(min-width:701px){.netplay #nav .txt{max-width:none}}
 .netplay .speech.stamped{background:#fff36b;color:var(--ink);border-radius:8px;padding:3px;animation:bounceIn .25s}
 .netplay .prompt .clock{color:#b5f8ff;margin-left:7px;white-space:nowrap}
 .netplay .clock.soon{color:#fff;background:#bb174d;padding:1px 5px;border-radius:6px}
@@ -950,7 +950,7 @@ details summary{cursor:pointer;min-height:44px}
  .pickMatch .choice{height:40px}
 }
 /* Short rules, seat notices and confirmation when navigating away. */
-#marginText{font-variant-numeric:tabular-nums}
+#marginText{display:block;font-variant-numeric:tabular-nums}#marginText:empty{display:none}
 .lobbyInfo{display:flex;align-items:center;justify-content:center;gap:4px 9px;flex-wrap:wrap}
 .lobbyInfo b{font:14px r;color:#ffdf67}
 .lobbyInfo b:empty{display:none}
@@ -1599,16 +1599,24 @@ details summary{cursor:pointer;min-height:44px}
 @media(min-width:1000px) and (min-height:600px){
  .scene.champ p{max-width:100%;line-height:1.25}
  .scene.champ{gap:clamp(5px,.8dvh,12px)}
- .scene.champ .combo.win img{height:clamp(76px,calc(40dvh - 181px),205px)}
+ .scene.champ .combo.win img{height:clamp(56px,calc(40dvh - 200px),205px)}
 }
 .champ .links{display:flex;justify-content:center;gap:9px}
 .champ .links button{min-height:44px;border:1px solid var(--cyan);border-radius:10px;background:#0b173a}
 .scene.champ [data-do=up]{font-size:clamp(14px,2dvh,18px);min-height:44px}
+/* ボタンの下の厚みは影なので、その分の場所を空ける */
+.scene.champ .primary{margin-bottom:10px}
+.scene.champ .sub{margin-bottom:5px}
+@media(orientation:portrait) and (max-width:999px){
+ .scene.champ .combo.win img{height:calc(min(19dvh,30vw) - env(safe-area-inset-bottom))}
+ .scene.champ:not(.group) h2{font-size:min(clamp(32px,5.4dvh,72px),10.5vw)}
+}
+@media(orientation:portrait) and (max-height:740px){.scene.champ .combo.win img{height:calc(13dvh - env(safe-area-inset-bottom))}.scene.champ:not(.group) h2{font-size:23px}}
 @media(orientation:landscape) and (max-height:540px){
- #main .scene.champ{display:grid;width:97%;max-width:none;grid-template-columns:41% 57%;grid-template-rows:repeat(4,44px) auto 44px;gap:2px 2%;align-content:center;justify-items:center;height:100%;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ #main .scene.champ{display:grid;width:97%;max-width:none;grid-template-columns:41% 57%;grid-template-rows:repeat(4,44px) auto 44px;gap:2px 2%;align-content:center;justify-items:center;height:100%;padding-bottom:10px}
  .scene.champ h2{grid-area:1/1;font-size:20px}
  .scene.champ .combo.win{grid-area:2/1/4/2;margin:0}
- .scene.champ .combo.win img{height:min(24dvh,84px)}
+ .scene.champ .combo.win img{height:min(24dvh,84px,11vw)}
  .scene.champ>b{grid-area:4/1;font-size:14px}
  .scene.champ .suggest{grid-area:4/1;align-self:end;font-size:12px}
  .scene.champ:has(.suggest)>b{align-self:start}
@@ -1618,7 +1626,7 @@ details summary{cursor:pointer;min-height:44px}
  .scene.champ .honors{grid-area:1/2/5/3;gap:1px;width:100%}
  .scene.champ .honors>div{padding:0}
  .scene.champ p{grid-area:5/2;font-size:12px;line-height:1.1}
- .scene.champ .primary,.scene.champ .sub{grid-area:6/2;height:44px;width:100%;min-width:0;padding:0 4px;font-size:16px}
+ .scene.champ .primary,.scene.champ .sub{grid-area:6/2;margin-bottom:0;height:44px;width:100%;min-width:0;padding:0 4px;font-size:16px}
  .scene.champ:has([data-do=up],[data-do=another]) .primary{justify-self:start;width:46%;font-size:14px}
  #main .scene.champ :is([data-do=up],[data-do=another]){justify-self:end;width:52%;min-width:0;font-size:13px;line-height:1.15}
 }
@@ -1626,13 +1634,14 @@ details summary{cursor:pointer;min-height:44px}
  #main .scene.champ{gap:3px;padding:0 0 6px}
  #main .champ .honors{gap:1px}
  #main .champ .combo.win{margin:0}
- #main .champ .combo.win img{height:10dvh}
- #main .champ:has(.suggest) .combo.win img{height:8dvh}
+ #main .champ .combo.win img{height:max(36px,calc(10dvh - env(safe-area-inset-bottom)))}
+ #main .champ:has(.suggest) .combo.win img{height:max(36px,calc(8dvh - env(safe-area-inset-bottom)))}
  #main .champ h2{font:19px/1.1 d;transform:none}
  #main .champ :is(p,small){font-size:12px;line-height:1.15;margin:0}
  #main .champ .links{margin:0}
- #main .champ .primary{margin-bottom:5px}
+ #main .champ .primary{margin-bottom:7px}
 }
+@media(orientation:portrait) and (max-height:530px){#main .champ .combo.win{display:none}}
 /* 小窓の見出しは本文の外側 */
 dialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:0}
 dialog .dialogtop{flex:none;position:static;margin:0!important;padding:5px 12px}
@@ -3414,12 +3423,12 @@ function board(deal=false,move=null){
    ${backs(q,deal?'deal':move?.i===i&&move.card?'new':'')}<div class="who"><span class="${q.name.length>=6?'long':''}">${esc(q.name)}</span>${cups(owned(i))}</div>${trail(g.log,i,true)}`,'rival '+(g.turn===i?'active ':''),'aria-label="'+esc(q.name)+'の手札を読む"');
  }).join('');
  const prompt=can?(del?'投稿削除　1枚選ぼう':reply?'リプライ祭り！ 1枚引こう':p.rt?'次の投稿は数字が2倍！':'山を選んで投稿！'):(g.players[g.turn]?.name||p.name)+'の番';
- const stat=state.breaking?'計測中…':e.burst?overBy(e.raw,p.limit):'あと '+(p.limit-e.raw);
+ const stat=state.breaking?'計測中…':e.burst?overBy(e.raw,p.limit):'';
  const formula=e.bonus&&!e.disqualified?`<small tabindex="0" class="formula" data-tip="${e.buzz.map(x=>x.name+'　'+x.reason).join(' ')}">${e.raw}＋役${e.bonus}＝${e.score}点</small>`:'';
  
  $('main').innerHTML=`<div id="board" class="${can?'':'waiting'}"><div class="rivals">${rivals}</div>
  <div class="gauge"><div class="scores"><div><span class="mineName">${portrait(p)+esc(p.name)}</span>${cups(owned(j))}</div>
- <div class="total">${formula}<b id="sum">${e.raw}</b> バズ <span class="taglimit">上限 ${p.limit}</span></div><div><span id="marginText">${stat}</span><br>残り ${g.rule.draws-p.draws} 回</div></div>
+ <div class="total">${formula}<b id="sum">${e.raw}</b> バズ <span class="taglimit">上限 ${p.limit}</span></div><div><span id="marginText">${stat}</span>残り ${g.rule.draws-p.draws} 回</div></div>
  <div class="track" role="meter" aria-label="バズ" aria-valuenow="${Math.max(0,e.raw)}" aria-valuemax="${Math.max(p.limit,e.raw)}" style="--line:${100/meterScale}%"><i style="transform:scaleX(${Math.max(0,Math.min(1,a/meterScale))})"></i></div></div>
  <div class="handarea"><div class="hand ${p.hand.length>=7?'big':''}" style="--n:${p.hand.length};--cols:${Math.ceil(p.hand.length/2)}">${p.hand.map((c,i)=>btn((can&&del?'del':'view')+i,pic(c)+'<span class="rank">'+value(c)+'</span>'+caption(c),'card '+(deal?'deal':move?.i===j&&move.card&&i===p.hand.length-1?'incoming':''),`style="--tilt:${(i-(p.hand.length-1)/2)*2}deg;animation-delay:${deal?i*.14:0}s" aria-label="${base(c)} ${META[base(c)][0]} ${value(c)}"`)).join('')}</div>
  <div class="handnote${e.disqualified?' warningHand':''}">${handNote(g,j,e)}</div></div>
